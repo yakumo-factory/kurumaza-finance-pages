@@ -14,4 +14,4 @@
 数字の誤りやご意見は、LINE公式アカウントかメールでお送りください。内容は、このレポートの確認と改善にだけ使い、個人が分からない形にして記録します。内容の確認にはAIを使います。返信できないことがあります。
 
 - [LINEで送る](https://lin.ee/rolH97J)
-- [メールで送る](mailto:yakumo.factory@outlook.jp)
+- [メールで送る](mailto:yakumo.factory@outlook.jp)（メールアドレス: yakumo.factory@outlook.jp）
