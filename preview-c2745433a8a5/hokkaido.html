@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海道の市町村のお金</title>
+<meta name="kurumaza-release" content="v1.0.0 2026-12-26">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f3ef; --surface:#ffffff; --panel:#f6f5f1;
+  --ink:#1c1e26; --ink-soft:#55596b;
+  --ink-faint:#636778;
+  --line:#e3e1d9; --line-soft:#eeece5;
+  --accent:#3a4a8c; --accent-soft:#e8ebf7; --accent-ink:#2c3a70; --accent-deep:#1f2a57;
+  --land-off:#e2dfd5; --land-edge:#8a8574; --sea:#fbfaf7;
+  --ink-land:#5a5642;
+  --focus-inner:#ffffff;
+  --focus-outer:#111827;
+  --footer-bg:#334155; --footer-ink:#cbd5e1;
+  --on-accent:#ffffff; --footer-strong:#ffffff;
+  --shadow-near:rgba(28,30,38,.05); --shadow-far:rgba(28,30,38,.20);
+  --inset:#a9a596; --label-halo:rgba(31,42,87,.55);
+  --cell-chars:8.4;
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#14161c; --surface:#1d2029; --panel:#232733;
+  --ink:#eceef4; --ink-soft:#c2c5d1;
+  --ink-faint:#a3a7b5;
+  --line:#3a3e4b; --line-soft:#2c303b;
+  --accent:#a9b6ee; --accent-soft:#272c40; --accent-ink:#c3ccf3; --accent-deep:#c9d2f7;
+  --land-off:#343844; --land-edge:#6f7484; --sea:#1a1d25;
+  --ink-land:#d5d7e0;
+  --focus-inner:#14161c;
+  --focus-outer:#ffffff;
+  --footer-bg:#0f1117; --footer-ink:#cbd5e1;
+  --on-accent:#14161c; --footer-strong:#ffffff;
+  --shadow-near:rgba(0,0,0,.3); --shadow-far:rgba(0,0,0,.55);
+  --inset:#6f7484; --label-halo:rgba(201,210,247,.6);
+}
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none !important}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo",sans-serif;line-height:1.7;
+  background:var(--bg);color:var(--ink);font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+a:focus-visible,summary:focus-visible,.here:focus-visible,input:focus-visible{
+  outline:2px solid var(--focus-outer);outline-offset:2px;
+  box-shadow:0 0 0 2px var(--focus-inner),0 0 0 4px var(--focus-outer)}
+
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:12px}
+.brand-mark{width:26px;height:26px;color:var(--accent);flex:none}
+.site-title{font-size:1.15rem;font-weight:700;letter-spacing:.02em}
+.site-footer{background:var(--footer-bg);color:var(--footer-ink);font-size:.85rem;margin-top:48px}
+.footer-inner{max-width:1080px;margin:0 auto;padding:22px 24px;line-height:1.6}
+.site-footer .credit{color:var(--footer-strong);font-weight:700;margin-bottom:4px}
+.contact{margin-top:12px}
+.contact a{display:inline-block;min-height:24px;color:var(--footer-strong)}
+.contact a+a{margin-left:16px}
+
+.content{max-width:1080px;margin:0 auto;padding:28px 24px 56px;overflow-wrap:anywhere}
+h1{font-size:1.5rem;font-weight:700;line-height:1.4}
+.lead{margin-top:8px;color:var(--ink-soft);max-width:40em}
+
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.9rem;color:var(--ink-soft);min-height:1.8em;margin-top:18px}
+.crumbs a{color:var(--accent-ink);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px;
+  min-height:28px;padding:2px 10px 2px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.crumbs a:hover{background:var(--accent-soft);border-color:var(--accent)}
+.crumbs .here{font-weight:700;color:var(--ink);font-size:1.15rem}
+.crumbs .hint{margin-left:auto;font-size:.85rem;color:var(--ink-soft)}
+
+.search{margin-top:18px}
+.search label{font-weight:700;display:block;margin-bottom:6px}
+.search input{width:100%;max-width:28em;font:inherit;padding:10px 12px;border:1px solid var(--land-edge);border-radius:8px;background:var(--surface);color:var(--ink)}
+.results{list-style:none;margin-top:8px;max-width:40em}
+.results li{border-bottom:1px solid var(--line-soft)}
+.results a{display:flex;flex-wrap:wrap;gap:2px 10px;padding:8px 6px;text-decoration:none;color:var(--accent-ink);font-weight:700}
+.results small{font-weight:400;color:var(--ink-soft)}
+.results-note{font-size:.85rem;color:var(--ink-soft);margin-top:6px}
+
+.stage2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:10px;align-items:start}
+.stage2>*{min-width:0}
+@media (min-width:960px){
+  .stage2{grid-template-columns:minmax(0,1fr) 380px}
+  .side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;align-self:start}
+}
+
+.mapcard{background:var(--sea);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden;
+  box-shadow:0 1px 2px var(--shadow-near),0 12px 30px -16px var(--shadow-far)}
+.mapcard svg{display:block;width:100%;height:auto}
+.mapname{min-height:2.2em;padding:6px 14px;font-weight:700;color:var(--accent-ink);border-bottom:1px solid var(--line-soft);background:var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px;border-top:1px solid var(--line-soft);background:var(--surface);font-size:.85rem;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--land-edge);flex:none}
+.legend .k-on{background:var(--accent);border-color:var(--accent)}
+.legend .k-np{background:var(--land-off);border:1px dashed var(--land-edge)}
+.legend .k-frame{background:none;border:1px dashed var(--inset)}
+
+#map path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+a.pref{cursor:pointer;outline:none}
+a.pref .edge{fill:var(--on-accent);stroke:var(--on-accent);stroke-width:1.8px}
+a.pref .body{fill:var(--accent);stroke:var(--accent);stroke-width:.2px}
+a.pref:hover .body,a.pref.hot .body,a.pref:focus-visible .body{fill:var(--accent-deep)}
+a.pref:focus-visible .edge{stroke:var(--focus-outer);stroke-width:7px}
+a.pref:focus-visible .body{stroke:var(--focus-inner);stroke-width:3px}
+
+a.muni{cursor:pointer;outline:none}
+a.muni path{fill:var(--accent);stroke:var(--on-accent);stroke-width:1.1px;stroke-linejoin:round;transition:fill .12s}
+a.muni:hover path,a.muni.hot path,a.muni:target path,a.muni:focus-visible path{fill:var(--accent-deep)}
+a.muni:focus-visible path{stroke:var(--focus-inner);stroke-width:3px}
+a.muni:target path{stroke:var(--focus-outer);stroke-width:3px}
+a.muni:focus-visible{outline:2px solid var(--focus-outer);outline-offset:2px}
+.mlabel{font-size:10.5px;font-weight:700;fill:var(--on-accent);text-anchor:middle;dominant-baseline:middle;pointer-events:none;
+  paint-order:stroke;stroke:var(--label-halo);stroke-width:2px;stroke-linejoin:round}
+.np{fill:var(--land-off);stroke:var(--land-edge);stroke-width:1.4px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.inset{fill:none;stroke:var(--inset);stroke-width:1px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.frame-label{font-size:12px;fill:var(--ink-soft);text-anchor:start}
+.nt-note{margin-top:12px;font-size:.88rem;color:var(--ink);padding:8px 12px;border-left:4px solid var(--land-edge);background:var(--panel)}
+
+.side h2{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.side h3{font-size:.9rem;margin:14px 0 6px;color:var(--ink-soft)}
+.side h3:first-of-type{margin-top:0}
+.order{display:flex;gap:14px;align-items:center;margin:0 0 8px;font-size:.88rem;color:var(--ink-soft)}
+.order label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+.prop{font-style:normal;font-size:.75rem;color:var(--ink-faint);margin-left:2px}
+
+.names{list-style:none;display:grid;gap:6px;font-size:.88rem;
+  grid-template-columns:repeat(auto-fill,minmax(calc(var(--cell-chars) * 1em),1fr))}
+.names a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;
+  min-width:24px;min-height:2.5em;padding:5px 4px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--accent-ink);font-size:inherit;font-weight:700;
+  text-decoration:none;white-space:nowrap;overflow-wrap:normal}
+.names a:hover,.names li.hot a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.names small{display:block;font-weight:400;opacity:.85;font-size:.72rem;line-height:1.3}
+.names:not(.by-kana) small{display:none}
+.by-kana a{min-height:3.5em}
+@media (min-width:960px){
+  .side .names{grid-template-columns:repeat(3,1fr)}
+}
+
+.fulllist{margin-top:28px}
+.fulllist h2{font-size:1.15rem}
+.fulllist h3{font-size:1rem;margin:18px 0 6px;padding-top:6px;border-top:1px solid var(--line)}
+.fulllist h3 a{color:var(--accent-ink)}
+.fulllist .names a{min-height:2.2em}
+.pjump{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6em,1fr));gap:6px;margin:10px 0 18px}
+.pjump a{display:block;text-align:center;padding:4px 4px;border-radius:8px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--accent-ink);font-size:.9rem}
+
+.credit-map{margin-top:16px;font-size:.78rem;color:var(--ink-faint)}
+.credit-map a{color:var(--accent-ink);text-underline-offset:3px}
+.credit-map+.credit-map{margin-top:6px}
+
+.map-notes{margin-top:14px;font-size:.85rem;color:var(--ink-soft)}
+.map-notes summary{cursor:pointer;display:inline-block;min-height:24px;padding:2px 4px;font-weight:700;color:var(--accent-ink)}
+.map-notes ul{margin:8px 0 0 1.4em}
+.map-notes li{margin-top:4px}
+.map-notes a{color:var(--accent-ink);text-underline-offset:3px;overflow-wrap:anywhere}
+
+@media (max-width:959px){
+  .content{padding:20px 14px 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+:has(#m-012084:target) li[data-code="012084"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016471:target) li[data-code="016471"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015555:target) li[data-code="015555"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016918:target) li[data-code="016918"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015148:target) li[data-code="015148"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012203:target) li[data-code="012203"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016101:target) li[data-code="016101"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-011002:target) li[data-code="011002"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016641:target) li[data-code="016641"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016357:target) li[data-code="016357"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014575:target) li[data-code="014575"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012068:target) li[data-code="012068"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013463:target) li[data-code="013463"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012165:target) li[data-code="012165"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012190:target) li[data-code="012190"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016411:target) li[data-code="016411"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012149:target) li[data-code="012149"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015601:target) li[data-code="015601"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014729:target) li[data-code="014729"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016659:target) li[data-code="016659"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016683:target) li[data-code="016683"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012092:target) li[data-code="012092"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012041:target) li[data-code="012041"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015458:target) li[data-code="015458"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016021:target) li[data-code="016021"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012351:target) li[data-code="012351"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016497:target) li[data-code="016497"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016624:target) li[data-code="016624"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015440:target) li[data-code="015440"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015865:target) li[data-code="015865"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016331:target) li[data-code="016331"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016926:target) li[data-code="016926"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014699:target) li[data-code="014699"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016071:target) li[data-code="016071"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014591:target) li[data-code="014591"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012025:target) li[data-code="012025"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014621:target) li[data-code="014621"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015636:target) li[data-code="015636"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014681:target) li[data-code="014681"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014826:target) li[data-code="014826"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013714:target) li[data-code="013714"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016934:target) li[data-code="016934"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015113:target) li[data-code="015113"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014869:target) li[data-code="014869"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012076:target) li[data-code="012076"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016489:target) li[data-code="016489"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014711:target) li[data-code="014711"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012297:target) li[data-code="012297"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015202:target) li[data-code="015202"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016420:target) li[data-code="016420"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012246:target) li[data-code="012246"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016047:target) li[data-code="016047"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016675:target) li[data-code="016675"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014630:target) li[data-code="014630"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016012:target) li[data-code="016012"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013706:target) li[data-code="013706"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012131:target) li[data-code="012131"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012211:target) li[data-code="012211"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013625:target) li[data-code="013625"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015164:target) li[data-code="015164"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012289:target) li[data-code="012289"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016454:target) li[data-code="016454"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015504:target) li[data-code="015504"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015598:target) li[data-code="015598"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016373:target) li[data-code="016373"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014320:target) li[data-code="014320"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012114:target) li[data-code="012114"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012106:target) li[data-code="012106"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016438:target) li[data-code="016438"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014842:target) li[data-code="014842"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016314:target) li[data-code="016314"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014834:target) li[data-code="014834"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013633:target) li[data-code="013633"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013943:target) li[data-code="013943"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012238:target) li[data-code="012238"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015431:target) li[data-code="015431"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013919:target) li[data-code="013919"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015784:target) li[data-code="015784"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016632:target) li[data-code="016632"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013030:target) li[data-code="013030"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015121:target) li[data-code="015121"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015130:target) li[data-code="015130"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015521:target) li[data-code="015521"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015466:target) li[data-code="015466"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015814:target) li[data-code="015814"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016349:target) li[data-code="016349"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016942:target) li[data-code="016942"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016365:target) li[data-code="016365"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012360:target) li[data-code="012360"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016462:target) li[data-code="016462"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015610:target) li[data-code="015610"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014818:target) li[data-code="014818"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016446:target) li[data-code="016446"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013455:target) li[data-code="013455"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016080:target) li[data-code="016080"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014877:target) li[data-code="014877"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015644:target) li[data-code="015644"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013935:target) li[data-code="013935"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013471:target) li[data-code="013471"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015628:target) li[data-code="015628"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014010:target) li[data-code="014010"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012220:target) li[data-code="012220"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012122:target) li[data-code="012122"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015474:target) li[data-code="015474"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012319:target) li[data-code="012319"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014389:target) li[data-code="014389"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014851:target) li[data-code="014851"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016381:target) li[data-code="016381"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014702:target) li[data-code="014702"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012157:target) li[data-code="012157"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016098:target) li[data-code="016098"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014095:target) li[data-code="014095"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013315:target) li[data-code="013315"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012335:target) li[data-code="012335"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016616:target) li[data-code="016616"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014001:target) li[data-code="014001"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016322:target) li[data-code="016322"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014567:target) li[data-code="014567"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014583:target) li[data-code="014583"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012033:target) li[data-code="012033"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014605:target) li[data-code="014605"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015857:target) li[data-code="015857"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014052:target) li[data-code="014052"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015717:target) li[data-code="015717"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013994:target) li[data-code="013994"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014648:target) li[data-code="014648"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013340:target) li[data-code="013340"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013374:target) li[data-code="013374"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012301:target) li[data-code="012301"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014541:target) li[data-code="014541"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014290:target) li[data-code="014290"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015750:target) li[data-code="015750"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013951:target) li[data-code="013951"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014362:target) li[data-code="014362"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014061:target) li[data-code="014061"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013331:target) li[data-code="013331"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015491:target) li[data-code="015491"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012173:target) li[data-code="012173"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013986:target) li[data-code="013986"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013323:target) li[data-code="013323"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015849:target) li[data-code="015849"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-016390:target) li[data-code="016390"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014281:target) li[data-code="014281"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014079:target) li[data-code="014079"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013641:target) li[data-code="013641"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014371:target) li[data-code="014371"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014303:target) li[data-code="014303"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014044:target) li[data-code="014044"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014087:target) li[data-code="014087"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013676:target) li[data-code="013676"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014524:target) li[data-code="014524"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014656:target) li[data-code="014656"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014273:target) li[data-code="014273"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012181:target) li[data-code="012181"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012254:target) li[data-code="012254"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012343:target) li[data-code="012343"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013978:target) li[data-code="013978"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013960:target) li[data-code="013960"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013439:target) li[data-code="013439"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015199:target) li[data-code="015199"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014613:target) li[data-code="014613"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013617:target) li[data-code="013617"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014311:target) li[data-code="014311"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013927:target) li[data-code="013927"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014559:target) li[data-code="014559"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014249:target) li[data-code="014249"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015172:target) li[data-code="015172"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014036:target) li[data-code="014036"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-015181:target) li[data-code="015181"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012050:target) li[data-code="012050"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014231:target) li[data-code="014231"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012262:target) li[data-code="012262"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-013048:target) li[data-code="013048"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014028:target) li[data-code="014028"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014532:target) li[data-code="014532"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-012271:target) li[data-code="012271"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014338:target) li[data-code="014338"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014346:target) li[data-code="014346"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-014257:target) li[data-code="014257"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-kurumaza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3.8M12 17.2V21M3 12h3.8M17.2 12H21"/></symbol></svg>
+<header class="site-header"><div class="header-inner"><svg class="brand-mark"><use href="#ic-kurumaza"/></svg><div class="site-title">車座プロジェクト</div></div></header>
+<main class="content">
+<nav class="crumbs"><a href="index.html">全国へ</a><span class="here">北海道</span>
+<span class="hint">市町村をえらぶと財政レポートをひらきます</span></nav>
+<h1>北海道の市町村のお金</h1>
+<div class="stage2">
+<div><div class="mapcard">
+<svg id="map" viewBox="0.0 0.0 1028.0 628.0" role="group" aria-label="北海道の地図">
+<path class="np" d="M776.6,277.5L779.3,279.6L778.2,280.4L778.4,281.4L781.8,280.7L783.4,278.4L782.1,278.1L784.0,275.0L787.8,276.3L787.4,274.9L789.7,274.7L789.9,273.6L791.2,274.2L792.1,273.2L791.8,272.0L793.6,273.2L794.3,271.3L793.7,269.9L794.6,269.2L795.1,270.1L796.1,268.3L798.6,269.8L800.1,269.1L797.7,267.6L798.9,266.0L804.3,265.5L805.2,266.4L806.0,265.6L805.5,263.3L807.4,262.0L806.4,261.1L806.9,260.4L804.6,260.4L799.5,254.4L796.9,254.8L797.8,256.7L797.2,257.6L796.3,257.4L796.4,256.0L795.5,257.0L793.7,255.9L794.9,258.7L792.2,256.2L786.5,260.9L786.7,262.0L789.5,263.1L789.6,265.1L788.9,263.6L786.7,262.5L785.4,263.9L784.4,262.8L775.4,264.1L772.5,266.2L774.8,271.9L772.5,275.2L773.7,275.0L773.3,276.2L774.9,276.5L775.5,275.3L774.8,273.9L776.6,273.5L776.0,275.8L776.6,277.5Z" role="img" aria-label="色丹村（決算のデータが無いため選べません）"/>
+<path class="np" d="M662.7,286.4L663.4,288.5L664.6,285.9L666.8,261.3L668.3,257.4L669.8,257.4L674.6,251.6L681.4,251.2L688.4,248.2L689.4,241.4L690.9,239.4L691.2,237.3L694.2,233.8L696.1,234.1L695.7,235.5L698.5,235.4L697.2,234.0L697.0,230.6L699.8,224.8L699.1,223.0L690.4,221.8L688.7,224.7L687.9,228.8L684.9,229.1L683.3,231.9L677.4,234.7L677.4,236.7L669.3,242.4L668.3,245.4L656.1,253.0L653.1,259.6L648.9,261.5L648.4,263.2L651.2,270.1L650.7,276.1L652.2,279.0L659.2,276.7L664.2,277.2L662.7,286.4Z" role="img" aria-label="泊村（決算のデータが無いため選べません）"/>
+<path class="np" d="M684.7,226.4L684.8,229.2L687.8,228.8L688.7,224.6L690.4,221.9L692.0,221.5L699.1,223.0L699.8,224.7L701.1,224.8L701.4,221.0L705.3,216.5L707.7,216.4L709.7,213.7L716.1,211.9L718.1,205.1L722.8,200.6L742.1,198.7L747.7,192.3L749.5,192.6L749.5,189.6L752.4,186.2L758.2,184.0L762.1,187.7L765.2,185.3L767.1,183.6L768.9,176.8L771.5,172.7L766.7,176.2L758.0,178.0L746.6,178.2L739.7,174.4L736.3,172.8L734.9,168.9L729.0,165.1L729.1,163.9L725.0,165.0L721.0,168.7L716.7,178.1L711.9,183.6L712.3,184.8L710.3,191.9L705.6,198.2L699.6,202.2L694.3,212.1L689.1,216.8L684.5,223.3L684.7,226.4Z" role="img" aria-label="留夜別村（決算のデータが無いため選べません）"/>
+<path class="np" d="M802.8,175.2L811.1,176.9L814.9,173.4L814.6,172.3L817.8,165.2L823.6,158.3L827.2,156.4L831.1,157.8L835.9,156.0L837.5,156.5L841.1,152.0L842.3,151.9L843.7,146.5L847.8,141.5L850.9,135.5L854.4,134.2L855.6,131.4L859.9,128.2L866.8,125.8L868.3,122.4L873.4,120.8L878.3,115.4L880.3,110.3L884.0,105.9L879.8,102.6L880.6,99.4L884.3,95.1L887.6,93.5L891.8,93.9L892.2,97.6L898.0,101.8L904.8,99.3L911.2,99.3L911.8,90.2L892.1,69.5L889.6,70.1L889.6,72.4L888.2,74.4L889.0,76.5L888.1,80.5L882.6,83.4L876.6,82.0L875.4,80.6L875.6,79.3L873.9,78.4L872.0,79.0L868.7,77.3L867.7,78.5L870.5,79.7L871.6,81.4L871.8,84.1L870.9,84.4L870.7,89.0L869.3,90.5L870.3,92.9L869.6,93.2L869.9,94.7L863.3,98.3L855.8,107.2L843.6,113.3L841.2,121.9L836.6,123.6L833.7,120.4L830.3,118.9L826.5,120.5L826.9,124.7L829.0,127.4L836.2,128.7L836.7,132.3L835.3,137.9L829.4,144.4L825.9,146.4L823.5,146.6L820.8,143.3L816.5,143.4L816.6,144.6L819.4,146.4L819.4,149.6L818.5,152.3L815.1,155.5L813.3,155.0L811.5,152.5L810.4,147.4L808.6,154.0L811.1,158.5L808.7,162.0L805.1,163.4L802.9,166.5L801.0,173.1L802.8,175.2Z" role="img" aria-label="留別村（決算のデータが無いため選べません）"/>
+<path class="np" d="M911.7,94.3L911.9,98.7L913.6,96.0L918.8,93.7L923.5,86.2L926.2,84.6L930.9,78.1L938.0,73.1L940.7,72.8L945.6,67.8L948.3,67.6L952.0,63.3L958.7,61.5L957.1,61.0L956.3,52.3L943.6,56.2L927.8,56.9L922.2,54.0L919.9,46.6L920.9,46.0L918.2,42.4L916.8,33.7L912.6,31.2L910.4,32.4L907.0,36.5L904.6,41.6L905.9,50.0L907.1,51.4L906.5,56.2L908.1,57.4L906.6,60.6L907.0,61.7L904.0,64.5L901.7,63.0L896.7,64.5L896.0,66.2L892.7,66.4L891.3,69.3L911.7,90.1L911.7,94.3Z" role="img" aria-label="紗那村（決算のデータが無いため選べません）"/>
+<path class="np" d="M957.0,58.3L957.1,61.0L959.4,61.5L962.7,61.0L966.1,57.8L968.3,58.4L970.4,56.7L972.2,57.4L973.3,54.2L977.3,51.9L979.4,49.3L987.3,46.0L998.3,45.7L1001.7,47.8L1005.1,45.7L1008.5,45.8L1009.2,44.6L1008.6,43.2L1012.1,37.5L1009.9,34.1L1007.2,32.7L1006.9,29.6L1007.7,27.8L1012.6,25.0L1013.6,24.0L1013.5,19.7L1008.1,14.9L999.1,14.0L995.4,16.1L988.6,16.9L986.3,22.0L980.9,23.8L978.7,28.3L974.9,29.9L973.9,32.2L971.3,33.7L969.6,36.7L970.5,39.0L967.9,41.2L968.6,42.4L964.8,44.5L964.2,47.1L963.1,46.6L957.2,50.0L956.2,51.4L957.0,58.3Z" role="img" aria-label="蘂取村（決算のデータが無いため選べません）"/>
+<a class="muni" id="m-012084" data-code="012084" href="012084.html" aria-label="北見市"><title>北見市</title><path d="M412.9,286.4L412.1,284.8L414.3,280.7L422.2,281.5L423.9,280.2L423.7,276.0L427.7,272.5L432.7,272.2L436.9,267.5L442.8,267.3L445.2,265.3L451.0,265.3L452.9,264.0L452.8,262.1L457.3,260.8L456.8,256.3L458.9,253.3L458.9,246.0L460.6,245.9L462.0,247.9L464.2,246.7L465.6,249.8L469.2,249.1L467.5,251.6L471.4,256.4L472.8,255.9L473.6,252.7L476.7,249.9L475.5,244.7L478.2,245.2L479.6,242.7L479.3,241.5L480.5,240.7L481.5,241.6L482.6,240.1L488.7,241.4L494.8,236.4L497.4,232.5L496.4,229.9L498.6,226.1L492.7,220.2L478.6,217.6L478.7,211.8L502.0,219.1L509.8,220.5L512.6,219.8L514.7,221.6L514.7,222.6L511.6,222.2L509.8,224.7L506.8,229.5L507.3,233.6L505.3,235.9L506.9,236.9L507.7,239.9L506.7,241.0L507.1,242.2L504.4,243.6L504.1,245.1L506.3,250.3L508.7,249.7L508.5,251.8L506.9,253.7L508.0,255.6L503.3,259.9L502.4,264.5L500.9,265.4L501.4,266.8L499.2,269.8L498.9,272.1L496.5,270.8L495.9,273.6L492.8,275.9L491.4,280.9L487.1,280.3L482.2,285.7L480.0,282.3L481.5,277.7L480.7,269.5L470.5,270.4L468.9,271.5L466.5,270.7L461.3,273.5L458.8,272.7L452.8,275.9L452.4,280.7L442.7,282.7L441.5,286.8L439.7,285.3L438.3,288.0L434.2,290.6L428.1,288.3L424.1,290.2L421.5,290.1L417.1,292.5L416.3,294.2L417.0,294.9L413.7,297.2L411.8,296.2L411.7,295.0L415.7,290.2L412.9,286.4Z"/></a>
+<a class="muni" id="m-016471" data-code="016471" href="016471.html" aria-label="足寄町"><title>足寄町</title><path d="M449.8,348.5L439.5,347.1L440.6,341.0L437.4,338.4L430.2,337.2L430.8,334.7L428.0,331.9L427.1,329.0L422.2,326.7L423.0,323.5L421.7,321.9L422.2,320.5L419.6,317.7L420.9,312.0L422.4,311.0L421.2,305.7L422.1,303.0L424.8,301.9L429.6,303.8L432.4,302.1L434.8,303.7L436.6,302.9L439.6,303.9L441.9,306.9L446.0,309.3L445.2,318.0L454.5,316.2L458.2,317.7L461.5,314.8L465.3,316.4L468.3,319.4L473.7,318.5L474.3,319.1L472.7,322.3L471.4,322.6L471.0,325.7L467.5,326.8L466.6,328.3L466.6,330.4L468.1,330.3L468.7,332.2L472.1,332.3L472.7,330.7L475.7,330.0L475.7,328.4L479.5,326.6L479.9,324.4L482.0,322.5L481.3,321.1L483.7,317.2L482.9,314.7L484.8,313.5L483.8,311.7L484.5,311.0L490.9,314.1L496.8,312.5L497.8,314.4L501.9,315.5L502.5,319.7L505.2,321.9L504.9,326.0L502.5,326.7L502.8,328.6L497.1,330.9L495.0,333.9L492.7,334.2L491.2,335.7L491.2,337.2L488.0,338.5L485.8,341.5L484.3,340.1L483.4,340.9L484.0,344.7L482.3,346.9L481.2,346.8L481.1,349.1L480.0,350.7L480.9,352.2L480.4,353.1L478.5,352.0L472.3,353.6L466.5,347.9L458.2,353.3L458.4,354.4L457.0,355.3L453.8,348.5L452.5,349.7L449.8,348.5Z"/></a>
+<a class="muni" id="m-015555" data-code="015555" href="015555.html" aria-label="遠軽町"><title>遠軽町</title><path d="M415.4,280.6L415.1,278.5L416.3,276.6L414.3,272.7L405.8,276.1L404.1,274.7L400.0,275.1L398.3,273.2L398.9,267.5L402.3,265.4L398.5,263.4L399.3,260.6L398.3,258.7L399.7,257.9L399.5,254.8L404.1,250.7L404.1,249.1L408.7,244.1L408.1,241.6L407.0,240.9L407.7,238.8L410.6,237.9L414.6,239.6L416.0,236.5L419.6,235.9L420.8,233.8L424.2,232.4L427.7,234.3L429.1,233.9L428.8,233.1L430.4,230.9L431.9,230.8L432.4,228.8L435.0,226.9L436.8,222.6L438.4,222.2L440.4,223.7L449.0,227.3L449.5,225.5L450.5,225.6L450.5,226.9L454.1,224.4L457.1,224.5L458.4,225.8L457.5,227.7L457.4,233.0L456.1,234.8L456.6,238.8L458.8,239.5L459.1,240.7L459.1,242.7L457.2,244.6L459.3,247.4L458.9,253.3L456.8,256.3L457.3,260.7L452.8,262.1L452.9,264.0L451.0,265.3L445.2,265.3L442.8,267.3L436.9,267.5L432.7,272.2L427.7,272.5L423.7,276.0L423.9,280.2L421.1,282.1L415.4,280.6Z"/></a>
+<a class="muni" id="m-016918" data-code="016918" href="016918.html" aria-label="別海町"><title>別海町</title><path d="M606.7,350.4L601.1,346.7L597.9,347.3L594.0,342.3L591.2,342.1L588.7,339.6L578.1,336.9L575.5,333.3L574.0,333.5L572.1,331.8L571.5,327.6L568.8,321.0L569.7,320.8L569.2,319.6L570.3,318.1L573.1,318.8L581.1,311.5L583.0,313.2L587.4,313.9L596.2,312.2L599.9,316.0L604.1,314.9L610.3,308.5L607.7,305.3L617.4,302.1L622.8,300.0L623.1,298.6L624.5,298.4L625.0,295.5L627.0,294.1L627.1,296.1L629.5,297.8L629.1,299.3L630.3,300.7L629.9,302.1L632.3,306.8L634.2,319.7L637.1,327.7L640.7,333.2L647.5,340.0L645.5,340.6L637.7,335.0L633.1,334.9L633.7,340.4L632.2,342.3L630.0,342.5L628.9,346.5L625.2,344.9L620.3,348.7L613.7,347.3L609.1,351.5L606.7,350.4ZM642.2,298.4L640.1,298.6L641.7,297.5L638.8,295.9L635.9,297.2L636.8,295.6L631.9,297.2L634.8,294.9L632.3,293.8L639.0,295.7L642.2,297.8L643.3,300.9L642.6,302.2L636.7,303.2L639.2,302.9L636.3,301.6L641.6,301.3L642.2,298.4Z"/></a>
+<a class="muni" id="m-015148" data-code="015148" href="015148.html" aria-label="枝幸町"><title>枝幸町</title><path d="M344.4,154.3L343.0,153.1L342.3,149.3L339.0,149.4L336.1,146.6L335.3,144.8L336.6,140.9L334.2,137.4L327.1,136.1L326.8,133.7L324.5,130.6L326.6,123.8L325.5,119.7L327.5,118.1L327.4,116.7L330.3,113.1L332.3,113.7L334.6,112.2L336.3,105.8L337.9,104.1L336.8,100.0L337.4,98.9L336.4,97.4L339.1,94.5L341.0,95.9L342.2,93.7L343.5,93.7L342.6,91.8L344.3,91.0L342.1,86.9L345.6,85.7L345.0,86.8L346.0,88.5L348.7,90.2L348.6,92.7L349.9,96.3L354.0,99.8L353.4,101.8L354.7,103.1L354.4,104.8L355.1,104.3L354.2,105.6L357.1,109.6L359.0,110.5L361.7,117.1L364.1,118.4L364.4,120.1L366.3,122.0L366.2,123.5L368.3,125.1L370.2,128.9L380.9,139.4L375.8,146.1L372.6,146.9L370.4,145.9L366.3,147.6L364.4,149.7L365.0,151.2L360.9,153.3L360.0,152.3L354.4,152.8L351.8,151.8L351.7,149.8L349.0,149.8L347.7,150.6L346.2,154.4L344.4,154.3Z"/></a>
+<a class="muni" id="m-012203" data-code="012203" href="012203.html" aria-label="士別市"><title>士別市</title><path d="M377.3,250.4L370.0,244.9L368.4,239.3L364.8,236.5L365.0,235.2L360.2,236.9L356.8,234.1L354.3,235.0L353.8,236.5L350.1,237.3L348.9,239.2L344.3,241.9L342.4,239.3L343.5,229.7L340.9,225.0L341.2,223.4L339.2,221.4L335.6,220.5L335.9,217.1L329.8,218.2L328.6,215.3L326.8,214.4L326.5,212.3L325.3,211.5L325.4,212.9L322.7,215.5L321.5,220.9L322.2,225.5L321.0,226.2L320.9,227.5L322.5,231.8L317.1,235.3L311.3,231.2L311.5,225.6L314.1,222.5L314.2,220.7L311.6,215.7L312.7,214.3L312.4,212.1L310.9,210.6L313.8,208.3L315.2,202.1L313.8,201.5L312.2,202.7L311.0,201.1L313.0,197.4L314.7,198.6L315.6,198.0L315.1,195.9L317.1,195.6L322.2,197.8L323.7,200.6L325.1,200.5L325.4,199.0L338.3,199.0L339.0,201.5L342.3,201.5L344.0,206.4L346.1,207.9L347.7,211.9L348.9,210.6L350.5,210.9L351.9,212.7L356.6,213.0L358.6,214.6L364.6,211.3L365.8,214.0L366.1,212.5L370.4,210.7L371.3,212.4L374.5,213.9L376.7,218.0L380.5,215.8L380.9,220.0L382.9,222.7L382.5,225.3L383.9,226.2L382.9,228.4L384.8,230.9L383.5,232.6L384.5,233.7L384.3,235.6L385.9,235.4L387.3,239.9L385.1,245.1L381.1,246.8L379.7,249.7L377.3,250.4Z"/></a>
+<a class="muni" id="m-016101" data-code="016101" href="016101.html" aria-label="新ひだか町"><title>新ひだか町</title><path d="M358.2,494.3L353.8,491.4L350.4,491.2L346.4,488.2L343.4,487.8L339.6,482.9L335.4,482.1L327.9,476.8L336.9,469.3L338.8,466.0L342.4,463.7L345.8,457.4L350.5,454.8L350.7,453.0L352.1,451.6L351.5,449.5L352.1,448.2L351.0,446.7L352.7,441.8L352.3,440.4L357.7,439.2L362.0,434.7L365.2,431.5L371.5,430.9L371.8,433.7L373.3,435.1L373.0,436.5L375.9,437.9L377.8,443.3L379.1,444.3L379.5,447.5L383.2,448.5L382.4,452.6L386.1,456.3L385.4,459.2L383.7,459.7L383.5,461.4L374.3,464.3L374.1,467.2L375.8,471.9L373.4,475.9L372.6,478.5L373.2,481.3L371.4,483.1L369.4,489.1L367.2,491.5L364.4,491.8L360.8,496.5L358.2,494.3Z"/></a>
+<a class="muni" id="m-011002" data-code="011002" href="011002.html" aria-label="札幌市"><title>札幌市</title><path d="M234.2,359.2L233.4,357.9L230.0,357.8L230.6,355.2L228.8,357.5L225.7,357.1L223.1,361.1L217.8,363.2L214.2,359.6L213.2,360.6L211.6,359.4L207.9,362.3L209.4,364.5L207.6,365.4L204.8,369.7L202.4,369.0L202.3,367.2L199.6,365.3L195.0,366.5L195.6,369.2L194.5,369.6L195.1,370.4L194.4,372.5L191.0,377.3L187.3,379.1L188.3,380.6L187.5,383.3L189.5,387.4L193.8,389.3L191.1,395.0L192.4,399.0L198.6,399.2L199.5,400.8L198.5,402.2L199.1,404.5L198.1,405.1L198.8,407.3L198.0,408.0L205.1,414.1L212.4,412.5L211.2,410.1L215.1,404.3L214.8,401.9L218.2,400.7L219.1,399.1L220.8,398.9L223.1,401.2L225.7,400.3L227.0,398.1L232.2,398.3L231.5,397.5L232.3,394.9L236.4,390.6L239.4,380.5L239.0,379.4L241.1,379.5L240.3,374.1L237.6,372.5L237.9,368.7L234.7,367.9L235.9,363.3L235.3,358.5L234.2,359.2Z"/></a>
+<a class="muni" id="m-016641" data-code="016641" href="016641.html" aria-label="標茶町"><title>標茶町</title><path d="M559.6,377.6L560.5,375.3L559.5,374.0L558.7,367.3L557.8,368.0L556.9,366.1L553.3,365.4L544.1,366.7L547.9,363.7L549.3,360.5L547.2,356.1L548.8,353.6L548.4,351.4L546.1,347.0L544.3,346.5L541.0,342.7L540.5,335.7L537.2,330.7L532.6,328.9L534.0,326.1L532.2,321.5L526.9,317.1L530.5,319.4L534.5,319.3L536.3,321.2L538.8,320.8L541.6,325.4L543.8,325.9L547.1,323.7L546.1,322.0L548.4,321.1L555.2,323.9L557.3,326.6L558.7,326.4L557.7,323.5L560.6,321.8L560.0,321.3L561.1,319.9L561.0,317.2L562.6,315.7L562.0,315.1L562.8,312.2L561.8,310.2L564.3,310.4L560.0,302.6L562.9,299.3L572.0,303.6L580.0,312.4L573.1,318.8L570.3,318.1L568.8,322.1L571.5,327.6L572.3,336.4L573.5,337.2L574.8,341.1L580.4,343.5L581.6,349.2L580.6,350.9L585.9,354.2L587.5,356.1L586.7,357.0L587.5,357.7L580.7,355.3L578.6,357.0L578.6,358.6L576.8,361.3L577.0,359.6L576.2,359.4L573.4,362.4L572.7,362.5L572.8,360.4L571.1,360.8L573.1,367.6L570.8,367.8L568.5,373.7L564.8,374.6L561.7,378.9L560.3,379.3L559.6,377.6Z"/></a>
+<a class="muni" id="m-016357" data-code="016357" href="016357.html" aria-label="新得町"><title>新得町</title><path d="M371.8,380.6L371.0,374.1L368.9,371.5L370.7,369.9L369.9,368.8L371.4,366.6L370.8,365.9L372.9,364.5L372.8,359.2L374.4,357.4L373.1,356.4L372.7,353.5L369.9,350.8L369.6,348.9L370.5,347.8L369.6,346.6L371.0,344.2L369.7,339.6L371.2,333.5L373.3,332.5L372.5,331.0L371.0,331.9L368.2,330.6L363.1,324.1L367.2,320.1L367.6,317.4L377.9,308.4L377.4,306.2L380.6,307.2L381.9,306.3L381.8,303.4L384.4,300.3L387.9,301.3L393.0,306.6L394.9,304.8L398.9,306.3L398.5,308.3L400.0,309.3L400.8,312.1L402.2,314.3L400.8,316.6L400.2,320.9L400.9,325.2L399.8,327.7L398.2,328.3L397.5,332.1L398.9,334.2L398.5,336.1L396.7,336.8L394.8,341.4L395.4,345.0L394.5,346.3L396.3,348.8L393.9,350.9L394.7,351.9L394.2,353.9L392.6,353.7L392.1,356.7L389.7,359.1L390.1,365.1L388.7,365.6L389.1,369.1L385.6,369.8L386.6,372.4L382.4,373.6L382.6,377.1L378.0,377.4L374.0,380.3L371.8,380.6Z"/></a>
+<a class="muni" id="m-014575" data-code="014575" href="014575.html" aria-label="上川町"><title>上川町</title><path d="M386.7,300.9L386.0,298.7L388.3,288.2L386.6,285.0L384.1,285.7L384.9,282.0L378.6,283.3L376.8,281.4L373.1,281.9L370.3,284.0L369.7,277.2L367.4,274.6L365.3,266.2L364.1,264.6L364.3,263.1L366.5,260.8L365.8,259.8L367.1,253.9L366.6,250.2L368.7,249.3L372.2,250.5L374.0,248.5L378.2,250.6L381.1,246.8L385.1,245.1L384.9,246.5L386.3,247.0L385.8,249.0L386.8,249.6L395.5,246.5L398.8,249.6L401.4,248.8L403.3,250.7L399.5,254.8L399.7,257.9L398.3,258.7L399.3,260.6L398.4,261.8L399.8,264.8L402.3,265.4L399.0,267.4L398.9,269.7L398.2,273.0L400.0,275.1L404.1,274.7L405.8,276.1L412.7,272.6L415.1,273.6L416.3,276.6L415.1,278.5L415.4,280.6L414.2,280.8L412.1,284.9L414.7,287.7L415.6,290.6L411.7,294.9L412.3,297.2L403.7,302.5L401.2,301.5L398.9,306.3L394.9,304.8L393.0,306.6L386.7,300.9Z"/></a>
+<a class="muni" id="m-012068" data-code="012068" href="012068.html" aria-label="釧路市"><title>釧路市</title><path d="M541.3,387.1L539.5,386.0L541.1,386.0L540.0,383.3L537.8,383.9L538.9,382.8L535.5,382.2L534.9,383.3L534.9,382.1L532.0,381.9L526.0,382.9L524.4,381.5L525.4,378.4L519.5,376.4L518.2,373.6L513.9,374.6L512.1,373.4L510.6,369.4L510.4,365.6L505.8,362.9L505.6,359.0L501.3,356.2L500.4,349.7L498.1,346.5L498.8,341.7L500.6,340.6L501.2,338.3L503.0,338.1L503.1,336.1L504.3,335.4L503.9,334.5L505.6,331.9L502.4,327.0L504.9,326.0L505.2,321.9L502.5,319.7L501.9,315.5L505.0,316.0L509.5,314.1L510.2,311.8L509.5,310.2L510.7,308.2L514.9,308.7L517.0,305.9L520.9,309.0L523.1,306.8L527.9,308.7L526.2,312.8L526.9,314.4L526.0,315.3L526.9,317.1L526.1,318.4L527.0,319.7L526.1,320.2L517.9,330.8L517.7,333.7L517.0,334.0L517.6,336.4L515.6,336.3L515.5,338.4L518.9,343.6L522.8,346.2L525.1,350.0L527.4,358.8L528.6,359.3L528.3,362.0L531.7,369.9L533.8,371.3L535.6,371.4L536.3,370.3L543.8,372.0L546.7,375.6L545.8,375.9L546.6,378.7L543.6,381.2L543.8,382.2L548.2,383.2L548.3,384.4L552.4,387.9L552.9,391.2L541.3,387.1ZM478.2,394.7L477.1,391.4L477.6,388.2L474.2,383.7L472.0,383.8L471.0,382.0L471.8,376.3L474.9,374.0L475.1,371.9L476.6,370.4L476.3,365.2L481.4,364.7L483.2,368.2L485.4,369.5L490.4,369.9L492.0,372.3L492.7,371.9L494.5,374.9L494.2,375.8L493.1,376.5L493.6,378.9L491.5,380.9L491.8,382.9L494.2,386.6L496.8,386.9L499.4,389.1L501.1,391.3L501.2,393.3L502.5,393.9L488.4,405.2L480.0,398.9L478.2,394.7Z"/></a>
+<a class="muni" id="m-013463" data-code="013463" href="013463.html" aria-label="八雲町"><title>八雲町</title><path d="M123.5,520.7L121.3,520.3L120.2,521.5L115.6,518.8L113.0,519.6L106.8,515.3L107.6,514.3L106.8,513.0L104.4,514.0L103.6,516.9L94.5,516.0L91.0,517.9L85.7,509.7L82.4,508.0L75.4,507.4L77.3,502.2L76.8,500.1L80.0,497.0L82.9,498.1L84.7,495.0L87.7,494.4L86.4,490.8L86.8,489.6L85.7,489.4L85.2,487.3L86.5,485.9L89.9,486.2L92.6,483.2L92.4,481.6L94.0,481.3L93.1,479.6L92.6,478.4L93.8,477.4L96.7,477.1L97.6,475.0L99.1,475.2L100.4,472.9L107.0,469.7L107.8,469.7L106.9,470.6L108.3,472.0L112.1,470.8L114.9,472.7L112.6,481.4L113.4,489.6L115.8,492.3L119.0,493.8L124.9,494.7L126.5,497.5L131.5,501.1L127.8,503.6L124.8,508.5L126.8,509.9L128.5,514.2L127.9,515.6L129.4,519.2L128.9,522.9L125.6,523.0L123.5,520.7Z"/></a>
+<a class="muni" id="m-012165" data-code="012165" href="012165.html" aria-label="芦別市"><title>芦別市</title><path d="M306.1,350.7L304.4,350.1L302.2,343.7L300.8,342.8L301.1,341.1L297.7,338.1L299.5,334.1L298.0,332.3L299.3,331.1L298.6,330.3L299.4,329.1L298.3,327.8L298.2,322.6L300.4,319.6L299.4,315.2L300.3,313.0L301.6,311.9L303.8,312.7L304.7,309.8L307.6,307.7L308.4,305.4L306.5,303.9L302.7,304.7L305.7,301.0L305.5,294.6L304.3,292.2L304.8,290.8L313.1,290.0L314.5,291.3L317.6,290.1L317.8,288.5L319.8,287.3L322.9,290.0L323.0,299.7L324.4,303.0L326.5,304.0L326.4,305.9L328.1,309.6L331.0,311.3L331.4,312.4L330.0,314.5L331.3,321.2L328.5,326.0L329.6,328.0L323.2,332.5L323.9,335.0L322.3,336.0L321.3,338.9L323.1,342.0L322.0,350.0L313.0,352.7L308.9,349.5L306.1,350.7Z"/></a>
+<a class="muni" id="m-012190" data-code="012190" href="012190.html" aria-label="紋別市"><title>紋別市</title><path d="M412.6,238.4L410.5,237.5L411.5,235.3L410.7,233.6L411.6,232.3L410.4,230.0L413.4,225.3L411.4,219.0L413.9,217.0L415.7,211.6L417.9,209.8L417.9,206.1L415.4,204.7L413.6,205.2L411.1,201.2L408.6,200.0L407.4,197.0L409.3,196.4L410.0,193.2L412.5,192.8L413.9,190.5L417.5,191.2L418.9,190.3L419.2,188.2L422.9,187.8L423.3,185.8L426.2,183.1L426.3,180.6L430.1,183.0L433.9,185.0L435.5,187.0L434.8,187.7L435.5,189.7L437.3,189.8L436.6,190.7L438.6,192.4L455.9,202.0L450.8,205.8L446.5,212.0L440.7,216.7L441.0,223.2L436.8,222.6L435.0,226.9L432.4,228.8L431.9,230.8L430.4,230.9L428.8,233.1L429.1,233.9L427.7,234.3L424.2,232.4L420.8,233.8L419.6,235.9L416.0,236.5L414.6,239.6L412.6,238.4Z"/></a>
+<a class="muni" id="m-016411" data-code="016411" href="016411.html" aria-label="大樹町"><title>大樹町</title><path d="M392.3,466.7L391.9,465.0L389.7,464.0L387.6,464.8L385.2,459.7L385.8,455.4L382.4,452.6L383.2,448.5L379.5,447.5L379.2,444.4L383.4,443.4L389.8,445.8L392.4,443.1L397.8,443.3L399.9,441.4L403.3,443.2L419.0,443.9L420.7,444.3L420.3,445.1L421.5,445.7L420.9,447.0L428.7,450.4L432.9,448.6L435.2,449.7L437.0,453.2L444.8,450.5L440.5,445.9L440.0,441.5L436.4,441.2L435.5,438.7L436.2,433.2L438.3,433.1L438.1,431.6L440.4,429.0L443.5,430.7L444.0,433.3L445.9,435.4L447.1,434.4L448.1,435.1L447.6,437.0L449.5,437.9L450.2,440.1L451.9,440.1L451.4,441.6L452.3,443.9L445.0,454.4L438.2,466.8L435.9,464.5L428.2,462.0L419.1,462.8L417.3,464.6L413.6,464.7L411.6,466.1L404.1,464.9L400.9,466.7L400.9,469.2L397.4,473.0L392.3,466.7Z"/></a>
+<a class="muni" id="m-012149" data-code="012149" href="012149.html" aria-label="稚内市"><title>稚内市</title><path d="M248.9,68.8L247.8,65.7L248.1,60.4L252.8,53.1L252.8,50.2L251.5,50.0L252.9,49.8L251.5,49.8L254.8,47.3L257.0,42.5L254.6,36.0L255.5,29.6L257.9,31.2L258.9,33.6L261.1,34.5L259.4,34.0L259.5,36.2L259.3,35.0L260.0,35.1L259.7,36.0L260.3,35.4L260.6,36.4L262.2,35.7L262.4,37.2L264.4,37.0L266.1,36.2L266.3,34.7L268.3,36.0L271.5,35.7L278.6,31.0L280.2,27.8L279.5,27.2L280.1,23.0L282.0,20.4L286.2,18.9L287.8,20.0L288.8,20.8L289.7,24.8L294.8,28.9L298.5,37.0L297.5,40.1L295.8,40.4L295.5,41.7L288.9,44.7L288.6,45.9L290.3,48.9L288.6,51.7L292.0,53.1L291.7,55.9L293.5,58.1L292.3,60.9L286.7,61.9L282.3,66.2L282.6,68.8L278.5,68.9L278.6,67.0L276.8,66.4L275.2,67.5L274.3,66.4L275.8,65.4L274.2,63.8L271.8,65.5L268.8,61.4L270.3,60.0L268.2,54.8L265.1,56.1L264.8,60.3L257.6,60.2L256.9,62.1L254.5,64.0L250.6,65.3L251.6,69.8L248.9,68.8Z"/></a>
+<a class="muni" id="m-015601" data-code="015601" href="015601.html" aria-label="滝上町"><title>滝上町</title><path d="M403.5,250.8L401.3,248.7L398.7,249.6L395.5,246.5L391.2,248.8L385.8,249.0L386.3,247.0L384.9,245.9L385.8,241.8L387.3,239.9L386.8,237.0L385.9,235.4L384.3,235.6L384.5,233.7L383.5,232.6L384.8,230.9L382.9,228.4L383.9,226.2L382.5,225.3L382.9,222.7L380.9,220.0L380.5,215.8L383.2,216.1L385.1,214.4L384.8,212.1L383.7,211.2L384.1,209.0L383.3,206.9L384.0,205.8L387.7,205.4L388.8,207.3L393.5,206.9L396.4,204.7L397.3,200.5L405.0,196.4L407.4,197.0L408.6,200.0L411.1,201.2L413.9,204.8L417.9,206.0L418.2,209.3L415.7,211.6L413.9,217.0L411.4,219.0L413.4,225.3L410.4,230.0L411.6,232.0L410.7,233.6L411.5,235.4L410.6,237.9L407.5,239.0L407.0,240.9L408.1,241.6L408.7,244.1L403.5,250.8Z"/></a>
+<a class="muni" id="m-014729" data-code="014729" href="014729.html" aria-label="幌加内町"><title>幌加内町</title><path d="M308.6,251.9L305.6,248.1L303.9,243.4L304.7,241.7L302.1,234.5L302.9,232.1L298.6,230.4L300.2,228.4L298.3,223.4L301.0,219.8L300.3,215.6L302.1,211.2L297.8,209.1L297.4,207.8L298.2,206.7L297.4,205.5L299.8,204.5L299.7,203.5L298.3,200.9L296.1,200.6L297.0,199.6L296.1,197.4L299.1,196.0L298.3,193.6L299.2,190.0L296.7,188.6L295.1,181.6L299.7,178.7L301.7,175.4L304.0,175.1L305.3,169.9L310.4,170.1L313.4,173.2L315.6,173.4L316.7,175.5L319.0,179.3L322.3,181.3L326.0,180.7L326.7,187.3L324.7,188.6L325.0,191.1L321.9,193.9L325.6,199.5L323.7,200.6L322.2,197.8L317.1,195.6L315.1,195.9L315.6,198.0L314.7,198.6L313.0,197.4L311.0,201.0L312.2,202.7L313.8,201.5L315.2,202.1L313.8,208.3L310.9,210.6L312.3,211.7L312.7,214.3L311.6,215.7L314.2,220.7L314.1,222.5L311.8,224.7L311.2,230.6L317.6,235.4L319.1,239.1L318.2,240.6L319.5,242.1L318.3,245.3L313.9,246.0L308.6,251.9Z"/></a>
+<a class="muni" id="m-016659" data-code="016659" href="016659.html" aria-label="弟子屈町"><title>弟子屈町</title><path d="M554.4,324.1L548.4,321.1L546.1,322.0L547.1,323.7L543.8,325.9L541.6,325.4L538.8,320.8L536.3,321.2L534.5,319.3L530.0,319.2L526.0,315.3L526.9,314.4L526.5,311.2L527.9,308.8L525.3,307.4L526.5,305.8L526.7,301.7L524.7,296.7L526.2,291.2L531.2,286.3L530.8,284.2L536.8,280.9L540.3,281.6L541.7,283.2L548.1,281.9L550.7,283.7L552.4,284.7L553.0,287.4L555.9,288.4L557.5,294.3L560.2,294.4L561.8,296.0L562.6,299.3L560.0,302.7L564.3,310.4L561.8,310.2L562.8,312.2L562.0,315.1L562.6,315.7L560.7,317.4L560.6,321.8L557.7,323.5L558.7,326.4L557.1,326.5L554.4,324.1Z"/></a>
+<a class="muni" id="m-016683" data-code="016683" href="016683.html" aria-label="白糠町"><title>白糠町</title><path d="M502.1,393.4L501.2,393.3L501.1,391.3L499.4,389.1L496.8,386.9L494.2,386.6L491.8,382.9L491.5,380.9L493.6,378.9L493.2,376.0L494.5,375.0L492.7,371.9L492.0,372.3L489.9,369.6L486.2,369.7L483.2,368.2L481.5,364.7L476.4,365.1L478.5,360.8L477.8,359.0L479.3,358.2L478.7,355.6L480.9,352.6L480.0,350.7L481.1,349.1L481.2,346.8L482.3,346.9L484.0,344.7L483.4,340.9L484.3,340.1L485.8,341.5L488.0,338.5L491.2,337.2L491.2,335.7L492.7,334.2L495.0,333.9L497.1,330.8L502.9,328.4L504.2,329.0L505.6,331.9L503.9,334.5L504.3,335.4L503.1,336.1L503.0,338.1L501.2,338.3L500.6,340.6L498.8,341.7L498.1,346.5L500.4,349.7L501.3,356.2L505.6,359.0L505.5,362.3L510.3,365.5L511.2,371.8L512.1,373.4L514.5,374.1L517.4,374.6L518.3,373.6L519.5,376.4L525.4,378.4L524.4,381.5L526.0,382.9L518.6,385.2L502.1,393.4Z"/></a>
+<a class="muni" id="m-012092" data-code="012092" href="012092.html" aria-label="夕張市"><title>夕張市</title><path d="M293.2,400.5L291.8,396.3L289.0,395.0L290.0,393.5L289.9,391.6L287.9,389.1L287.2,386.6L287.9,384.1L283.7,382.4L283.7,378.2L282.7,376.9L283.9,374.7L283.7,369.5L286.5,367.7L290.5,367.7L291.3,368.9L293.1,366.8L294.4,368.3L296.6,368.3L297.4,366.8L296.0,362.6L296.5,361.8L298.9,361.4L300.5,358.8L302.9,358.9L306.3,355.0L309.1,354.3L309.6,350.3L312.4,352.4L316.4,352.5L318.3,351.8L318.7,350.4L322.2,350.2L322.6,354.0L319.6,359.4L320.5,362.8L319.3,363.3L318.3,367.2L320.9,372.8L326.4,375.8L327.4,378.0L323.1,381.1L322.6,384.6L320.3,385.0L319.6,387.3L317.8,386.2L314.0,389.3L311.4,388.3L309.9,389.6L308.8,389.0L307.9,390.0L308.0,393.1L304.4,394.7L304.1,397.8L301.3,401.4L299.6,400.6L298.5,402.7L293.9,402.2L293.2,400.5Z"/></a>
+<a class="muni" id="m-012041" data-code="012041" href="012041.html" aria-label="旭川市"><title>旭川市</title><path d="M323.0,299.7L322.4,295.6L323.5,291.4L321.9,288.3L319.8,287.3L313.7,290.1L311.5,285.5L311.5,280.0L312.1,279.8L310.8,277.6L313.7,276.7L313.5,273.7L316.6,270.7L316.1,268.9L318.0,267.3L314.7,261.7L315.9,259.4L315.4,257.9L309.8,256.6L309.8,253.9L308.5,252.1L314.6,245.7L317.6,245.8L318.5,244.7L322.4,247.1L321.2,253.5L323.2,256.7L322.0,258.8L323.7,261.3L323.0,263.3L323.6,268.8L325.3,268.9L325.1,267.9L330.0,263.1L333.9,261.0L331.5,258.5L333.9,256.1L333.4,253.1L334.6,249.7L338.1,246.0L340.9,261.3L345.7,267.3L346.4,266.8L347.3,269.2L348.9,269.2L349.8,270.8L351.9,270.2L352.8,272.9L355.6,272.3L358.3,274.3L361.4,274.0L363.8,276.0L367.9,274.9L370.4,279.7L369.7,281.0L370.3,284.0L365.2,284.4L362.5,281.9L359.8,281.5L357.9,278.7L351.6,278.3L345.9,274.3L342.7,275.5L342.4,281.6L335.0,277.1L333.8,278.4L335.7,283.1L337.9,285.1L344.8,290.6L351.2,289.3L351.5,291.6L342.2,293.1L337.7,287.1L334.0,286.7L334.7,289.1L333.5,290.5L333.6,292.3L329.4,294.6L328.6,297.9L326.6,299.8L327.3,301.2L326.5,304.0L324.4,303.0L323.0,299.7Z"/></a>
+<a class="muni" id="m-015458" data-code="015458" href="015458.html" aria-label="斜里町"><title>斜里町</title><path d="M580.8,273.3L577.1,272.4L570.5,264.1L567.4,262.4L566.5,255.2L560.3,255.6L560.0,249.7L571.1,250.3L572.0,249.4L571.1,250.6L585.3,248.2L589.4,245.3L589.2,244.1L590.8,242.2L597.3,237.7L599.9,232.2L600.9,232.7L604.2,228.6L606.4,227.9L608.2,224.0L613.9,220.5L619.2,214.8L626.7,210.2L631.0,201.7L636.0,196.6L637.1,193.8L638.7,193.4L640.2,189.3L642.0,189.2L640.7,191.5L640.1,200.1L638.0,201.9L638.3,202.8L635.7,206.7L636.5,209.6L635.8,211.1L636.7,211.7L635.1,212.8L635.3,214.1L625.5,218.8L623.7,222.1L622.3,222.3L618.5,230.0L615.9,232.2L613.5,232.2L611.8,237.2L608.3,238.7L606.2,243.0L607.0,246.0L604.2,249.0L598.6,250.1L597.9,251.8L596.7,252.0L595.9,254.7L593.8,256.1L596.7,257.5L596.7,260.0L592.4,265.4L592.1,269.1L590.3,269.1L589.8,267.3L587.4,267.8L585.9,272.1L580.8,273.3Z"/></a>
+<a class="muni" id="m-016021" data-code="016021" href="016021.html" aria-label="平取町"><title>平取町</title><path d="M298.1,446.2L299.2,444.0L301.7,443.8L302.2,442.3L305.6,440.8L305.5,438.2L307.2,432.6L310.3,426.8L312.3,425.6L312.7,422.8L315.1,422.2L315.8,419.2L318.2,419.6L324.1,415.2L325.5,407.7L324.7,405.2L326.1,401.9L325.6,399.6L326.7,398.2L328.4,399.2L330.5,398.1L332.4,398.8L332.5,402.9L334.6,403.7L334.2,408.3L332.6,411.8L333.1,412.8L339.6,414.0L340.5,415.4L342.7,415.0L344.9,414.7L346.2,413.4L346.1,411.8L349.0,409.9L352.3,408.9L353.9,412.5L359.3,415.2L360.2,417.8L364.7,418.4L365.6,420.1L364.0,423.0L361.8,421.7L357.3,422.1L356.5,420.3L352.6,421.7L349.9,427.0L350.4,429.4L349.6,430.5L350.4,431.6L349.6,432.6L349.9,434.4L348.9,435.1L344.7,435.2L342.3,438.1L338.4,436.6L328.2,438.0L325.4,437.5L324.0,435.0L321.4,437.1L319.7,435.7L319.4,436.8L316.4,437.7L315.1,440.3L313.3,441.2L311.1,445.8L309.3,446.4L304.7,451.3L300.8,448.8L298.5,448.8L299.1,447.4L298.1,446.2Z"/></a>
+<a class="muni" id="m-012351" data-code="012351" href="012351.html" aria-label="石狩市"><title>石狩市</title><path d="M215.0,358.7L218.9,356.2L218.6,352.4L220.5,351.8L219.7,350.8L220.6,351.5L219.7,350.6L222.8,349.1L232.7,334.9L233.1,322.4L225.7,307.9L228.6,297.3L225.0,289.8L223.8,283.4L222.6,279.5L223.5,276.3L227.1,277.6L230.7,276.2L231.9,280.0L237.0,281.3L241.1,284.7L243.4,289.2L249.0,294.2L250.8,297.7L249.2,301.0L240.5,300.6L243.3,305.2L242.8,307.4L246.2,310.5L246.2,315.7L247.2,316.6L246.8,321.8L244.8,326.2L244.2,333.8L242.9,337.9L240.7,339.3L238.1,345.2L235.4,347.4L233.7,346.4L231.5,348.4L232.2,348.8L232.5,353.7L230.8,353.9L228.9,357.4L225.7,357.1L223.1,361.1L217.8,363.2L214.2,359.6L215.0,358.7Z"/></a>
+<a class="muni" id="m-016497" data-code="016497" href="016497.html" aria-label="浦幌町"><title>浦幌町</title><path d="M459.2,418.9L459.8,410.9L458.2,410.1L455.9,404.7L458.7,401.4L454.9,397.4L458.0,392.9L456.6,387.5L458.4,386.0L457.5,382.2L459.3,378.3L456.6,375.4L456.0,371.8L457.3,369.6L458.9,369.7L460.5,367.4L470.1,360.8L474.5,359.0L477.8,359.0L478.5,360.7L477.4,363.7L476.2,365.4L476.6,370.4L475.1,371.9L474.9,374.0L471.8,376.3L471.0,382.0L472.0,383.8L474.2,383.7L477.6,388.2L477.1,391.4L479.4,396.6L478.8,397.5L488.4,405.2L483.4,410.2L483.8,411.2L483.2,410.3L483.7,411.4L482.5,411.3L468.0,425.0L463.3,424.6L463.3,425.8L461.1,425.8L459.2,418.9Z"/></a>
+<a class="muni" id="m-016624" data-code="016624" href="016624.html" aria-label="厚岸町"><title>厚岸町</title><path d="M568.0,385.7L562.9,384.9L561.7,382.7L562.4,380.7L561.7,378.8L564.8,374.6L568.5,373.7L570.8,367.8L573.1,367.6L571.1,360.8L572.8,360.4L572.7,362.5L573.4,362.4L576.2,359.4L577.0,359.6L576.8,361.3L578.6,358.6L578.6,357.0L580.7,355.3L587.5,357.7L586.7,357.0L587.5,356.1L585.9,354.2L580.9,351.5L581.6,349.2L580.4,343.5L574.7,341.0L573.5,337.2L572.2,336.3L572.0,331.9L575.5,333.2L578.2,336.9L588.7,339.6L592.2,342.5L593.3,341.9L597.6,346.0L597.5,347.7L601.7,352.0L599.9,354.3L601.0,355.2L598.7,358.0L601.1,361.0L607.5,364.6L605.0,367.5L605.8,371.2L604.1,371.8L603.1,373.8L606.1,379.3L606.2,383.4L603.2,385.3L599.2,383.8L598.6,385.2L596.6,384.0L594.0,384.6L591.4,382.3L591.4,380.7L589.1,380.4L589.8,379.0L589.0,377.3L591.4,375.4L586.1,374.0L583.4,375.1L578.4,382.2L576.8,382.7L577.0,383.8L568.0,385.7Z"/></a>
+<a class="muni" id="m-015440" data-code="015440" href="015440.html" aria-label="津別町"><title>津別町</title><path d="M502.1,315.5L497.4,314.0L497.6,312.9L495.8,311.9L496.2,310.3L494.6,309.9L494.5,307.6L491.3,305.9L489.2,307.1L485.0,303.3L483.3,299.0L480.2,297.2L479.9,295.2L478.5,293.7L478.9,289.8L483.3,289.4L484.4,288.0L484.7,286.8L482.9,285.7L483.5,283.6L487.1,280.3L491.4,280.9L493.3,276.7L496.0,278.2L497.1,277.2L502.9,277.4L507.9,271.8L509.4,272.5L512.1,276.1L511.6,276.5L514.1,282.4L515.6,283.8L514.8,289.5L516.5,292.2L519.7,292.4L521.7,295.0L524.8,296.2L525.8,301.1L526.7,301.7L526.5,305.8L525.0,308.0L522.7,306.8L520.9,308.9L519.2,306.8L516.7,306.0L514.9,308.7L510.7,308.3L509.5,310.2L510.2,311.8L509.5,314.1L505.0,316.0L502.1,315.5Z"/></a>
+<a class="muni" id="m-015865" data-code="015865" href="015865.html" aria-label="むかわ町"><title>むかわ町</title><path d="M292.9,448.2L291.0,448.0L289.4,450.4L282.9,443.5L280.0,442.0L280.1,440.8L285.0,437.5L285.7,434.2L292.6,434.0L292.6,425.6L297.4,422.3L297.7,420.3L302.2,414.7L302.7,411.1L304.6,409.5L303.3,405.9L303.9,403.9L302.8,404.1L301.3,401.4L304.1,397.8L304.4,394.7L306.9,393.2L308.0,393.1L307.9,390.0L308.8,389.0L309.9,389.6L311.4,388.3L314.0,389.3L316.3,387.8L316.2,386.8L317.9,386.2L319.6,387.3L320.3,385.0L321.8,384.7L322.6,387.1L321.4,389.7L324.4,391.0L325.5,394.3L327.8,395.8L325.6,399.6L326.1,401.9L324.7,405.2L325.5,407.6L324.8,412.6L324.1,415.2L318.2,419.6L315.8,419.2L315.1,422.2L312.7,422.8L312.3,425.6L310.3,426.8L307.2,432.6L305.3,441.1L302.2,442.3L301.7,443.8L299.2,444.0L294.1,448.8L292.9,448.2Z"/></a>
+<a class="muni" id="m-016331" data-code="016331" href="016331.html" aria-label="上士幌町"><title>上士幌町</title><path d="M438.6,355.2L436.4,355.1L436.5,353.6L424.2,351.6L424.7,350.8L408.2,346.5L410.0,338.8L412.5,336.5L412.4,335.1L409.2,331.1L407.5,326.8L403.7,327.1L400.8,325.3L400.2,320.9L400.8,316.6L402.2,314.3L398.4,307.6L401.2,301.6L403.8,302.4L412.4,296.7L415.6,296.8L416.7,298.5L419.2,298.3L419.8,299.6L421.1,299.7L420.8,302.2L422.1,303.1L421.2,305.8L422.4,311.0L420.9,312.0L419.6,317.7L422.2,320.5L421.7,321.9L423.0,323.5L422.2,326.7L427.1,329.0L428.0,331.9L430.8,334.7L430.2,337.2L437.4,338.4L440.6,341.0L439.5,347.1L440.5,347.2L439.4,349.5L440.0,351.5L438.7,352.5L438.6,355.2Z"/></a>
+<a class="muni" id="m-016926" data-code="016926" href="016926.html" aria-label="中標津町"><title>中標津町</title><path d="M593.6,313.2L587.4,313.9L583.0,313.2L581.1,311.5L580.0,312.5L572.0,303.6L562.6,299.4L561.7,295.9L564.1,294.7L563.9,293.3L566.2,291.1L569.2,292.4L573.1,288.5L575.9,287.4L575.8,286.2L577.2,284.6L579.9,284.1L583.0,281.5L586.7,282.5L588.7,281.3L593.7,283.1L594.0,284.6L608.8,292.3L612.6,290.3L615.0,290.8L615.1,292.1L613.0,295.2L618.6,301.4L607.7,305.3L610.3,308.5L604.1,314.9L599.9,316.0L596.2,312.2L593.6,313.2Z"/></a>
+<a class="muni" id="m-014699" data-code="014699" href="014699.html" aria-label="美深町"><title>美深町</title><path d="M319.0,179.3L315.7,173.5L313.4,173.2L313.0,172.1L314.5,167.0L316.1,166.4L316.1,164.6L314.1,160.2L314.4,157.1L311.6,154.3L312.7,151.5L315.2,151.1L314.9,149.5L316.4,147.5L319.2,147.5L321.9,144.1L326.8,143.8L331.8,141.7L333.7,143.2L336.0,142.5L335.3,144.9L338.3,148.5L342.3,149.3L343.1,153.1L344.4,153.5L344.3,155.1L346.2,154.4L347.7,150.6L349.0,149.8L351.7,149.8L351.8,151.8L354.4,152.8L360.2,152.4L360.3,154.7L361.6,155.3L359.0,160.1L360.4,161.9L357.8,164.2L357.5,166.3L354.9,170.3L355.4,171.2L354.4,174.0L347.4,174.5L344.2,173.2L342.3,170.1L337.3,170.9L335.6,168.8L331.2,172.9L328.2,172.4L324.9,175.0L325.7,180.2L323.2,181.7L319.0,179.3Z"/></a>
+<a class="muni" id="m-016071" data-code="016071" href="016071.html" aria-label="浦河町"><title>浦河町</title><path d="M373.5,502.5L368.5,500.0L363.0,499.0L360.7,495.9L363.0,494.5L362.8,493.3L364.4,491.8L367.2,491.5L369.4,489.2L371.4,483.1L373.2,481.3L372.6,478.5L373.4,475.9L375.8,471.9L374.1,467.2L374.3,464.3L383.5,461.4L383.7,459.7L385.0,459.3L387.6,464.8L389.6,464.0L391.9,465.0L392.2,466.8L396.4,472.7L402.5,479.1L403.2,482.0L405.2,482.9L405.4,484.7L408.6,485.4L409.6,489.2L405.3,491.5L404.1,494.0L400.2,493.4L396.4,495.7L390.4,496.6L386.3,500.1L384.9,502.8L385.4,503.7L383.2,507.0L378.1,506.2L371.9,502.8L373.5,502.5Z"/></a>
+<a class="muni" id="m-014591" data-code="014591" href="014591.html" aria-label="美瑛町"><title>美瑛町</title><path d="M358.3,315.6L356.3,314.6L354.8,312.1L355.3,310.8L353.3,308.8L350.0,309.8L347.7,308.7L345.9,310.1L343.2,309.4L338.0,303.1L337.5,305.5L335.0,304.9L334.6,314.2L330.2,315.3L331.4,312.3L328.1,309.6L326.4,305.9L327.3,301.2L326.6,299.8L328.6,297.9L330.3,293.4L332.2,293.7L333.6,292.3L333.5,290.5L334.7,289.1L334.0,286.7L337.7,287.1L342.2,293.1L345.8,292.7L353.1,291.0L355.9,292.4L365.1,291.7L373.7,293.5L378.8,291.9L380.6,293.8L381.1,292.2L383.2,292.3L384.8,290.7L387.9,286.2L388.3,288.4L386.0,298.7L386.4,300.8L383.0,301.0L381.8,303.4L381.8,306.4L380.6,307.2L377.4,306.2L377.9,308.4L367.6,317.4L367.2,320.1L364.9,322.3L358.3,315.6Z"/></a>
+<a class="muni" id="m-012025" data-code="012025" href="012025.html" aria-label="函館市"><title>函館市</title><path d="M176.9,562.6L164.4,559.0L160.3,560.3L158.8,562.1L159.2,563.3L157.2,564.0L156.1,560.5L157.1,557.5L158.7,560.1L159.4,557.1L157.8,554.4L158.9,553.0L156.4,549.1L160.1,547.9L162.1,544.9L163.9,544.2L166.0,536.4L167.2,537.1L170.1,533.2L170.7,533.6L171.8,531.8L171.8,527.4L174.1,525.2L175.2,525.5L178.6,528.4L181.6,535.4L183.1,535.7L184.2,538.8L189.4,541.9L193.9,542.1L199.9,544.7L203.9,547.6L203.6,550.9L206.9,552.4L207.9,554.1L204.6,557.6L199.8,557.5L196.6,561.5L196.5,563.5L193.8,564.8L193.8,566.1L192.0,565.8L191.4,567.2L183.7,568.2L181.4,564.7L176.9,562.6Z"/></a>
+<a class="muni" id="m-014621" data-code="014621" href="014621.html" aria-label="南富良野町"><title>南富良野町</title><path d="M369.4,381.3L367.1,378.9L366.1,379.4L359.8,372.0L355.2,371.1L355.3,367.5L351.0,364.2L347.7,363.3L344.0,366.2L344.1,368.0L339.7,370.5L330.4,367.5L329.8,369.4L328.2,370.2L327.9,373.6L325.6,375.4L323.6,375.1L320.9,372.8L318.3,367.2L319.3,363.3L320.5,362.8L319.6,359.4L322.6,354.0L321.8,348.6L323.9,348.3L323.8,349.8L326.7,353.8L326.7,358.6L328.5,359.4L332.1,358.5L331.9,356.4L333.7,355.5L334.2,352.4L338.3,353.1L339.9,356.9L342.8,357.5L345.2,356.8L347.9,354.2L352.0,355.2L354.6,354.2L356.4,351.8L359.7,350.9L363.2,346.8L362.2,345.2L363.7,343.1L362.8,340.9L363.7,339.9L358.7,333.1L361.1,331.1L362.9,327.2L362.7,324.5L363.7,324.3L368.2,330.6L371.0,331.9L372.5,331.0L373.3,332.6L371.3,333.3L369.9,336.6L369.8,340.8L371.0,344.2L369.6,346.6L370.5,347.8L369.6,348.9L369.9,350.8L372.7,353.5L373.1,356.4L374.4,357.5L372.8,359.2L372.9,364.5L370.8,365.9L371.4,366.6L369.9,368.8L370.7,369.9L368.9,371.5L371.0,374.1L371.7,377.2L371.8,380.6L369.4,381.3Z"/></a>
+<a class="muni" id="m-015636" data-code="015636" href="015636.html" aria-label="雄武町"><title>雄武町</title><path d="M354.6,176.2L354.0,174.5L355.7,168.5L357.5,166.3L358.5,163.0L360.4,161.9L359.0,160.1L361.6,155.3L360.3,154.7L360.5,153.4L364.8,151.5L364.4,149.7L366.3,147.6L370.4,145.9L372.6,146.9L375.8,146.1L380.9,139.4L389.9,147.8L390.4,149.8L392.1,151.1L391.5,151.6L399.2,159.8L402.3,162.1L404.0,161.7L404.1,163.6L408.0,166.6L406.4,170.2L402.2,173.4L399.9,172.0L396.6,174.6L391.7,173.3L390.0,174.0L388.5,170.9L386.1,173.6L386.5,174.7L381.9,175.2L380.7,174.0L381.6,172.1L375.4,173.0L373.1,171.1L371.4,172.8L370.2,171.6L368.3,172.0L367.3,168.4L364.3,170.2L360.9,175.3L354.6,176.2Z"/></a>
+<a class="muni" id="m-014681" data-code="014681" href="014681.html" aria-label="下川町"><title>下川町</title><path d="M380.8,215.6L376.7,218.0L374.5,213.9L371.3,212.4L370.4,210.7L366.1,212.5L365.8,214.0L364.6,211.3L361.9,212.3L360.7,214.0L357.5,213.7L359.8,209.6L358.3,208.5L358.6,207.4L356.9,203.7L355.3,202.2L355.9,201.1L354.5,199.4L354.6,197.2L348.2,196.5L350.5,191.9L352.4,191.3L353.8,186.6L351.7,182.3L351.9,178.1L353.8,175.9L360.9,175.3L364.3,170.2L367.3,168.4L367.9,171.7L370.2,171.6L371.2,172.8L373.1,171.1L375.4,173.0L381.6,172.2L380.7,174.0L381.9,175.2L378.5,178.0L379.7,181.2L379.0,182.5L379.6,183.8L378.3,185.6L378.2,187.9L376.8,189.3L376.8,190.6L379.1,191.0L379.3,199.1L382.7,201.3L384.4,205.4L383.3,206.9L384.1,209.0L383.7,211.2L384.8,212.1L385.1,214.4L383.2,216.1L380.8,215.6Z"/></a>
+<a class="muni" id="m-014826" data-code="014826" href="014826.html" aria-label="小平町"><title>小平町</title><path d="M256.7,238.4L257.5,235.0L256.6,217.2L257.4,207.8L260.0,207.4L264.8,210.7L263.8,213.5L266.5,214.8L269.0,217.9L269.1,222.9L273.3,225.3L276.2,221.4L280.7,223.2L284.8,220.6L287.1,221.8L287.6,217.1L294.3,217.4L296.9,216.9L298.6,213.9L300.8,214.6L300.4,218.6L301.0,219.8L298.3,223.4L300.2,228.4L298.6,230.4L299.8,231.3L298.5,235.7L299.1,236.7L297.4,236.8L297.1,238.4L292.5,237.5L291.4,239.3L287.6,238.4L285.6,240.8L285.7,243.7L282.5,244.7L281.9,246.2L280.7,246.5L278.2,243.5L276.3,243.1L275.6,244.1L271.8,244.3L270.1,247.5L266.0,249.2L263.5,245.4L259.0,243.4L256.7,240.5L256.7,238.4Z"/></a>
+<a class="muni" id="m-013714" data-code="013714" href="013714.html" aria-label="せたな町"><title>せたな町</title><path d="M73.2,502.5L70.5,495.8L64.3,494.8L64.0,493.6L62.3,493.3L60.1,489.2L61.3,486.9L59.2,482.4L60.7,475.8L64.3,472.6L67.1,466.3L67.2,460.9L68.3,459.6L67.5,453.9L67.6,450.4L65.1,441.3L65.7,440.7L65.2,438.2L77.3,438.1L77.7,439.0L76.5,440.7L77.0,441.7L84.6,442.9L86.8,446.5L86.7,448.0L80.5,453.2L82.7,457.9L79.0,464.1L79.3,465.8L77.9,466.6L78.2,467.4L75.5,467.1L79.4,470.2L78.2,473.0L79.7,475.7L79.7,478.0L82.2,483.0L82.4,485.6L86.8,489.5L87.7,494.4L84.7,495.0L82.9,498.1L80.0,497.0L76.8,500.1L77.3,502.2L75.7,506.9L73.2,502.5Z"/></a>
+<a class="muni" id="m-016934" data-code="016934" href="016934.html" aria-label="標津町"><title>標津町</title><path d="M616.0,298.5L613.0,295.2L615.1,292.1L615.0,290.8L612.6,290.3L608.8,292.3L594.8,285.6L593.5,283.0L588.7,281.3L586.7,282.5L583.0,281.5L578.7,283.9L577.7,280.2L577.6,272.7L585.3,272.5L586.8,270.8L586.5,269.0L588.9,267.3L589.8,267.3L590.3,269.1L592.2,269.0L592.4,265.4L596.7,260.0L596.7,257.5L593.8,256.1L601.5,252.4L606.2,254.4L609.1,257.5L612.0,258.1L617.0,258.4L615.4,264.2L613.1,266.3L613.5,268.1L612.8,269.4L613.9,274.7L621.1,286.5L620.0,285.9L621.0,288.5L632.3,293.8L627.2,292.7L627.7,294.7L626.7,293.9L625.5,295.0L624.5,298.4L620.8,301.2L618.5,301.2L616.0,298.5Z"/></a>
+<a class="muni" id="m-015113" data-code="015113" href="015113.html" aria-label="猿払村"><title>猿払村</title><path d="M306.5,82.3L304.1,81.6L302.9,79.8L302.9,81.0L298.2,85.0L296.7,81.7L293.4,80.8L291.5,78.7L291.6,76.5L294.9,73.2L293.4,68.3L292.0,67.8L290.6,64.9L293.0,62.4L292.5,59.5L293.5,58.1L291.7,55.9L292.0,53.1L288.6,51.7L290.3,48.9L288.6,45.9L290.3,43.4L294.1,42.2L297.5,40.1L298.1,36.3L310.8,44.8L320.4,58.9L328.9,69.1L326.2,71.2L319.1,66.6L316.4,69.0L314.3,68.5L312.1,71.0L312.3,73.3L310.3,74.3L312.7,77.2L313.6,80.2L313.5,82.5L312.3,82.9L311.7,85.0L312.0,86.4L309.4,86.5L306.8,84.3L306.5,82.3Z"/></a>
+<a class="muni" id="m-014869" data-code="014869" href="014869.html" aria-label="遠別町"><title>遠別町</title><path d="M292.9,180.1L292.7,178.7L290.1,176.4L290.1,174.3L286.5,173.4L283.1,170.5L283.9,167.8L282.1,166.0L285.5,163.2L284.9,161.1L286.0,158.4L284.8,154.5L285.4,152.5L278.5,151.8L277.8,150.4L275.2,150.3L273.3,146.5L271.2,146.2L269.6,133.9L270.4,134.4L268.1,122.0L277.5,119.6L277.5,117.1L278.3,116.6L279.9,121.5L281.2,121.6L280.8,123.6L281.7,125.7L282.2,126.8L281.4,128.0L283.2,128.4L291.9,126.0L291.8,128.8L290.4,130.9L291.3,133.5L292.8,134.1L292.1,136.2L293.0,137.0L292.9,139.1L291.7,139.6L292.6,143.6L293.9,144.2L293.2,145.3L293.8,146.6L293.2,148.4L294.4,149.1L293.8,152.1L297.1,154.1L298.6,158.8L297.1,161.9L297.7,163.1L301.9,167.9L304.6,168.1L305.0,171.0L304.0,175.1L301.7,175.4L299.7,178.7L295.1,181.6L296.2,184.0L296.2,187.1L294.4,186.7L292.9,180.1Z"/></a>
+<a class="muni" id="m-012076" data-code="012076" href="012076.html" aria-label="帯広市"><title>帯広市</title><path d="M384.4,435.5L382.8,434.2L383.9,428.1L383.1,426.6L379.5,427.6L375.8,426.5L372.5,427.9L371.9,422.5L369.5,422.6L368.4,420.5L364.8,419.4L365.8,416.0L373.1,414.8L374.6,416.5L386.4,417.9L386.7,419.9L390.8,422.5L397.1,414.3L400.9,413.2L405.2,410.1L410.1,403.1L412.8,397.3L409.3,397.6L408.9,393.1L409.4,390.7L411.1,389.3L413.3,390.5L417.7,390.2L418.8,391.8L423.3,391.8L421.5,393.4L419.8,397.5L421.1,398.3L421.1,401.0L418.7,408.4L421.4,409.6L420.6,411.3L423.2,412.5L421.9,415.6L425.5,416.6L422.6,425.4L419.2,424.6L417.4,425.8L418.1,422.2L416.0,421.6L413.1,421.2L412.1,422.7L408.2,421.2L405.0,425.4L406.0,426.7L402.2,432.8L400.7,433.4L400.5,434.9L393.5,437.4L389.0,436.2L387.1,438.0L384.4,435.5Z"/></a>
+<a class="muni" id="m-016489" data-code="016489" href="016489.html" aria-label="陸別町"><title>陸別町</title><path d="M466.3,329.4L467.5,326.8L471.0,325.8L471.4,322.6L472.7,322.3L474.3,319.1L472.2,318.1L468.3,319.4L465.3,316.4L461.5,314.8L458.2,317.7L454.5,316.2L445.2,318.0L446.8,306.2L449.6,303.2L451.8,303.5L454.3,296.3L457.1,296.8L462.0,295.1L463.6,292.8L462.9,290.6L468.5,292.3L470.2,290.3L473.2,290.2L474.4,290.6L474.9,293.3L478.5,292.7L479.7,295.1L480.2,297.2L483.3,299.0L485.0,303.3L489.2,307.1L491.3,305.9L494.5,307.6L494.6,309.9L496.2,310.2L495.8,311.9L496.8,312.5L490.9,314.1L484.5,311.0L483.8,311.7L484.8,313.5L482.9,314.7L483.7,317.2L481.3,321.1L482.0,322.5L479.9,324.4L479.5,326.6L477.5,327.0L475.7,328.5L475.7,330.0L470.8,332.6L468.7,332.2L468.1,330.3L466.3,329.4Z"/></a>
+<a class="muni" id="m-014711" data-code="014711" href="014711.html" aria-label="中川町"><title>中川町</title><path d="M305.9,169.9L304.9,170.0L304.5,168.0L300.5,166.9L297.7,163.1L297.1,161.9L298.6,158.8L297.1,154.1L294.6,153.1L293.6,151.3L294.4,150.4L293.2,148.4L293.9,144.2L292.6,143.6L291.7,139.6L292.9,139.1L293.0,137.0L292.1,136.2L292.8,134.1L291.3,133.5L290.4,130.9L291.8,128.8L293.0,123.0L293.4,120.4L292.6,118.3L293.9,116.8L291.8,112.3L293.6,109.4L295.9,107.9L296.4,109.0L306.8,108.4L309.6,113.0L308.5,115.2L310.2,115.6L309.4,121.9L311.0,123.4L309.8,125.9L310.0,128.3L308.0,132.3L310.2,133.5L308.3,134.8L307.5,137.8L309.5,138.6L308.6,143.9L310.6,144.9L310.2,146.7L312.7,149.5L312.9,152.0L311.6,154.3L314.4,157.1L313.9,159.3L316.0,162.9L316.1,166.3L314.5,167.0L313.0,172.1L309.0,169.5L305.9,169.9Z"/></a>
+<a class="muni" id="m-012297" data-code="012297" href="012297.html" aria-label="富良野市"><title>富良野市</title><path d="M326.7,358.5L326.3,352.7L323.8,349.8L323.9,348.3L322.2,348.6L323.1,342.0L321.3,338.9L322.3,336.0L323.9,335.0L323.5,331.9L329.6,328.0L328.5,326.5L329.2,324.8L329.9,327.8L337.4,331.8L338.9,329.4L348.1,330.4L354.4,326.1L357.5,327.0L363.0,325.0L361.1,331.1L358.7,333.2L363.7,339.9L362.8,340.9L363.7,343.1L362.2,345.2L363.2,346.8L359.7,350.9L356.4,351.8L354.6,354.2L352.0,355.2L347.9,354.2L345.2,356.8L342.8,357.5L339.9,356.9L338.3,353.1L334.2,352.4L333.7,355.5L331.9,356.4L332.1,358.5L330.3,358.5L329.6,359.9L326.7,358.5Z"/></a>
+<a class="muni" id="m-015202" data-code="015202" href="015202.html" aria-label="幌延町"><title>幌延町</title><path d="M264.0,106.3L257.7,89.8L258.9,87.2L265.1,82.8L268.3,83.6L268.7,86.0L269.9,86.8L274.0,87.2L275.7,86.9L279.1,82.0L282.0,83.1L285.8,82.2L289.7,83.8L294.5,80.8L296.7,81.7L298.2,85.0L302.9,81.0L302.9,79.8L304.1,81.6L306.6,82.0L306.8,84.3L310.1,86.9L309.2,88.8L310.9,89.7L308.9,93.0L310.1,96.0L310.5,98.0L307.7,101.1L307.9,103.9L306.1,106.8L307.0,108.2L305.5,109.0L296.1,109.0L295.2,107.1L291.9,109.1L291.4,106.3L288.1,109.1L287.4,107.1L285.6,107.5L285.2,109.0L283.4,107.6L284.2,106.0L279.8,104.2L279.6,98.9L277.7,95.3L268.4,96.5L263.2,100.9L265.6,111.7L264.8,111.9L265.4,111.0L264.0,106.3Z"/></a>
+<a class="muni" id="m-016420" data-code="016420" href="016420.html" aria-label="広尾町"><title>広尾町</title><path d="M428.8,502.6L425.7,503.4L422.6,500.4L420.5,500.9L418.6,499.3L416.9,495.0L414.1,493.8L412.9,491.9L413.0,490.2L409.7,489.1L408.6,485.4L405.4,484.7L405.3,483.1L403.2,482.0L402.5,479.1L398.5,475.7L397.4,473.0L400.9,469.2L400.9,466.7L404.0,464.9L411.6,466.1L413.6,464.7L417.3,464.6L419.1,462.8L423.4,462.3L428.2,462.0L435.9,464.5L438.1,466.5L436.6,469.8L431.8,481.1L431.6,482.2L433.0,483.2L431.7,482.3L431.8,484.1L430.9,483.9L431.1,485.3L433.8,483.0L431.5,484.7L429.8,489.5L429.7,491.4L431.3,494.5L431.0,496.4L432.6,497.5L432.4,501.4L431.4,503.5L428.8,502.6Z"/></a>
+<a class="muni" id="m-012246" data-code="012246" href="012246.html" aria-label="千歳市"><title>千歳市</title><path d="M214.4,424.4L213.7,426.0L210.7,425.5L208.3,427.7L206.3,419.4L209.1,413.5L212.4,412.5L211.2,410.2L212.5,408.3L216.7,409.9L216.7,411.0L218.9,409.2L222.3,409.4L227.6,411.9L227.8,409.9L229.3,409.0L234.7,409.5L234.7,408.2L237.1,408.6L240.1,407.1L249.0,406.8L248.6,405.2L251.4,403.2L256.4,393.1L257.4,394.9L256.5,395.8L256.6,398.5L258.2,398.6L259.6,395.3L261.1,397.2L262.2,396.9L262.5,394.7L265.7,393.5L267.3,391.4L267.3,389.2L271.0,392.7L277.4,392.1L279.3,393.7L272.6,397.9L271.0,400.3L270.9,405.5L268.2,406.6L269.4,407.9L269.1,410.0L268.0,410.3L267.4,412.4L263.2,415.0L251.5,415.3L247.5,419.6L230.8,416.4L231.5,422.4L228.7,426.8L227.5,426.6L225.8,428.4L220.8,428.0L218.0,424.9L216.5,425.2L215.4,423.7L214.4,424.4Z"/></a>
+<a class="muni" id="m-016047" data-code="016047" href="016047.html" aria-label="新冠町"><title>新冠町</title><path d="M328.3,476.1L327.9,476.8L321.6,472.3L316.1,465.7L321.5,463.8L324.0,460.7L325.2,457.0L324.8,454.4L326.4,451.7L327.9,451.3L327.9,447.8L333.2,448.4L335.7,445.1L340.5,443.8L341.6,441.0L345.6,440.2L343.5,437.1L344.7,435.2L348.4,435.4L349.9,434.4L349.6,432.6L350.4,431.5L349.6,430.5L350.4,429.4L350.5,425.0L351.7,424.7L352.4,422.0L355.2,420.4L356.5,420.3L357.3,422.1L361.8,421.7L363.7,423.1L365.3,422.0L365.6,420.1L368.4,420.5L369.5,422.6L371.4,422.2L371.9,427.0L372.8,428.0L372.2,429.5L371.5,430.9L370.0,430.4L363.3,432.4L357.8,439.2L352.7,440.1L351.0,446.7L352.1,448.2L351.5,449.5L352.1,451.6L350.7,453.0L350.5,454.8L345.8,457.4L342.4,463.7L338.8,466.0L336.9,469.3L328.3,476.1Z"/></a>
+<a class="muni" id="m-016675" data-code="016675" href="016675.html" aria-label="鶴居村"><title>鶴居村</title><path d="M541.3,371.4L536.3,370.3L535.6,371.4L533.8,371.3L531.7,369.9L528.3,362.0L528.6,359.3L527.4,358.8L525.1,350.0L522.8,346.2L518.9,343.6L515.5,338.4L515.6,336.3L517.6,336.4L517.0,334.0L517.7,333.7L517.9,330.8L520.4,328.2L520.9,326.1L527.0,319.9L526.1,318.4L526.9,317.1L532.2,321.5L534.0,326.1L532.8,329.2L536.6,330.4L540.5,335.7L541.0,342.7L546.7,347.7L548.8,352.6L547.2,356.1L549.2,359.7L548.9,361.9L544.5,365.9L543.7,367.8L543.8,372.0L541.3,371.4Z"/></a>
+<a class="muni" id="m-014630" data-code="014630" href="014630.html" aria-label="占冠村"><title>占冠村</title><path d="M326.0,394.6L324.4,391.0L322.0,390.5L321.4,389.0L322.6,387.1L322.1,385.2L323.1,381.1L327.3,378.0L325.6,375.4L327.9,373.6L328.2,370.2L329.8,369.4L330.4,367.5L339.6,370.5L344.1,368.0L344.0,366.2L346.8,363.4L349.4,363.6L355.3,367.5L355.2,371.1L359.8,372.0L366.1,379.4L367.0,378.9L368.4,380.2L369.0,381.1L366.8,383.7L363.8,383.8L362.5,385.1L359.0,384.4L354.3,387.3L352.6,390.8L352.7,392.7L350.0,395.3L347.4,393.5L345.5,394.9L343.7,393.5L339.2,395.2L335.7,392.0L334.6,392.3L335.2,394.8L332.7,398.7L330.5,398.1L328.4,399.2L326.8,398.2L327.8,395.8L326.0,394.6Z"/></a>
+<a class="muni" id="m-016012" data-code="016012" href="016012.html" aria-label="北海道日高町"><title>日高町</title><path d="M358.5,415.2L353.7,412.3L352.3,408.9L346.5,411.5L346.0,413.8L343.6,415.1L340.5,415.4L339.6,414.0L333.1,412.8L332.7,411.4L334.9,405.2L334.3,403.4L332.7,403.2L331.9,400.2L335.2,394.8L334.6,392.3L337.3,392.8L339.8,395.1L343.7,393.5L345.5,394.9L347.4,393.5L350.0,395.3L352.7,392.7L352.6,390.8L354.3,387.3L359.0,384.4L362.5,385.1L363.8,383.8L366.4,383.9L369.0,381.1L372.7,384.0L371.3,387.6L374.2,393.2L371.9,397.2L373.4,400.8L375.3,402.2L370.0,405.2L368.2,410.7L368.2,414.8L365.8,416.0L364.7,418.4L360.2,417.8L359.7,415.7L358.5,415.2ZM305.9,459.1L300.8,458.8L300.0,457.6L295.7,456.7L289.4,450.4L291.0,448.0L294.1,448.8L297.8,445.8L299.1,447.4L298.5,448.8L300.8,448.8L304.7,451.3L309.3,446.4L311.1,445.8L313.3,441.2L315.1,440.3L316.7,437.5L319.4,436.8L319.7,435.7L321.6,437.0L322.7,435.7L324.0,435.0L325.4,437.5L328.2,438.0L338.4,436.6L342.3,438.1L343.5,437.1L345.6,440.2L341.6,441.0L340.5,443.8L335.7,445.1L333.2,448.4L327.8,447.8L327.9,451.3L326.4,451.7L324.8,454.4L325.2,457.0L324.0,460.6L321.6,463.8L318.6,465.5L316.3,465.9L314.0,464.2L314.5,463.4L312.9,461.8L305.9,459.1Z"/></a>
+<a class="muni" id="m-013706" data-code="013706" href="013706.html" aria-label="今金町"><title>今金町</title><path d="M84.1,487.3L82.4,485.6L82.2,483.0L80.5,480.4L79.6,475.3L78.2,473.0L79.4,470.2L75.5,467.1L78.4,467.3L77.9,466.6L79.7,464.8L79.0,464.0L82.0,460.1L82.6,457.0L80.7,454.7L80.8,452.7L86.7,448.0L87.6,445.8L89.1,446.8L92.2,446.1L95.9,448.0L100.0,442.1L99.1,439.3L99.5,437.9L101.7,437.6L103.1,438.4L103.8,442.6L107.9,445.0L109.3,444.6L109.6,446.5L111.5,447.5L105.5,458.7L108.5,468.3L107.8,469.7L100.4,472.9L99.0,475.2L97.6,475.0L96.7,477.1L92.6,478.4L94.0,481.3L92.4,481.6L92.6,483.2L89.9,486.2L86.5,485.9L86.0,487.2L84.1,487.3Z"/></a>
+<a class="muni" id="m-012131" data-code="012131" href="012131.html" aria-label="苫小牧市"><title>苫小牧市</title><path d="M232.0,443.7L232.7,442.9L224.4,435.4L223.7,432.9L224.2,429.1L228.7,426.8L231.5,422.5L230.8,416.4L247.5,419.6L251.5,415.3L262.2,415.6L265.9,413.1L266.2,417.8L265.3,419.1L266.5,421.4L271.5,426.2L274.6,425.8L275.1,429.4L273.3,430.6L273.5,436.5L271.8,439.8L270.0,439.1L270.5,437.9L269.3,438.9L268.7,437.5L263.6,436.3L255.8,435.8L253.6,437.2L255.4,435.0L261.3,432.5L261.0,431.8L254.6,434.8L253.4,433.9L253.4,436.2L252.6,435.9L253.1,437.0L252.1,436.2L243.1,438.4L232.0,443.7Z"/></a>
+<a class="muni" id="m-012211" data-code="012211" href="012211.html" aria-label="名寄市"><title>名寄市</title><path d="M345.2,207.2L344.0,206.4L342.3,201.5L339.0,201.5L338.3,199.0L325.4,199.0L321.9,193.9L325.0,191.1L324.7,188.6L326.7,187.3L324.7,175.4L327.9,172.5L331.2,173.0L333.8,170.5L335.7,168.8L337.3,170.9L341.6,169.8L345.5,173.9L354.2,174.2L351.3,179.4L352.7,185.4L353.8,186.5L352.9,190.4L350.5,191.9L348.2,196.5L354.6,197.2L354.5,199.4L355.9,201.1L355.3,202.2L356.5,202.9L358.6,207.4L358.2,208.5L359.8,210.0L357.4,213.5L353.9,213.4L349.2,210.6L347.5,211.8L345.2,207.2Z"/></a>
+<a class="muni" id="m-013625" data-code="013625" href="013625.html" aria-label="上ノ国町"><title>上ノ国町</title><path d="M96.7,587.1L95.8,587.7L94.1,585.3L90.7,585.6L87.3,580.2L82.8,579.1L84.6,570.9L90.9,560.6L91.1,554.4L93.7,554.0L95.2,554.6L96.5,551.7L98.0,553.3L105.9,553.7L107.0,552.5L107.1,550.5L105.3,548.8L105.7,547.2L111.6,549.5L121.1,557.3L119.4,562.4L120.3,563.9L119.5,566.3L115.5,567.4L115.3,571.4L113.2,574.0L113.1,575.6L106.1,580.7L104.7,580.3L104.0,584.2L101.1,587.3L96.7,587.1Z"/></a>
+<a class="muni" id="m-015164" data-code="015164" href="015164.html" aria-label="豊富町"><title>豊富町</title><path d="M257.9,89.5L253.7,82.1L249.4,71.2L248.9,68.8L251.7,69.8L250.6,65.3L254.5,64.0L258.2,59.9L261.2,59.6L262.6,61.0L264.8,60.3L265.1,56.1L268.2,54.8L270.3,60.0L268.8,61.4L271.8,65.5L274.2,63.8L274.7,65.3L275.8,65.4L274.3,66.4L275.2,67.5L277.7,66.4L278.6,67.0L278.5,68.9L282.6,68.8L282.3,66.2L286.7,61.9L292.5,60.3L293.0,62.4L290.6,64.8L292.0,67.8L293.4,68.3L294.9,73.2L291.5,76.5L291.5,78.7L293.3,79.8L293.2,81.5L289.7,83.8L285.8,82.2L282.0,83.1L279.1,82.0L275.7,86.9L274.0,87.2L269.9,86.8L268.7,86.0L268.3,83.6L265.1,82.8L258.9,87.2L257.9,89.5Z"/></a>
+<a class="muni" id="m-012289" data-code="012289" href="012289.html" aria-label="深川市"><title>深川市</title><path d="M293.7,290.3L288.9,286.1L292.3,283.3L290.2,280.0L291.0,278.5L289.4,274.6L293.0,274.4L294.2,264.5L296.3,264.2L297.0,262.6L300.3,260.9L301.8,257.6L299.3,252.8L295.6,249.3L295.1,245.3L296.2,242.7L295.8,240.4L297.4,236.8L299.1,236.7L298.5,235.7L299.1,232.0L302.3,231.7L303.1,232.7L302.1,234.5L302.8,238.0L304.7,241.7L304.0,242.9L305.6,248.1L309.8,253.9L309.5,256.4L315.0,257.6L315.9,259.1L314.7,261.7L318.0,267.3L316.1,268.9L316.6,270.7L313.5,273.7L313.7,276.7L310.7,277.9L312.1,279.8L311.5,280.0L311.2,284.3L313.5,289.9L317.8,288.5L317.8,289.6L314.4,291.3L313.1,290.0L304.8,290.8L302.3,289.1L299.5,291.6L293.7,290.3Z"/></a>
+<a class="muni" id="m-016454" data-code="016454" href="016454.html" aria-label="豊頃町"><title>豊頃町</title><path d="M451.9,442.5L451.9,440.1L450.5,440.2L449.5,437.9L447.6,437.0L448.1,435.1L447.1,434.4L446.0,435.4L444.0,433.3L443.4,430.6L440.4,429.0L438.1,431.6L438.3,433.1L436.1,433.6L435.0,431.8L432.8,431.9L431.8,426.9L434.0,420.4L434.2,413.9L438.9,408.8L438.2,401.2L447.8,400.5L455.1,397.8L456.3,399.3L458.7,401.4L455.9,404.7L458.2,410.1L459.8,410.9L459.0,418.6L459.5,421.7L460.7,422.3L460.0,424.0L461.1,425.8L462.8,425.9L463.3,424.6L467.9,425.0L469.7,423.8L464.6,429.2L465.1,430.7L464.2,429.4L464.8,430.3L463.5,430.0L452.3,443.9L451.9,442.5Z"/></a>
+<a class="muni" id="m-015504" data-code="015504" href="015504.html" aria-label="置戸町"><title>置戸町</title><path d="M436.7,302.9L434.8,303.7L432.4,302.1L429.1,303.7L424.8,301.9L421.9,303.0L420.8,302.2L421.1,299.6L419.8,299.6L419.2,298.3L416.6,298.5L415.6,296.8L417.0,294.9L416.3,294.2L417.1,292.5L421.1,290.3L424.1,290.2L428.1,288.3L434.2,290.6L438.3,288.0L439.7,285.3L441.6,286.8L442.6,282.8L444.2,282.7L452.4,280.7L453.4,275.2L454.7,275.7L458.8,272.7L462.9,273.3L466.4,270.7L468.0,285.7L464.2,287.2L462.0,289.7L463.6,292.8L462.0,295.1L457.1,296.8L454.1,296.5L451.8,303.5L449.6,303.2L446.9,306.2L446.0,309.3L441.9,306.9L439.6,303.9L436.7,302.9Z"/></a>
+<a class="muni" id="m-015598" data-code="015598" href="015598.html" aria-label="湧別町"><title>湧別町</title><path d="M462.8,239.4L459.2,240.0L456.5,238.7L456.1,234.8L457.4,233.0L457.5,227.7L458.4,225.8L457.1,224.5L453.9,224.5L450.5,226.9L450.5,225.6L449.5,225.5L449.0,227.3L440.4,223.7L441.0,223.2L440.7,216.7L448.3,209.3L450.8,205.8L455.9,202.0L478.7,211.8L478.6,217.6L475.1,221.0L475.6,224.9L472.0,237.4L468.8,235.9L466.9,236.8L465.3,240.1L462.8,239.4Z"/></a>
+<a class="muni" id="m-016373" data-code="016373" href="016373.html" aria-label="芽室町"><title>芽室町</title><path d="M386.8,420.0L386.4,417.9L374.6,416.5L373.1,414.8L368.2,414.8L369.4,406.1L377.3,400.6L381.0,403.7L386.1,404.9L387.6,404.1L390.0,405.7L391.7,402.7L390.5,402.0L391.1,400.9L389.3,399.9L393.5,396.0L392.3,395.4L393.6,393.6L391.7,393.7L394.1,392.9L395.7,394.1L395.6,392.4L397.4,392.6L393.3,388.3L397.6,387.9L396.9,381.0L400.0,380.6L399.7,377.5L402.1,379.1L407.4,381.8L412.8,389.5L411.1,389.3L408.8,392.6L409.3,397.6L412.9,398.0L405.2,410.1L400.9,413.2L397.1,414.3L390.8,422.5L386.8,420.0Z"/></a>
+<a class="muni" id="m-014320" data-code="014320" href="014320.html" aria-label="新十津川町"><title>新十津川町</title><path d="M268.9,310.8L267.9,310.3L264.4,314.6L262.2,311.6L258.6,310.6L253.5,304.4L253.9,302.5L252.9,299.2L250.5,298.4L249.2,294.5L243.4,289.2L241.4,284.9L239.6,283.9L243.2,280.4L244.7,282.0L249.4,282.7L251.2,285.5L254.0,286.9L256.4,286.4L258.2,286.1L264.1,281.5L265.5,283.8L269.4,286.0L276.4,286.3L277.8,288.1L278.2,292.1L280.9,295.5L280.1,300.7L281.6,303.2L281.3,305.4L282.9,307.3L279.7,308.3L280.5,309.4L282.4,309.0L281.8,311.1L279.2,313.3L279.7,317.5L278.5,318.5L279.0,315.0L276.1,313.1L271.9,314.0L268.9,310.8Z"/></a>
+<a class="muni" id="m-012114" data-code="012114" href="012114.html" aria-label="網走市"><title>網走市</title><path d="M541.3,270.5L542.2,268.5L540.2,262.8L540.4,261.3L542.0,260.8L541.0,258.3L541.6,257.0L533.6,253.6L533.0,254.9L533.9,256.6L529.5,257.2L523.0,244.2L520.2,243.0L515.2,248.1L511.5,246.5L509.0,249.5L506.5,250.3L504.2,245.9L504.4,243.6L507.1,242.2L506.7,241.0L507.7,239.9L506.9,236.9L505.3,236.2L507.3,233.6L506.8,229.5L511.2,222.6L514.7,222.6L514.9,221.7L523.4,223.7L526.5,223.1L528.2,222.6L529.0,226.1L528.4,229.5L529.4,230.2L528.7,232.8L530.6,234.9L532.5,234.8L531.1,235.0L532.6,235.7L531.6,236.8L533.6,239.6L533.3,240.9L542.5,247.2L546.9,248.5L546.8,254.0L544.7,257.7L544.9,259.1L543.0,259.7L542.1,264.5L543.0,267.1L542.7,269.6L541.3,270.5Z"/></a>
+<a class="muni" id="m-012106" data-code="012106" href="012106.html" aria-label="岩見沢市"><title>岩見沢市</title><path d="M263.2,370.5L261.9,370.5L255.0,361.5L255.1,360.2L252.1,358.3L254.5,355.1L256.1,355.2L255.9,352.6L257.3,351.8L256.7,350.7L258.7,349.6L257.2,347.0L257.8,345.5L255.8,343.5L257.0,342.9L256.8,340.5L259.0,341.0L258.0,337.9L260.3,335.9L259.0,333.9L267.0,337.9L271.0,342.3L273.0,345.3L271.7,349.5L274.1,349.0L274.6,353.3L282.1,354.6L282.8,353.5L284.3,352.6L286.9,354.9L288.5,354.4L293.6,357.7L295.8,357.6L297.2,361.8L296.0,362.6L297.4,366.8L296.6,368.3L294.4,368.3L293.1,366.8L291.3,368.9L290.4,367.7L287.4,368.1L283.9,366.0L282.4,366.3L280.8,363.7L278.9,363.7L267.9,371.6L263.2,370.5Z"/></a>
+<a class="muni" id="m-016438" data-code="016438" href="016438.html" aria-label="幕別町"><title>幕別町</title><path d="M436.7,452.1L436.1,450.2L432.9,448.6L428.7,450.4L420.9,447.0L421.5,445.7L420.3,445.1L420.8,444.1L428.3,441.2L429.3,436.4L424.8,434.4L427.2,423.0L423.4,422.0L425.5,416.6L421.9,415.6L423.2,412.5L420.6,411.3L421.4,409.6L418.7,408.4L421.1,401.0L421.1,398.3L419.8,397.5L421.5,393.4L423.1,392.0L427.1,391.7L429.7,393.3L432.2,391.2L436.6,390.7L437.6,393.3L441.1,396.0L443.8,400.6L439.1,401.1L438.2,401.2L438.9,408.8L434.2,413.9L434.0,420.4L431.8,427.0L432.8,431.9L435.0,431.8L436.1,433.6L435.5,438.7L436.2,440.9L440.0,441.5L440.5,445.9L444.8,450.5L437.0,453.2L436.7,452.1Z"/></a>
+<a class="muni" id="m-014842" data-code="014842" href="014842.html" aria-label="羽幌町"><title>羽幌町</title><path d="M284.7,202.4L278.8,199.7L268.8,197.6L268.6,195.7L264.4,193.6L264.0,191.5L259.8,188.4L260.8,183.9L260.9,185.3L261.7,185.2L261.2,184.5L262.0,184.1L261.3,183.9L262.1,184.1L262.6,181.8L266.4,176.0L269.1,177.4L270.8,180.9L276.8,182.6L279.8,181.3L280.9,178.9L280.3,177.0L285.9,173.9L287.3,172.8L290.1,174.3L290.1,176.4L292.9,179.1L294.4,186.7L299.2,189.9L298.3,193.6L299.1,196.0L296.1,197.4L297.0,199.6L296.0,200.4L298.9,201.4L299.8,204.4L297.4,205.5L296.6,204.6L295.0,207.5L291.9,208.5L290.4,206.3L287.2,205.8L284.7,202.4ZM218.9,178.3L222.8,175.0L223.2,176.9L221.7,178.5L218.9,178.3ZM228.2,176.0L232.9,174.0L232.8,176.7L228.2,176.0Z"/></a>
+<a class="muni" id="m-016314" data-code="016314" href="016314.html" aria-label="音更町"><title>音更町</title><path d="M436.3,384.5L435.9,386.8L431.5,387.8L430.2,393.2L426.6,391.6L418.8,391.8L416.7,389.8L413.2,390.4L408.0,382.5L404.8,380.9L404.1,373.5L401.7,372.4L402.2,370.5L405.3,358.5L419.7,362.2L420.2,364.5L418.7,369.7L422.7,370.3L423.6,364.7L431.4,366.0L431.4,369.9L433.4,371.0L433.1,373.9L434.8,377.1L434.3,378.5L435.5,379.5L436.3,384.5Z"/></a>
+<a class="muni" id="m-014834" data-code="014834" href="014834.html" aria-label="苫前町"><title>苫前町</title><path d="M266.7,215.2L263.8,213.5L264.9,210.9L262.6,208.8L259.8,207.4L256.9,208.3L256.0,192.8L258.5,191.8L259.8,188.4L264.0,191.5L264.4,193.6L268.6,195.7L268.8,197.6L279.9,200.1L281.2,201.5L284.6,202.3L287.7,206.1L290.4,206.3L291.7,208.5L293.4,207.7L295.0,207.5L296.6,204.7L298.2,206.7L297.8,209.1L301.4,210.2L302.0,212.3L300.8,214.6L298.6,213.9L296.1,217.4L287.6,217.2L287.1,221.8L284.8,220.6L280.7,223.2L276.2,221.4L272.9,225.2L269.2,222.9L269.1,218.2L266.7,215.2Z"/></a>
+<a class="muni" id="m-013633" data-code="013633" href="013633.html" aria-label="厚沢部町"><title>厚沢部町</title><path d="M121.1,557.2L111.6,549.5L105.7,547.2L105.5,545.8L106.9,545.2L107.7,542.6L99.5,539.9L99.5,537.5L103.7,537.8L108.3,535.2L109.0,532.3L112.0,528.0L111.7,526.1L111.1,523.3L113.0,519.6L115.6,518.8L120.2,521.5L123.2,520.3L124.6,522.5L131.1,524.8L132.9,527.5L132.2,529.2L132.9,533.3L130.0,535.7L133.2,540.8L131.9,546.2L130.4,546.5L131.8,549.0L128.4,550.9L128.7,554.2L124.3,554.1L121.1,557.2Z"/></a>
+<a class="muni" id="m-013943" data-code="013943" href="013943.html" aria-label="蘭越町"><title>蘭越町</title><path d="M141.9,434.1L141.8,435.0L140.2,432.5L138.1,431.7L137.7,428.6L136.8,427.9L137.2,425.7L132.4,427.2L128.8,425.0L126.0,425.3L121.2,418.7L123.5,413.2L123.2,407.8L122.1,404.7L122.8,404.0L121.2,400.1L123.1,396.4L125.4,395.3L129.1,396.1L131.5,395.3L134.0,396.7L136.1,395.0L137.7,397.0L142.8,396.7L144.8,398.5L147.9,398.1L150.9,399.9L148.6,403.0L149.9,410.6L146.5,411.8L146.5,414.1L142.4,423.4L144.0,430.8L142.3,431.7L143.0,433.0L141.9,434.1Z"/></a>
+<a class="muni" id="m-012238" data-code="012238" href="012238.html" aria-label="根室市"><title>根室市</title><path d="M658.3,358.5L659.3,358.1L658.5,356.3L655.3,355.2L642.7,356.6L641.1,357.7L639.5,353.3L636.4,352.0L634.7,349.7L630.2,352.8L627.1,345.3L628.9,346.5L630.0,342.5L631.7,342.6L633.7,340.4L633.1,334.9L638.8,335.4L645.5,340.6L647.5,340.0L658.1,344.1L661.3,338.2L667.0,334.4L668.1,333.3L667.3,332.5L671.9,330.1L674.7,326.1L682.1,327.3L683.4,325.7L685.2,326.3L684.6,326.0L685.4,325.2L692.2,326.9L691.0,328.1L691.5,329.5L685.8,334.1L683.9,333.6L683.1,335.2L681.6,333.9L678.7,335.3L677.4,337.6L674.6,336.1L670.8,337.4L668.4,342.4L666.8,342.3L667.6,341.2L665.8,342.0L666.5,342.2L665.7,342.6L664.0,349.4L664.9,350.9L662.0,352.5L662.6,354.6L662.0,355.7L660.4,355.0L659.7,356.1L661.4,358.4L658.5,359.6L658.3,358.5ZM721.3,310.4L718.9,307.4L717.4,307.1L725.9,303.4L728.3,305.5L732.6,305.6L729.9,309.9L731.8,311.2L731.0,312.3L723.4,316.5L723.6,314.6L721.3,310.4ZM700.7,322.4L701.0,321.1L699.8,320.7L700.7,319.9L700.5,318.2L696.9,316.7L699.7,315.9L700.1,317.5L701.9,318.0L706.0,317.0L704.4,319.0L706.6,321.2L702.1,321.1L700.7,322.4ZM740.0,292.5L739.5,291.8L742.0,291.8L743.6,290.5L743.8,288.6L745.6,290.4L747.3,290.5L748.1,290.5L748.6,293.5L740.0,292.5ZM714.1,322.4L716.2,320.3L717.3,321.6L717.9,320.0L718.8,320.1L718.7,321.5L720.3,321.2L719.9,319.1L721.5,317.9L722.7,319.5L721.5,320.2L720.0,322.9L717.7,322.4L715.7,324.6L713.8,323.6L714.1,322.4Z"/></a>
+<a class="muni" id="m-015431" data-code="015431" href="015431.html" aria-label="美幌町"><title>美幌町</title><path d="M524.9,296.0L521.7,295.0L519.7,292.4L516.5,292.2L514.7,289.0L515.6,283.8L514.1,282.4L511.6,276.5L512.1,276.1L509.4,272.5L507.9,271.8L502.9,277.4L497.1,277.2L496.0,278.2L492.8,276.7L495.9,273.6L496.5,270.7L498.7,272.5L499.2,269.8L501.0,267.4L501.5,265.8L500.9,265.4L502.4,264.5L503.3,259.9L507.7,256.2L507.5,254.5L509.3,253.8L510.9,255.0L512.1,258.9L513.7,258.9L515.8,256.5L522.1,259.2L521.3,260.6L524.7,264.0L525.0,267.0L526.8,267.2L526.5,269.2L527.8,270.8L527.9,274.8L529.6,279.4L531.4,280.6L536.8,280.9L530.8,284.2L531.2,286.3L526.2,291.2L524.9,296.0Z"/></a>
+<a class="muni" id="m-013919" data-code="013919" href="013919.html" aria-label="島牧村"><title>島牧村</title><path d="M83.7,442.9L77.0,441.7L77.3,438.1L65.2,438.2L67.3,436.4L69.9,430.7L73.1,428.6L77.5,427.2L86.7,427.5L90.3,425.1L91.3,421.7L98.4,418.3L100.1,412.7L101.8,410.4L104.9,412.3L105.5,415.3L106.9,417.0L107.0,419.6L104.1,423.1L106.2,427.4L105.5,430.3L107.9,434.3L107.1,436.6L107.8,438.0L103.4,439.7L101.7,437.6L99.5,437.9L99.1,439.3L100.0,442.1L95.9,448.0L91.6,445.9L86.5,446.4L85.9,444.1L83.7,442.9Z"/></a>
+<a class="muni" id="m-015784" data-code="015784" href="015784.html" aria-label="白老町"><title>白老町</title><path d="M208.0,461.4L205.2,454.9L205.2,453.3L206.2,452.7L205.7,451.6L201.1,451.2L201.0,448.5L197.2,446.7L197.2,443.2L200.2,438.3L203.7,436.8L203.2,435.0L204.5,434.0L205.2,430.8L210.2,425.6L213.7,426.0L215.4,423.7L220.8,428.0L226.0,428.3L224.2,429.1L224.3,435.3L232.7,442.9L230.3,444.8L209.8,461.2L207.8,462.3L208.0,461.4Z"/></a>
+<a class="muni" id="m-016632" data-code="016632" href="016632.html" aria-label="浜中町"><title>浜中町</title><path d="M606.7,383.7L605.5,377.6L603.1,373.8L604.1,371.8L605.8,371.2L605.0,367.5L607.5,364.6L601.1,361.0L598.7,358.0L601.0,355.2L599.9,354.3L601.7,352.0L598.9,349.8L599.3,349.2L597.9,347.2L601.1,346.7L609.1,351.5L613.5,347.3L619.7,348.9L621.5,346.9L622.6,347.3L623.6,345.3L627.1,345.3L630.2,352.8L634.7,349.7L636.4,352.0L639.5,353.3L640.8,357.5L639.8,358.4L636.6,357.9L627.4,362.8L624.3,360.8L619.3,363.5L618.1,366.5L618.6,370.2L619.5,370.3L618.9,370.7L623.6,370.3L624.7,371.5L619.7,372.8L619.7,371.3L616.8,371.5L615.8,373.0L615.6,376.0L610.0,378.2L609.3,382.5L606.7,383.7Z"/></a>
+<a class="muni" id="m-013030" data-code="013030" href="013030.html" aria-label="当別町"><title>当別町</title><path d="M233.7,358.5L229.9,357.5L231.1,355.8L230.8,353.9L232.5,353.7L232.2,348.8L231.5,348.4L233.7,346.4L235.4,347.4L238.1,345.2L240.7,339.3L243.2,337.5L244.8,326.2L246.8,321.8L246.7,311.7L242.8,307.4L243.3,305.2L240.5,300.6L244.2,300.1L246.7,301.4L249.4,300.9L250.6,298.3L252.5,298.9L253.9,302.5L253.5,304.4L256.4,308.4L257.6,308.3L258.6,310.6L263.2,312.3L264.4,314.6L262.8,317.1L261.6,316.7L257.7,319.9L256.5,322.8L253.1,326.1L250.8,327.0L250.6,330.6L249.0,331.7L251.5,334.8L251.1,336.8L252.2,340.7L253.8,340.7L247.5,348.1L248.5,357.6L233.7,358.5Z"/></a>
+<a class="muni" id="m-015121" data-code="015121" href="015121.html" aria-label="浜頓別町"><title>浜頓別町</title><path d="M309.4,94.6L309.1,91.8L310.9,89.6L309.3,88.1L312.0,86.4L312.3,82.9L313.7,81.7L312.7,77.2L310.3,74.3L312.3,73.3L312.1,71.0L313.9,68.9L317.9,68.3L318.6,66.6L326.2,71.2L328.9,69.1L343.3,85.4L345.3,85.6L342.1,87.0L344.3,91.0L342.6,91.8L343.5,93.7L342.2,93.7L341.0,95.9L339.1,94.5L336.3,97.6L334.4,96.8L333.5,92.8L328.8,92.6L324.7,90.7L319.8,92.7L319.2,94.5L317.3,95.4L315.1,95.4L315.9,96.9L313.9,98.8L310.6,98.8L309.4,94.6Z"/></a>
+<a class="muni" id="m-015130" data-code="015130" href="015130.html" aria-label="中頓別町"><title>中頓別町</title><path d="M319.0,120.1L317.4,119.2L314.8,120.0L312.5,123.6L309.6,122.4L310.2,115.6L308.5,115.2L309.6,113.0L306.1,106.9L307.9,103.9L307.7,101.1L310.1,98.5L314.3,98.5L316.0,96.5L315.1,95.4L319.2,94.5L319.8,92.7L323.1,90.9L331.5,92.9L333.5,92.8L334.4,96.8L337.4,98.9L336.8,100.0L337.9,104.1L336.3,105.8L334.7,112.2L332.3,113.7L330.3,113.1L327.4,116.7L327.5,118.1L325.5,119.7L326.6,123.8L325.5,126.3L322.5,124.8L322.3,119.9L319.0,120.1Z"/></a>
+<a class="muni" id="m-015521" data-code="015521" href="015521.html" aria-label="佐呂間町"><title>佐呂間町</title><path d="M467.8,251.7L469.2,249.1L465.2,249.6L465.5,248.4L464.2,246.7L461.8,247.9L460.6,245.9L457.6,245.7L457.3,243.8L459.1,242.7L458.9,239.9L460.3,239.3L465.3,240.1L466.9,236.8L468.8,235.9L472.0,237.4L475.6,224.9L475.1,221.0L478.6,217.6L492.7,220.2L498.6,226.1L496.4,229.8L497.4,232.4L496.3,233.4L494.8,236.4L488.7,241.4L482.6,240.1L481.5,241.6L480.5,240.7L479.3,241.5L479.6,242.7L477.9,245.4L475.5,244.7L476.7,249.9L473.6,252.7L472.8,255.9L470.8,256.4L467.8,251.7Z"/></a>
+<a class="muni" id="m-015466" data-code="015466" href="015466.html" aria-label="清里町"><title>清里町</title><path d="M554.4,287.9L552.9,287.4L552.4,285.1L553.3,283.7L552.8,280.9L553.8,273.9L555.7,273.2L555.1,263.9L556.5,263.7L556.5,262.3L560.8,262.0L560.3,255.6L566.5,255.2L567.4,262.4L570.5,264.1L577.6,272.7L577.7,280.2L578.9,283.6L577.0,285.0L575.8,286.2L575.9,287.4L573.1,288.5L569.2,292.4L566.2,291.1L563.9,293.3L564.1,294.7L561.7,295.9L560.2,294.4L557.5,294.3L555.9,288.4L554.4,287.9Z"/></a>
+<a class="muni" id="m-015814" data-code="015814" href="015814.html" aria-label="厚真町"><title>厚真町</title><path d="M280.3,441.3L280.0,442.0L273.8,440.0L273.6,438.2L271.8,439.8L273.5,436.5L273.3,430.6L275.1,429.4L274.4,423.2L277.0,421.2L276.5,419.8L278.2,418.7L278.5,416.0L280.5,414.7L284.8,408.7L285.4,406.1L287.9,403.6L290.9,406.0L292.2,404.2L294.8,404.4L297.4,402.3L298.7,402.6L299.6,400.6L300.5,400.9L302.1,401.8L302.8,404.1L303.9,403.9L303.3,405.9L304.6,409.5L302.7,411.1L302.2,414.7L297.7,420.3L297.4,422.3L292.6,425.6L292.6,434.0L285.7,434.2L285.0,437.5L282.2,438.7L280.3,441.3Z"/></a>
+<a class="muni" id="m-016349" data-code="016349" href="016349.html" aria-label="鹿追町"><title>鹿追町</title><path d="M397.5,375.5L390.4,367.5L389.4,360.5L390.5,357.5L392.1,356.7L392.6,353.7L394.3,353.7L394.7,351.9L393.9,350.9L396.3,348.8L394.5,346.3L395.4,345.0L394.8,341.4L396.7,336.8L398.7,335.3L397.5,332.1L398.2,328.3L399.8,327.7L400.8,325.3L403.8,327.1L406.7,326.5L411.5,333.8L412.5,336.5L410.0,338.8L407.9,347.7L410.2,353.9L409.9,356.7L413.2,360.5L405.3,358.5L401.7,372.4L404.1,373.5L404.8,380.9L397.5,375.5Z"/></a>
+<a class="muni" id="m-016942" data-code="016942" href="016942.html" aria-label="羅臼町"><title>羅臼町</title><path d="M606.7,254.8L601.5,252.4L593.8,256.1L595.7,255.0L598.6,250.1L603.0,249.6L607.0,246.0L606.2,243.0L608.3,238.7L611.8,237.2L613.5,232.2L615.9,232.2L618.5,230.0L622.3,222.3L623.7,222.1L625.5,218.8L635.3,214.1L635.1,212.8L636.7,211.7L635.8,211.1L636.5,209.6L635.7,206.7L638.3,202.8L638.0,201.9L640.1,200.1L639.8,197.0L641.7,189.5L642.7,189.7L642.3,191.3L643.3,192.1L642.9,194.1L643.8,197.3L645.1,199.3L645.1,201.1L643.1,203.4L643.1,206.2L641.5,210.0L633.8,219.2L631.8,225.5L632.3,228.6L629.9,233.0L628.1,234.2L628.0,235.5L621.5,242.9L616.5,254.1L617.0,258.4L610.2,257.9L606.7,254.8Z"/></a>
+<a class="muni" id="m-016365" data-code="016365" href="016365.html" aria-label="北海道清水町"><title>清水町</title><path d="M384.6,404.3L381.0,403.7L377.3,400.6L373.4,400.8L371.9,397.2L374.2,393.2L371.3,387.6L372.7,384.0L370.4,381.8L378.0,377.4L382.7,377.0L382.0,376.3L382.9,374.8L382.3,373.6L386.6,372.4L385.6,369.8L389.1,369.1L389.1,365.3L390.1,365.1L391.9,369.9L397.1,375.1L399.7,377.5L400.0,380.6L396.9,381.0L397.6,387.9L393.3,388.3L397.4,392.6L395.6,392.4L395.7,394.1L394.1,392.9L391.7,393.7L393.6,393.6L392.3,395.4L393.5,396.0L389.3,399.9L391.1,400.9L390.5,402.0L391.7,402.7L390.0,405.7L387.6,404.1L384.6,404.3Z"/></a>
+<a class="muni" id="m-012360" data-code="012360" href="012360.html" aria-label="北斗市"><title>北斗市</title><path d="M139.8,562.8L136.4,559.3L132.3,556.9L130.1,557.1L128.7,554.2L128.4,550.9L131.8,549.0L130.4,546.5L131.9,546.2L133.2,540.9L130.0,535.7L132.9,533.3L132.5,527.9L137.0,528.7L137.7,526.6L140.9,527.2L140.6,529.9L142.7,529.5L144.3,532.2L147.6,533.2L148.1,537.1L153.4,539.3L153.3,541.3L155.0,543.1L153.2,542.9L153.6,544.4L155.1,545.7L156.1,545.2L155.0,547.3L155.4,548.6L157.1,547.4L156.4,549.3L158.6,553.4L157.9,554.2L153.4,552.1L149.6,553.6L146.6,563.7L142.0,566.4L140.8,564.7L141.2,563.3L139.8,562.8Z"/></a>
+<a class="muni" id="m-016462" data-code="016462" href="016462.html" aria-label="本別町"><title>本別町</title><path d="M449.8,373.5L446.6,371.2L444.4,368.0L439.9,365.3L438.3,362.1L438.2,355.9L439.2,353.7L438.7,352.5L440.0,351.5L439.4,349.5L440.5,347.2L449.4,348.0L452.4,349.7L453.8,348.5L457.0,355.3L458.4,354.4L458.2,353.3L466.5,347.9L472.3,353.6L473.9,353.3L478.5,352.0L480.4,353.1L478.7,355.6L479.3,358.3L470.1,360.8L460.5,367.4L458.9,369.7L457.3,369.6L456.0,371.8L450.9,374.3L449.8,373.5Z"/></a>
+<a class="muni" id="m-015610" data-code="015610" href="015610.html" aria-label="興部町"><title>興部町</title><path d="M400.9,191.9L400.1,189.3L400.9,188.2L400.8,184.7L398.6,181.0L390.5,182.9L385.7,180.7L383.9,177.0L382.4,176.5L383.1,174.9L386.5,174.7L386.1,173.6L388.5,170.9L390.0,174.0L391.7,173.3L396.6,174.6L399.9,172.0L402.2,173.4L406.4,170.2L408.0,166.6L419.5,174.6L420.8,174.8L421.7,177.4L426.3,180.6L426.2,183.1L423.3,185.8L422.9,187.8L419.2,188.2L418.9,190.3L417.5,191.2L413.9,190.5L412.5,192.8L410.0,193.2L409.4,196.4L408.5,196.9L404.1,196.7L400.9,191.9Z"/></a>
+<a class="muni" id="m-014818" data-code="014818" href="014818.html" aria-label="増毛町"><title>増毛町</title><path d="M240.6,282.2L239.3,283.8L237.0,281.3L231.9,280.0L230.6,276.2L227.1,277.6L223.6,276.2L228.8,266.2L236.1,262.0L238.1,262.2L240.0,261.9L242.7,258.7L244.4,258.7L243.6,259.0L244.1,259.8L246.9,258.7L250.8,255.0L251.8,252.3L257.5,256.5L257.5,259.3L261.0,263.6L261.4,267.1L261.5,274.5L254.4,273.0L252.5,275.6L251.2,275.3L245.8,279.7L243.0,279.4L242.8,280.9L240.6,282.2Z"/></a>
+<a class="muni" id="m-016446" data-code="016446" href="016446.html" aria-label="北海道池田町"><title>池田町</title><path d="M439.2,394.5L436.6,390.7L431.0,391.7L431.5,387.8L435.9,386.8L436.7,383.7L435.5,379.5L434.3,378.5L434.8,377.1L433.1,372.6L433.5,371.0L437.9,370.1L440.9,365.8L444.6,368.3L446.6,371.2L450.9,374.3L456.3,372.1L456.6,375.4L459.3,378.3L457.5,382.2L458.4,386.0L456.6,387.5L458.0,392.9L455.1,397.8L447.8,400.5L443.8,400.6L439.2,394.5Z"/></a>
+<a class="muni" id="m-013455" data-code="013455" href="013455.html" aria-label="北海道森町"><title>森町</title><path d="M136.0,528.2L133.1,527.7L128.6,523.2L129.4,519.2L128.0,516.0L128.5,514.2L126.8,509.9L124.8,508.8L127.8,503.6L131.5,501.1L138.0,508.4L144.1,511.0L152.8,508.0L155.7,508.4L158.2,506.7L163.2,509.8L163.7,511.4L163.9,512.5L160.6,515.4L154.5,517.4L156.8,525.8L151.8,526.1L149.8,527.4L147.2,526.0L145.4,527.1L143.8,530.2L144.5,532.2L142.7,529.5L140.6,529.9L140.9,527.2L137.7,526.6L137.5,528.4L136.0,528.2Z"/></a>
+<a class="muni" id="m-016080" data-code="016080" href="016080.html" aria-label="様似町"><title>様似町</title><path d="M384.4,504.8L386.3,500.1L390.4,496.6L396.4,495.7L400.2,493.4L404.1,494.0L405.3,491.5L409.7,489.1L411.3,489.3L413.1,490.3L412.9,491.9L414.2,494.0L416.9,495.0L418.3,499.0L416.0,500.1L415.4,501.9L417.3,506.6L415.4,509.4L418.7,511.5L418.2,512.4L418.1,513.5L417.3,511.9L415.9,512.7L414.6,515.4L407.3,515.4L404.1,517.7L398.4,514.9L393.4,509.3L388.0,508.9L389.0,508.4L388.2,508.7L387.8,507.4L384.1,507.6L383.2,506.9L384.4,504.8Z"/></a>
+<a class="muni" id="m-014877" data-code="014877" href="014877.html" aria-label="天塩町"><title>天塩町</title><path d="M279.8,121.5L278.3,116.6L277.5,117.1L277.5,119.6L268.1,122.0L265.5,112.1L265.1,113.1L265.7,111.3L263.0,101.5L264.5,99.5L271.2,95.6L277.9,95.3L279.6,98.9L279.9,104.4L284.2,106.0L283.4,107.6L285.2,109.0L285.6,107.5L287.4,107.1L288.1,109.1L291.4,106.3L291.9,109.1L295.4,107.1L295.7,108.2L293.0,109.8L292.9,111.2L291.8,112.9L293.4,114.6L293.9,116.8L292.6,118.3L293.4,120.4L291.9,126.0L287.4,126.6L285.8,128.2L281.6,128.1L282.2,126.8L280.8,123.6L281.2,121.6L279.8,121.5Z"/></a>
+<a class="muni" id="m-015644" data-code="015644" href="015644.html" aria-label="大空町"><title>大空町</title><path d="M536.9,280.5L531.4,280.6L529.6,279.4L527.9,274.8L527.8,270.8L526.5,269.2L526.8,267.2L525.0,267.0L524.7,264.0L521.3,260.6L522.1,259.2L515.8,256.5L513.7,258.9L512.1,259.0L510.8,254.9L509.4,253.7L507.1,254.2L508.7,249.7L510.9,247.1L515.2,248.1L520.2,243.0L524.1,245.3L524.0,246.9L526.7,250.1L529.5,257.2L533.9,256.6L533.0,254.9L533.6,253.6L541.6,256.9L541.0,258.3L542.0,260.8L540.4,261.3L540.2,263.3L542.2,268.5L541.3,270.6L542.6,269.7L542.5,271.2L540.6,278.1L536.9,280.5Z"/></a>
+<a class="muni" id="m-013935" data-code="013935" href="013935.html" aria-label="黒松内町"><title>黒松内町</title><path d="M135.6,441.3L132.2,439.0L128.7,438.6L126.3,441.9L124.0,441.4L121.1,437.9L116.4,435.5L114.1,436.7L112.7,439.5L106.9,439.8L106.2,439.0L107.8,438.0L107.1,436.6L108.0,434.4L106.0,432.0L106.2,427.4L104.1,423.1L107.0,419.6L110.0,422.7L110.8,422.4L110.6,421.2L111.2,420.5L114.9,422.1L113.2,416.1L120.5,416.2L121.7,416.7L121.7,420.0L126.0,425.3L128.8,425.0L132.4,427.2L137.2,425.7L136.8,427.9L137.7,428.6L138.1,431.7L140.2,432.5L141.9,435.1L139.4,437.8L140.7,439.2L140.2,440.1L135.6,441.3Z"/></a>
+<a class="muni" id="m-013471" data-code="013471" href="013471.html" aria-label="長万部町"><title>長万部町</title><path d="M109.8,471.8L106.9,470.6L108.7,467.8L107.5,467.1L107.8,464.5L105.9,461.9L106.2,459.6L105.5,458.8L111.5,447.5L109.6,446.5L109.3,444.6L107.9,445.0L103.8,442.6L103.3,439.8L103.9,439.0L106.0,438.6L108.5,440.4L112.7,439.5L114.1,436.7L116.4,435.5L121.1,437.9L124.0,441.4L126.3,441.9L128.7,438.6L132.2,439.0L134.8,441.5L139.2,441.1L140.7,439.7L139.8,441.9L137.0,442.4L132.7,442.1L125.5,449.8L119.3,460.3L114.4,472.5L112.1,470.8L109.8,471.8Z"/></a>
+<a class="muni" id="m-015628" data-code="015628" href="015628.html" aria-label="西興部村"><title>西興部村</title><path d="M384.4,205.4L382.7,201.3L379.3,199.1L379.1,191.0L376.8,190.6L378.3,185.6L379.4,185.0L379.0,182.5L379.7,181.2L378.5,178.7L379.1,177.3L382.8,175.2L382.4,176.5L383.9,177.0L385.7,180.7L390.5,182.9L398.6,181.0L400.8,184.7L400.9,188.2L400.1,189.2L401.2,193.0L402.8,193.9L404.1,196.7L397.3,200.5L396.4,204.7L393.5,206.9L388.8,207.3L387.7,205.4L384.4,205.4Z"/></a>
+<a class="muni" id="m-014010" data-code="014010" href="014010.html" aria-label="共和町"><title>共和町</title><path d="M139.6,395.7L139.2,384.1L138.4,383.8L138.8,377.7L139.8,377.6L139.1,376.2L140.3,372.6L143.3,369.3L145.7,368.6L147.8,371.2L153.1,371.9L158.2,378.1L161.9,381.1L164.4,380.6L162.9,385.6L160.7,388.1L160.7,391.3L159.1,393.2L150.5,395.3L148.3,398.7L144.8,398.5L142.8,396.7L140.9,397.2L139.6,395.7Z"/></a>
+<a class="muni" id="m-012220" data-code="012220" href="012220.html" aria-label="三笠市"><title>三笠市</title><path d="M297.2,361.8L295.8,357.5L293.6,357.7L288.5,354.4L286.9,354.9L284.3,352.6L282.1,354.6L279.3,353.3L274.7,353.3L274.1,349.0L271.7,349.5L272.7,345.6L274.2,346.7L275.8,345.2L278.0,345.3L283.9,340.2L286.7,341.0L291.9,338.3L293.9,335.4L294.8,331.3L296.7,331.1L299.5,334.1L297.7,338.1L301.1,341.1L300.8,342.8L302.2,343.7L304.4,350.1L309.7,349.8L308.8,353.0L309.2,354.2L306.3,355.0L302.9,358.9L300.5,358.8L298.9,361.4L297.2,361.8Z"/></a>
+<a class="muni" id="m-012122" data-code="012122" href="012122.html" aria-label="留萌市"><title>留萌市</title><path d="M267.4,272.2L265.9,268.6L261.4,267.7L261.0,263.6L257.5,259.3L257.5,256.5L251.8,252.3L254.0,249.3L254.4,244.2L254.7,245.9L255.9,246.5L254.8,244.3L255.8,242.5L254.5,242.1L255.9,241.8L256.4,239.3L258.4,242.3L265.0,246.8L266.0,249.2L270.1,247.5L271.8,244.3L275.6,244.1L276.3,243.1L278.2,243.5L281.3,247.7L280.5,249.6L282.4,253.1L279.1,255.3L278.0,260.5L276.9,259.8L275.1,261.1L275.1,262.6L271.8,263.1L272.4,267.0L268.9,269.4L268.8,273.4L267.4,272.2Z"/></a>
+<a class="muni" id="m-015474" data-code="015474" href="015474.html" aria-label="小清水町"><title>小清水町</title><path d="M552.5,284.7L548.1,281.9L542.9,283.4L536.8,280.9L540.7,277.7L543.0,267.2L542.1,264.6L542.9,260.1L544.9,259.1L545.1,257.2L546.8,254.0L546.9,248.5L542.5,247.2L539.9,245.7L540.0,244.8L560.0,249.7L560.8,262.0L556.5,262.3L556.5,263.7L555.1,263.9L555.7,273.2L553.8,273.9L552.8,280.9L553.3,283.7L552.5,284.7Z"/></a>
+<a class="muni" id="m-012319" data-code="012319" href="012319.html" aria-label="恵庭市"><title>恵庭市</title><path d="M227.6,411.8L223.1,409.5L218.9,409.2L216.7,411.0L216.7,409.9L213.7,409.0L212.9,407.3L215.1,404.3L214.8,401.9L220.0,398.8L223.1,401.2L225.7,400.3L227.0,398.1L231.8,398.6L233.1,397.2L237.6,397.3L241.2,394.3L243.5,394.5L246.7,392.7L249.1,390.0L250.6,384.7L253.6,385.2L253.2,386.1L254.4,386.7L254.9,389.6L256.5,390.8L256.4,393.1L251.4,403.2L248.6,405.2L249.0,406.8L240.1,407.1L237.1,408.6L234.7,408.2L234.7,409.5L229.3,409.0L227.8,409.9L227.6,411.8Z"/></a>
+<a class="muni" id="m-014389" data-code="014389" href="014389.html" aria-label="沼田町"><title>沼田町</title><path d="M279.9,271.1L279.2,270.9L279.6,263.5L278.0,258.7L279.1,255.3L282.5,252.9L280.5,249.6L281.3,247.7L280.8,246.6L282.5,244.6L285.4,244.0L285.6,240.8L287.6,238.4L291.4,239.3L292.5,237.5L295.0,237.5L296.3,238.8L296.1,242.6L295.1,245.3L295.5,248.9L299.3,252.8L301.8,257.5L300.5,260.6L297.0,262.6L296.3,264.2L294.2,264.4L293.9,267.5L292.4,265.2L289.3,265.8L286.3,267.4L286.4,268.5L285.5,268.8L286.1,270.3L285.0,269.1L282.2,271.9L279.9,271.1Z"/></a>
+<a class="muni" id="m-014851" data-code="014851" href="014851.html" aria-label="初山別村"><title>初山別村</title><path d="M279.6,181.4L276.8,182.6L271.3,181.2L269.1,177.4L266.4,176.0L267.8,170.4L267.9,161.3L270.6,154.1L271.1,145.7L273.3,146.5L275.2,150.3L277.8,150.4L279.4,152.0L280.8,151.5L285.5,152.7L284.8,154.5L286.0,158.4L284.9,161.1L285.5,163.2L282.1,166.0L283.9,167.8L283.1,170.5L286.5,173.4L280.3,177.0L280.9,178.9L279.6,181.4Z"/></a>
+<a class="muni" id="m-016381" data-code="016381" href="016381.html" aria-label="中札内村"><title>中札内村</title><path d="M397.2,443.1L392.4,443.1L389.4,445.8L383.4,443.4L378.3,444.0L375.9,437.9L373.3,436.8L373.2,434.9L371.8,433.6L371.5,430.9L372.8,428.0L375.8,426.5L379.5,427.6L383.1,426.6L383.9,428.1L382.8,434.2L386.4,437.4L389.0,436.2L393.5,437.4L400.5,434.9L400.7,433.4L402.2,432.8L406.0,426.7L405.0,425.4L408.1,421.2L412.1,422.7L414.0,421.0L418.1,422.2L417.4,425.8L410.3,436.3L410.9,437.1L408.5,439.1L409.1,440.0L407.8,441.1L407.0,440.1L399.8,441.4L397.2,443.1Z"/></a>
+<a class="muni" id="m-014702" data-code="014702" href="014702.html" aria-label="音威子府村"><title>音威子府村</title><path d="M308.4,142.3L309.5,138.6L307.5,137.6L308.3,134.8L310.2,133.6L308.0,132.3L310.0,128.3L309.8,125.9L311.0,123.4L312.7,123.6L316.0,119.5L320.4,120.6L322.3,119.9L322.2,124.1L325.5,126.2L324.5,130.6L326.8,134.9L328.4,136.6L330.4,136.1L334.2,137.4L336.6,140.9L336.0,142.5L333.7,143.2L331.8,141.7L326.8,143.8L321.9,144.0L319.2,147.5L316.4,147.5L314.9,149.5L315.2,151.1L312.7,151.5L312.2,148.3L310.2,146.7L310.6,144.9L308.6,143.9L308.4,142.3Z"/></a>
+<a class="muni" id="m-012157" data-code="012157" href="012157.html" aria-label="美唄市"><title>美唄市</title><path d="M273.9,346.4L267.1,338.0L260.9,334.7L261.7,332.7L266.5,331.2L267.8,331.9L269.1,328.3L273.8,326.7L274.3,324.7L283.9,325.8L285.5,328.0L289.4,328.9L295.3,322.0L297.6,323.3L298.0,325.4L299.3,328.7L298.6,330.3L299.3,331.1L298.3,331.9L295.3,330.8L293.9,335.4L291.9,338.3L286.7,341.0L283.2,340.4L278.4,345.1L273.9,346.4Z"/></a>
+<a class="muni" id="m-016098" data-code="016098" href="016098.html" aria-label="えりも町"><title>えりも町</title><path d="M414.0,526.6L411.5,522.6L404.6,517.8L407.3,515.4L414.6,515.4L417.3,511.9L418.1,513.5L418.7,511.5L415.4,509.1L417.3,506.6L415.4,501.9L416.0,500.1L418.3,499.0L420.5,500.9L422.6,500.4L425.7,503.4L428.2,502.3L431.4,503.5L430.6,508.8L431.3,509.9L429.8,516.6L429.9,519.7L428.2,520.4L427.8,522.5L425.8,523.9L423.5,529.3L422.6,534.0L423.5,537.4L414.6,529.1L414.0,526.6Z"/></a>
+<a class="muni" id="m-014095" data-code="014095" href="014095.html" aria-label="赤井川村"><title>赤井川村</title><path d="M188.1,384.5L182.7,385.6L179.5,389.0L178.2,386.0L174.1,386.4L172.7,383.5L171.3,383.2L169.3,377.8L163.5,372.3L163.3,369.7L164.6,367.4L167.3,366.9L169.0,365.1L170.3,365.7L172.3,366.5L173.8,364.5L175.8,364.6L176.7,363.4L188.1,364.2L188.4,368.8L191.1,372.9L193.0,373.7L193.0,375.0L187.3,379.1L188.3,380.6L187.5,383.3L188.1,384.5Z"/></a>
+<a class="muni" id="m-013315" data-code="013315" href="013315.html" aria-label="北海道松前町"><title>松前町</title><path d="M104.8,611.9L104.0,613.3L99.9,609.5L97.1,608.6L92.9,610.4L88.6,606.4L87.7,606.7L82.1,589.9L81.8,583.1L83.3,579.6L87.1,580.0L90.8,585.6L94.1,585.3L95.8,587.7L97.3,586.6L100.8,587.3L102.1,589.7L101.7,592.0L102.7,592.9L101.3,595.0L101.2,597.3L102.9,600.3L102.5,602.3L104.6,604.4L103.8,606.5L103.9,608.2L105.3,608.6L104.8,611.9ZM14.6,598.6L14.3,595.3L18.0,595.2L19.1,597.6L15.3,599.3L14.6,598.6Z"/></a>
+<a class="muni" id="m-012335" data-code="012335" href="012335.html" aria-label="北海道伊達市"><title>伊達市</title><path d="M197.3,443.0L195.3,441.0L191.1,441.2L190.8,438.5L184.2,433.7L185.3,431.2L184.9,429.9L187.2,428.1L189.4,423.2L192.4,423.4L192.7,420.9L196.3,419.1L197.4,412.5L195.0,409.6L195.7,407.3L202.2,410.7L203.0,412.9L205.1,414.1L209.1,413.5L206.3,419.3L208.3,427.7L205.2,430.8L204.5,434.0L203.2,435.0L203.9,436.5L200.2,438.3L197.3,443.0ZM178.7,471.9L177.9,466.6L175.1,460.6L170.9,458.3L167.4,454.6L165.3,454.6L165.1,452.5L165.9,451.9L164.6,451.7L169.4,448.2L175.5,450.0L180.1,448.1L183.8,449.2L185.1,451.7L185.3,458.3L187.0,459.5L186.2,462.2L187.3,463.6L186.1,466.0L186.7,466.9L182.9,470.8L178.7,471.9Z"/></a>
+<a class="muni" id="m-016616" data-code="016616" href="016616.html" aria-label="釧路町"><title>釧路町</title><path d="M580.5,392.0L572.7,391.3L568.0,389.5L557.3,389.5L552.9,391.2L552.4,387.9L548.3,384.4L548.2,383.2L543.8,382.2L543.6,381.2L546.6,378.7L545.8,375.9L546.7,375.6L546.0,375.2L543.8,372.2L544.1,366.7L553.3,365.4L556.9,366.1L557.8,368.0L558.7,367.3L559.5,374.0L560.5,375.3L559.6,377.6L560.3,379.3L562.4,379.7L561.7,382.7L562.9,384.9L569.7,385.9L577.0,383.8L576.6,383.0L578.2,382.0L577.8,386.3L584.2,391.6L580.5,392.0Z"/></a>
+<a class="muni" id="m-014001" data-code="014001" href="014001.html" aria-label="倶知安町"><title>倶知安町</title><path d="M156.3,406.5L152.6,400.5L150.8,400.2L150.3,398.9L148.3,399.0L149.1,396.8L150.6,395.3L159.1,393.2L160.7,391.3L160.7,388.1L162.9,385.6L164.4,380.6L168.8,381.9L170.9,381.9L174.1,386.4L178.2,386.0L180.3,390.7L179.8,392.4L174.3,393.8L172.0,398.5L172.8,402.3L168.1,407.4L158.9,405.0L158.8,407.8L157.2,408.4L156.3,406.5Z"/></a>
+<a class="muni" id="m-016322" data-code="016322" href="016322.html" aria-label="士幌町"><title>士幌町</title><path d="M431.9,370.5L431.4,366.0L423.6,364.7L422.7,370.3L418.7,369.7L420.2,364.5L419.7,362.2L413.2,360.5L411.4,358.9L409.8,356.3L409.7,351.8L407.9,347.7L408.2,346.5L424.7,350.8L424.2,351.6L436.5,353.6L436.4,355.1L438.5,355.4L438.3,362.1L440.9,365.8L437.9,370.1L434.1,371.3L431.9,370.5Z"/></a>
+<a class="muni" id="m-014567" data-code="014567" href="014567.html" aria-label="愛別町"><title>愛別町</title><path d="M364.1,262.4L361.8,259.5L360.9,255.1L357.7,256.5L357.1,255.2L354.8,255.8L349.0,253.7L348.6,252.9L349.8,250.9L346.4,246.6L346.3,244.7L348.3,244.2L348.2,242.3L349.5,241.2L348.7,239.3L350.1,237.3L353.8,236.5L354.3,235.0L356.8,234.1L360.3,236.9L365.0,235.2L364.8,236.5L368.4,239.3L370.0,244.9L373.8,248.5L372.2,250.5L368.7,249.3L366.6,250.2L367.1,253.9L365.8,259.8L366.5,260.8L364.1,262.4Z"/></a>
+<a class="muni" id="m-014583" data-code="014583" href="014583.html" aria-label="東川町"><title>東川町</title><path d="M371.3,293.0L365.1,291.7L359.0,292.4L351.5,288.1L347.6,283.8L342.4,281.6L342.7,275.5L345.9,274.3L351.6,278.3L357.8,278.7L359.8,281.5L362.5,281.9L365.2,284.4L370.3,284.0L373.0,281.9L376.4,281.6L378.0,281.8L378.6,283.3L384.9,282.0L384.1,285.7L386.6,285.0L387.8,286.1L384.8,290.7L383.2,292.3L381.1,292.2L380.7,293.8L378.8,291.9L373.7,293.5L371.3,293.0Z"/></a>
+<a class="muni" id="m-012033" data-code="012033" href="012033.html" aria-label="小樽市"><title>小樽市</title><path d="M189.4,370.5L188.3,368.7L188.1,364.2L180.0,363.7L180.3,360.6L176.1,358.3L173.6,358.3L172.2,355.4L172.0,353.6L173.7,352.2L173.1,351.3L174.9,352.9L179.2,352.1L180.5,349.7L185.5,348.3L190.0,348.1L190.4,350.4L188.4,353.2L190.7,355.8L191.9,356.1L191.4,355.1L192.4,356.7L198.8,358.3L205.1,361.7L213.8,357.4L217.1,353.6L218.9,356.2L213.2,360.6L211.6,359.4L207.9,362.3L209.4,364.5L207.6,365.4L204.8,369.7L202.4,369.0L202.3,367.2L199.6,365.3L197.8,365.1L194.9,366.5L195.6,369.2L194.5,369.6L195.1,370.4L194.4,372.5L193.0,373.7L189.4,370.5Z"/></a>
+<a class="muni" id="m-014605" data-code="014605" href="014605.html" aria-label="上富良野町"><title>上富良野町</title><path d="M346.0,325.7L343.6,325.9L340.3,323.7L342.1,320.9L332.8,314.9L334.6,314.2L335.0,304.9L337.5,305.5L337.9,303.1L342.1,308.7L345.6,310.1L346.6,309.3L353.3,308.8L355.3,310.8L354.8,312.1L356.6,314.9L359.5,316.4L364.6,322.3L362.6,324.9L356.5,327.5L354.4,326.1L351.7,327.4L346.0,325.7Z"/></a>
+<a class="muni" id="m-015857" data-code="015857" href="015857.html" aria-label="安平町"><title>安平町</title><path d="M271.9,426.1L266.6,421.7L265.3,419.1L266.2,417.8L265.9,413.1L267.4,412.4L267.2,411.5L269.5,409.2L268.2,406.6L270.9,405.5L271.0,400.3L272.6,397.9L279.3,393.7L283.8,396.8L284.2,398.2L286.3,399.3L288.1,403.5L285.4,406.1L284.8,408.7L280.5,414.7L278.5,416.0L278.2,418.7L276.5,419.8L277.0,421.2L274.4,423.2L274.6,425.8L271.9,426.1Z"/></a>
+<a class="muni" id="m-014052" data-code="014052" href="014052.html" aria-label="積丹町"><title>積丹町</title><path d="M136.0,351.5L133.7,350.6L132.4,346.8L127.9,350.1L127.1,348.7L122.8,347.9L121.1,346.3L121.3,343.3L118.9,341.9L120.0,341.4L121.3,337.0L119.9,334.4L128.6,335.0L131.9,332.7L132.9,329.9L132.0,328.8L134.0,328.4L136.4,329.2L137.2,331.0L138.8,330.7L139.5,332.7L144.3,337.8L147.2,339.9L149.7,339.9L146.7,342.6L144.0,347.4L139.5,349.3L138.3,352.0L136.0,351.5Z"/></a>
+<a class="muni" id="m-015717" data-code="015717" href="015717.html" aria-label="豊浦町"><title>豊浦町</title><path d="M140.6,442.5L139.8,441.6L140.7,439.2L139.4,437.8L143.0,433.1L142.3,431.7L144.0,430.8L142.5,423.2L146.1,424.7L153.7,424.5L156.0,423.2L161.7,423.7L163.5,426.4L161.9,433.1L159.8,435.0L160.8,435.5L162.3,439.8L163.4,439.9L159.6,444.2L156.7,442.1L152.9,441.9L144.6,445.0L140.6,442.5Z"/></a>
+<a class="muni" id="m-013994" data-code="013994" href="013994.html" aria-label="京極町"><title>京極町</title><path d="M175.3,408.5L168.1,407.4L172.8,402.3L172.0,398.5L174.1,394.2L175.6,392.7L177.6,393.4L179.6,392.6L180.3,390.7L179.4,389.2L182.7,385.6L187.2,384.9L188.1,384.5L189.5,387.4L193.8,389.3L191.1,395.0L192.4,399.0L187.4,405.7L187.9,409.3L181.2,410.6L175.3,408.5Z"/></a>
+<a class="muni" id="m-014648" data-code="014648" href="014648.html" aria-label="和寒町"><title>和寒町</title><path d="M319.4,245.7L318.5,244.7L319.3,241.0L318.2,240.6L319.1,239.1L317.5,235.9L319.9,233.2L326.0,233.0L330.2,231.0L331.7,227.8L333.2,229.4L335.7,228.1L339.7,222.1L341.2,223.4L340.8,224.7L341.7,226.1L343.5,229.7L342.4,239.3L344.3,241.6L343.8,244.8L339.4,242.2L337.3,246.7L335.9,245.0L330.7,243.7L327.0,244.9L325.4,244.3L324.7,246.3L322.3,247.1L319.4,245.7Z"/></a>
+<a class="muni" id="m-013340" data-code="013340" href="013340.html" aria-label="木古内町"><title>木古内町</title><path d="M113.1,574.6L115.3,571.5L115.5,567.4L119.5,566.3L120.3,563.9L119.4,562.4L120.5,560.9L120.6,557.5L123.2,554.6L126.5,553.4L128.7,554.2L130.1,557.1L132.3,556.9L141.2,563.3L140.8,564.7L141.8,566.5L138.8,569.7L133.7,569.7L130.8,571.2L128.1,576.5L125.8,576.3L124.3,574.3L118.3,576.7L113.1,574.6Z"/></a>
+<a class="muni" id="m-013374" data-code="013374" href="013374.html" aria-label="七飯町"><title>七飯町</title><path d="M151.3,538.7L148.1,537.1L147.7,533.4L144.8,532.1L143.8,530.2L145.4,527.1L147.2,526.0L149.8,527.4L151.8,526.1L156.8,525.8L154.5,517.6L155.5,518.2L159.9,520.5L160.4,523.0L161.4,522.7L160.4,525.4L163.9,526.2L165.7,528.5L165.6,539.4L163.9,544.2L162.1,544.9L160.1,547.9L156.9,548.7L157.1,547.4L155.4,548.6L155.0,547.3L156.1,545.2L153.5,544.8L153.2,542.9L155.0,543.1L153.3,541.3L153.4,539.3L151.3,538.7Z"/></a>
+<a class="muni" id="m-012301" data-code="012301" href="012301.html" aria-label="登別市"><title>登別市</title><path d="M190.0,467.7L189.9,464.5L186.3,462.5L187.0,459.5L185.3,458.3L185.1,453.9L190.7,452.9L195.5,450.3L195.1,448.1L196.5,446.7L198.6,446.6L201.0,448.5L201.2,451.2L204.1,450.9L206.1,452.4L205.2,454.9L208.0,461.4L202.6,464.9L196.3,471.5L194.0,475.8L192.9,475.2L191.2,468.7L190.0,467.7Z"/></a>
+<a class="muni" id="m-014541" data-code="014541" href="014541.html" aria-label="当麻町"><title>当麻町</title><path d="M367.4,274.4L363.8,276.0L361.4,274.0L358.3,274.3L355.6,272.3L352.8,272.9L351.8,270.1L349.8,270.8L348.9,269.2L347.3,269.2L346.4,266.8L345.7,267.3L340.7,261.6L344.8,258.7L348.8,253.1L354.8,255.8L357.1,255.2L357.7,256.5L360.9,255.1L361.8,259.5L364.1,262.2L367.4,274.4Z"/></a>
+<a class="muni" id="m-014290" data-code="014290" href="014290.html" aria-label="栗山町"><title>栗山町</title><path d="M283.7,394.5L279.4,390.0L279.3,387.3L277.6,387.0L278.3,384.2L276.4,384.7L275.1,381.7L272.7,381.1L273.2,379.6L272.4,378.6L270.6,379.5L269.2,378.4L269.5,377.5L268.5,377.9L267.9,376.1L268.8,372.7L267.3,371.6L278.8,363.7L280.8,363.7L282.4,366.3L284.2,366.3L286.4,368.4L283.7,369.5L284.2,372.0L282.7,376.8L283.7,378.2L283.2,380.4L284.4,383.4L286.6,382.9L287.9,384.1L287.2,386.7L288.2,389.7L289.8,390.5L290.1,393.4L285.8,396.6L283.7,394.5Z"/></a>
+<a class="muni" id="m-015750" data-code="015750" href="015750.html" aria-label="壮瞥町"><title>壮瞥町</title><path d="M175.5,450.0L170.0,448.4L171.8,439.7L178.5,436.8L179.8,433.6L184.2,433.7L190.8,438.5L191.1,441.2L195.3,441.0L197.3,444.1L197.2,446.7L195.1,448.1L195.5,450.3L190.7,452.9L185.2,453.8L183.8,449.2L182.0,448.3L175.5,450.0Z"/></a>
+<a class="muni" id="m-013951" data-code="013951" href="013951.html" aria-label="ニセコ町"><title>ニセコ町</title><path d="M159.4,419.7L163.0,420.5L165.2,422.5L162.4,424.4L157.5,423.1L153.7,424.5L146.1,424.7L142.5,423.3L146.5,414.1L146.5,411.8L147.8,410.5L149.8,410.7L149.5,408.5L148.6,403.0L151.8,400.0L153.9,401.8L157.2,408.4L158.8,407.8L158.9,405.0L168.1,407.4L162.9,412.2L162.6,413.6L159.9,414.6L159.7,417.5L159.0,417.4L159.4,419.7Z"/></a>
+<a class="muni" id="m-014362" data-code="014362" href="014362.html" aria-label="雨竜町"><title>雨竜町</title><path d="M280.5,295.0L278.2,292.1L278.2,289.2L276.5,286.3L269.4,286.0L265.5,283.8L264.1,281.5L258.2,286.1L254.8,287.2L251.2,285.5L249.4,282.7L244.3,281.8L243.2,280.0L245.2,280.6L246.6,280.5L249.0,277.7L254.4,275.9L258.9,276.4L261.5,274.9L261.7,275.9L269.1,277.4L274.1,280.2L277.1,278.7L283.0,278.7L284.3,282.5L282.3,283.9L283.9,285.0L283.7,287.1L284.6,288.3L283.1,289.6L284.0,291.6L281.5,291.6L280.4,293.1L280.5,295.0Z"/></a>
+<a class="muni" id="m-014061" data-code="014061" href="014061.html" aria-label="古平町"><title>古平町</title><path d="M149.4,371.2L147.8,371.2L144.4,367.8L144.4,366.4L140.8,365.0L141.8,362.1L139.4,358.8L138.8,355.8L140.0,353.6L138.6,351.0L140.2,348.8L144.0,347.4L146.7,342.6L149.4,340.0L151.0,341.2L151.1,343.3L150.2,342.9L150.9,344.4L156.9,346.4L156.7,348.5L154.2,350.7L156.3,354.6L154.0,356.4L152.0,356.3L151.3,359.8L152.4,366.2L150.5,367.5L149.4,371.2Z"/></a>
+<a class="muni" id="m-013331" data-code="013331" href="013331.html" aria-label="知内町"><title>知内町</title><path d="M122.9,592.4L121.7,592.9L121.6,594.5L117.1,594.6L117.7,591.1L115.8,585.6L114.6,585.0L111.3,588.0L107.0,585.3L105.7,582.7L106.4,580.1L113.2,575.2L118.3,576.7L121.6,575.0L124.3,574.3L126.9,576.5L129.1,575.7L128.5,587.2L129.4,591.7L126.4,596.2L124.3,592.3L122.9,592.4Z"/></a>
+<a class="muni" id="m-015491" data-code="015491" href="015491.html" aria-label="訓子府町"><title>訓子府町</title><path d="M475.9,293.3L474.9,293.2L474.4,290.6L473.2,290.2L470.2,290.3L468.5,292.3L462.0,289.8L464.2,287.2L468.0,285.7L467.5,284.9L468.3,283.9L467.0,280.7L467.9,280.5L467.8,278.6L467.0,278.1L466.3,270.8L468.9,271.5L472.8,270.2L480.7,269.5L481.5,277.7L480.0,282.3L482.2,285.7L484.7,286.9L483.3,289.4L478.9,289.8L478.9,292.3L475.9,293.3Z"/></a>
+<a class="muni" id="m-012173" data-code="012173" href="012173.html" aria-label="江別市"><title>江別市</title><path d="M241.1,379.5L240.3,374.1L237.6,372.5L237.9,368.7L234.7,367.9L235.9,363.9L235.3,359.0L248.5,357.6L248.8,359.8L253.4,359.2L255.1,360.9L258.2,365.1L249.3,371.4L250.1,371.6L250.0,374.2L247.3,377.2L247.7,378.9L243.1,380.2L241.1,379.5Z"/></a>
+<a class="muni" id="m-013986" data-code="013986" href="013986.html" aria-label="喜茂別町"><title>喜茂別町</title><path d="M188.3,422.5L168.1,407.4L180.9,410.6L186.8,410.3L188.0,409.0L187.4,405.7L191.9,398.9L197.5,399.8L198.8,399.3L199.5,400.8L198.5,402.2L199.1,404.5L198.1,405.1L198.8,407.3L195.1,408.0L195.0,409.6L196.6,410.6L197.6,413.5L196.5,418.8L192.7,420.9L192.4,423.4L188.3,422.5Z"/></a>
+<a class="muni" id="m-013323" data-code="013323" href="013323.html" aria-label="福島町"><title>福島町</title><path d="M105.3,610.6L105.3,608.6L103.9,608.2L104.4,603.6L102.5,602.3L102.9,600.3L101.2,597.3L101.3,595.0L102.7,592.9L101.7,592.0L102.1,589.7L100.9,587.5L104.0,584.2L104.7,580.3L106.4,581.5L105.7,582.6L106.3,584.5L109.9,587.5L112.0,587.9L114.6,585.0L115.8,585.6L117.7,591.1L117.1,594.6L121.3,594.6L121.7,592.8L124.3,592.3L126.4,596.2L122.1,596.5L110.7,601.4L110.5,603.5L109.4,604.1L106.3,611.6L105.1,612.3L105.3,610.6Z"/></a>
+<a class="muni" id="m-015849" data-code="015849" href="015849.html" aria-label="洞爺湖町"><title>洞爺湖町</title><path d="M164.7,451.4L164.1,448.5L159.6,444.2L163.4,439.9L162.3,439.8L159.9,435.0L162.5,432.8L162.9,431.1L165.0,431.3L165.2,430.1L170.6,428.2L173.4,425.8L176.8,427.5L182.4,428.0L185.3,431.2L183.9,434.1L179.8,433.6L178.5,436.8L171.9,439.6L170.0,448.4L164.7,451.4Z"/></a>
+<a class="muni" id="m-016390" data-code="016390" href="016390.html" aria-label="更別村"><title>更別村</title><path d="M421.0,444.1L403.3,443.2L401.7,441.8L407.0,440.1L407.8,441.1L413.2,432.9L417.1,425.9L419.2,424.6L422.6,425.4L423.4,422.0L427.2,423.0L424.8,434.1L429.1,435.7L428.3,441.2L421.0,444.1Z"/></a>
+<a class="muni" id="m-014281" data-code="014281" href="014281.html" aria-label="長沼町"><title>長沼町</title><path d="M257.2,394.5L256.3,392.8L256.5,390.7L253.2,386.1L253.6,385.2L250.6,384.7L248.9,381.2L251.6,382.9L254.0,379.2L257.7,378.0L257.9,376.0L259.8,375.1L259.4,373.9L262.5,371.2L262.0,370.4L265.6,371.4L266.7,371.0L268.8,372.7L268.2,373.1L268.7,375.1L267.9,374.8L266.5,378.7L267.4,380.7L266.3,385.0L267.2,386.7L267.3,391.4L265.7,393.5L262.5,394.7L261.5,397.5L259.6,395.3L257.7,399.0L256.3,397.7L257.2,394.5Z"/></a>
+<a class="muni" id="m-014079" data-code="014079" href="014079.html" aria-label="仁木町"><title>仁木町</title><path d="M162.1,381.2L156.9,377.5L157.0,376.5L153.4,372.1L150.9,371.8L149.8,370.3L150.6,367.4L152.4,366.2L151.7,361.2L154.3,360.8L155.7,362.0L161.3,359.3L164.6,358.6L165.5,357.3L167.5,360.5L167.3,361.6L170.5,365.0L164.9,367.2L163.3,369.7L164.2,373.6L167.1,374.8L170.8,381.9L167.6,382.1L165.0,380.3L162.1,381.2Z"/></a>
+<a class="muni" id="m-013641" data-code="013641" href="013641.html" aria-label="乙部町"><title>乙部町</title><path d="M97.6,533.4L96.4,526.6L94.4,525.5L94.1,522.4L92.3,521.3L92.7,520.4L91.2,518.7L92.2,517.3L94.5,516.0L103.6,516.9L104.4,514.0L106.8,513.0L107.6,514.3L106.8,515.3L113.0,519.6L111.1,523.3L112.1,527.9L111.3,529.8L103.2,532.9L99.1,532.0L97.6,533.4Z"/></a>
+<a class="muni" id="m-014371" data-code="014371" href="014371.html" aria-label="北竜町"><title>北竜町</title><path d="M252.8,274.4L255.1,272.8L261.5,274.4L261.4,267.7L265.9,268.6L266.5,271.3L268.8,273.5L268.9,269.4L272.4,267.0L271.8,263.1L275.1,262.6L275.1,261.1L277.1,259.8L279.6,263.5L279.2,270.9L282.2,271.3L281.9,274.2L283.6,277.3L283.0,278.7L277.1,278.7L274.1,280.2L269.1,277.4L261.7,275.9L261.5,274.9L258.9,276.4L254.4,275.9L249.0,277.7L245.4,280.9L243.0,279.4L245.8,279.7L251.2,275.3L252.5,275.6L252.8,274.4Z"/></a>
+<a class="muni" id="m-014303" data-code="014303" href="014303.html" aria-label="月形町"><title>月形町</title><path d="M253.1,341.6L253.8,340.7L252.2,340.7L251.1,336.8L251.5,334.8L249.1,331.7L250.6,330.6L250.8,327.1L254.5,324.8L257.7,319.9L261.6,316.7L263.9,316.3L264.8,318.2L263.6,319.4L265.3,321.2L265.5,324.9L269.1,327.8L267.9,331.9L263.0,332.0L260.9,334.7L259.0,333.8L260.3,335.9L258.0,337.9L258.9,341.0L257.0,340.3L253.1,341.6Z"/></a>
+<a class="muni" id="m-014044" data-code="014044" href="014044.html" aria-label="神恵内村"><title>神恵内村</title><path d="M123.6,358.5L121.2,356.5L117.6,350.5L118.8,345.8L117.9,345.2L119.6,343.0L118.9,341.9L121.3,343.3L121.1,346.3L122.7,347.8L127.1,348.7L127.9,350.1L132.4,346.8L133.9,350.8L138.7,351.7L140.0,353.6L138.8,355.8L140.2,359.4L136.6,362.6L132.7,361.3L131.7,364.4L130.4,365.3L128.6,362.0L123.6,358.5Z"/></a>
+<a class="muni" id="m-014087" data-code="014087" href="014087.html" aria-label="余市町"><title>余市町</title><path d="M174.0,358.5L179.2,359.8L180.3,360.6L180.3,362.4L178.6,364.2L176.7,363.4L175.8,364.6L173.8,364.4L172.2,366.5L170.3,365.7L170.0,363.7L167.3,361.6L167.5,360.5L165.5,357.2L157.6,361.6L151.7,361.2L152.1,356.2L154.0,356.4L156.3,354.4L154.2,350.7L156.7,348.5L156.9,346.4L158.2,346.7L162.8,349.8L164.7,349.8L165.5,351.9L165.1,351.3L164.7,353.0L166.5,353.5L166.3,354.4L172.0,353.6L174.0,358.5Z"/></a>
+<a class="muni" id="m-013676" data-code="013676" href="013676.html" aria-label="奥尻町"><title>奥尻町</title><path d="M23.5,514.6L22.7,510.0L23.3,506.8L21.6,503.5L21.6,500.8L24.6,495.5L27.8,495.3L35.2,493.0L37.5,490.1L38.0,492.8L33.2,501.2L33.4,507.0L30.8,514.8L26.6,516.9L26.2,519.1L25.5,517.3L23.1,516.3L23.5,514.6Z"/></a>
+<a class="muni" id="m-014524" data-code="014524" href="014524.html" aria-label="鷹栖町"><title>鷹栖町</title><path d="M323.4,262.4L322.0,258.8L323.2,256.6L321.2,253.5L322.8,246.5L324.7,246.3L325.4,244.3L327.0,244.9L330.7,243.7L336.0,245.1L336.9,246.5L333.4,253.0L333.9,256.1L331.5,258.5L333.9,261.0L330.0,263.1L325.1,267.9L325.4,268.9L323.8,269.1L323.4,262.4Z"/></a>
+<a class="muni" id="m-014656" data-code="014656" href="014656.html" aria-label="剣淵町"><title>剣淵町</title><path d="M331.9,227.8L330.2,231.0L326.0,233.0L321.6,232.6L322.5,231.8L320.9,226.7L322.2,225.5L321.9,219.0L322.7,215.5L325.4,212.9L325.3,211.5L329.8,218.2L335.9,217.1L335.6,220.5L339.7,222.1L335.7,228.1L333.2,229.4L331.9,227.8Z"/></a>
+<a class="muni" id="m-014273" data-code="014273" href="014273.html" aria-label="由仁町"><title>由仁町</title><path d="M283.7,394.5L285.7,396.6L287.8,394.5L291.5,396.1L293.8,402.2L297.4,402.3L294.8,404.4L292.2,404.2L290.9,405.9L288.7,405.0L286.5,399.7L284.2,398.3L283.9,396.8L277.7,392.2L271.0,392.7L267.3,389.2L266.3,385.0L267.4,380.7L266.5,378.7L267.9,374.8L268.5,378.0L269.5,377.5L269.2,378.4L270.6,379.5L272.4,378.6L273.2,379.6L272.7,381.1L275.1,381.7L276.4,384.7L278.3,384.2L277.6,387.0L279.3,387.3L279.4,390.0L283.7,394.5Z"/></a>
+<a class="muni" id="m-012181" data-code="012181" href="012181.html" aria-label="赤平市"><title>赤平市</title><path d="M302.4,312.0L301.5,308.9L302.0,306.9L297.8,305.3L295.2,305.6L293.5,307.7L290.1,305.1L290.4,302.2L292.5,298.0L292.3,296.3L297.4,292.5L299.1,293.6L301.8,290.4L302.2,289.1L303.7,289.4L305.5,294.6L305.7,301.0L303.6,302.6L302.7,304.7L306.5,303.9L308.4,305.4L307.6,307.7L304.7,309.8L303.8,312.7L302.4,312.0Z"/></a>
+<a class="muni" id="m-012254" data-code="012254" href="012254.html" aria-label="滝川市"><title>滝川市</title><path d="M280.2,300.8L280.4,293.0L281.7,291.5L284.0,291.7L283.1,289.6L284.6,288.3L283.7,287.1L285.6,286.1L290.1,286.3L293.8,290.4L299.1,291.5L301.9,290.3L299.1,293.6L297.4,292.5L292.3,296.3L292.5,298.0L290.8,302.1L287.6,301.6L283.5,303.8L282.7,305.7L281.3,304.7L281.6,303.2L280.2,300.8Z"/></a>
+<a class="muni" id="m-012343" data-code="012343" href="012343.html" aria-label="北広島市"><title>北広島市</title><path d="M240.3,394.7L237.6,397.3L231.5,397.5L232.3,394.9L236.4,390.6L238.2,384.0L239.2,379.1L243.1,380.2L247.7,378.9L250.5,383.6L250.8,385.6L249.1,390.0L246.8,392.7L240.3,394.7Z"/></a>
+<a class="muni" id="m-013978" data-code="013978" href="013978.html" aria-label="留寿都村"><title>留寿都村</title><path d="M165.0,430.1L165.6,426.3L169.5,425.7L169.0,421.9L174.2,416.0L178.6,415.3L189.4,423.3L187.3,427.7L184.9,429.9L182.4,428.0L173.1,425.8L171.3,428.0L165.0,430.1Z"/></a>
+<a class="muni" id="m-013960" data-code="013960" href="013960.html" aria-label="真狩村"><title>真狩村</title><path d="M162.6,430.5L163.5,426.4L162.4,424.4L165.2,422.5L163.0,420.5L159.0,419.4L159.9,414.6L162.6,413.6L162.9,412.2L168.1,407.4L172.8,410.8L178.9,415.3L174.2,416.0L169.0,421.9L169.5,425.7L165.6,426.3L165.0,431.3L163.4,431.8L162.2,431.3L162.6,430.5Z"/></a>
+<a class="muni" id="m-013439" data-code="013439" href="013439.html" aria-label="鹿部町"><title>鹿部町</title><path d="M167.2,537.0L165.5,536.1L165.5,528.2L163.9,526.2L160.4,525.4L161.4,522.7L160.4,523.0L159.9,520.5L154.5,517.5L164.1,513.0L166.1,515.5L167.6,515.5L167.7,518.4L169.6,521.6L174.1,525.2L171.8,527.5L171.8,531.9L167.2,537.0Z"/></a>
+<a class="muni" id="m-015199" data-code="015199" href="015199.html" aria-label="利尻富士町"><title>利尻富士町</title><path d="M214.0,78.8L215.1,73.1L213.5,68.3L203.9,61.9L208.2,57.1L209.9,57.7L212.6,58.7L212.6,60.5L217.5,61.0L220.0,63.4L222.2,67.8L222.8,72.8L218.8,76.6L218.2,78.6L214.0,79.8L214.0,78.8Z"/></a>
+<a class="muni" id="m-014613" data-code="014613" href="014613.html" aria-label="中富良野町"><title>中富良野町</title><path d="M332.2,328.8L329.0,326.4L330.0,322.4L331.3,321.2L330.2,315.3L332.2,314.5L342.1,320.9L340.3,323.7L341.1,324.2L343.6,325.9L348.0,325.6L351.5,327.4L351.6,328.8L348.1,330.4L338.9,329.4L337.4,331.8L332.2,328.8Z"/></a>
+<a class="muni" id="m-013617" data-code="013617" href="013617.html" aria-label="江差町"><title>江差町</title><path d="M96.7,551.8L96.7,546.8L95.2,546.3L97.4,545.0L98.1,541.1L97.5,533.4L98.4,532.3L103.2,532.9L111.0,530.1L106.2,537.1L99.5,537.5L99.5,539.9L107.8,542.6L106.9,545.2L105.5,545.9L105.3,548.7L107.1,550.4L107.0,552.5L105.5,553.8L101.7,553.9L97.7,553.2L96.7,551.8Z"/></a>
+<a class="muni" id="m-014311" data-code="014311" href="014311.html" aria-label="浦臼町"><title>浦臼町</title><path d="M267.4,325.9L265.5,324.9L265.3,321.2L263.6,319.5L264.9,318.1L263.8,316.2L264.1,314.9L268.0,310.2L272.2,313.8L275.4,312.6L279.0,315.0L278.8,318.6L277.1,319.5L274.5,323.7L274.1,326.5L269.2,328.3L268.1,331.1L269.1,327.8L267.4,325.9Z"/></a>
+<a class="muni" id="m-013927" data-code="013927" href="013927.html" aria-label="寿都町"><title>寿都町</title><path d="M109.8,422.5L107.0,419.6L106.9,417.0L105.5,415.3L105.3,412.9L102.6,411.4L102.2,409.3L103.1,407.3L105.1,409.9L108.6,412.0L107.9,411.9L109.4,415.9L112.0,415.9L115.7,414.2L115.9,407.1L119.9,403.0L121.2,400.1L122.4,402.5L122.1,404.7L123.4,409.2L123.5,413.2L122.5,415.7L121.8,416.7L113.2,416.1L114.9,422.1L111.2,420.5L110.8,422.4L109.8,422.5Z"/></a>
+<a class="muni" id="m-014559" data-code="014559" href="014559.html" aria-label="比布町"><title>比布町</title><path d="M340.8,261.6L339.2,254.6L339.4,251.5L338.4,250.0L338.2,243.5L339.4,242.2L343.8,244.8L344.3,241.8L348.7,239.3L349.5,241.3L348.2,242.3L348.3,244.2L346.3,244.7L346.4,246.6L349.8,251.5L344.6,259.1L340.8,261.6Z"/></a>
+<a class="muni" id="m-014249" data-code="014249" href="014249.html" aria-label="奈井江町"><title>奈井江町</title><path d="M280.2,325.2L274.3,324.7L277.1,319.5L279.7,317.6L279.4,316.1L291.1,317.5L289.9,323.5L298.3,321.5L298.2,324.6L295.3,322.0L289.4,328.9L280.2,325.2Z"/></a>
+<a class="muni" id="m-015172" data-code="015172" href="015172.html" aria-label="礼文町"><title>礼文町</title><path d="M188.6,46.3L186.5,39.5L187.3,38.6L186.7,36.9L187.4,35.5L186.4,34.4L187.7,33.2L184.8,31.1L185.8,29.8L184.8,27.4L188.6,31.8L191.4,31.3L191.9,29.4L191.7,27.9L192.9,28.6L195.3,33.2L194.1,35.7L194.5,43.4L193.4,45.4L194.3,48.4L193.0,51.8L193.2,53.9L191.1,54.9L189.8,53.4L191.1,51.6L188.6,46.3Z"/></a>
+<a class="muni" id="m-014036" data-code="014036" href="014036.html" aria-label="泊村"><title>泊村</title><path d="M138.9,377.7L136.4,377.8L136.9,376.3L135.5,373.1L132.2,370.2L131.7,367.3L130.6,366.8L130.2,365.4L131.2,364.7L132.7,361.3L136.6,362.6L137.6,360.9L140.8,359.7L141.9,362.5L140.8,365.0L144.4,366.4L145.4,368.7L143.3,369.3L140.3,372.6L139.1,376.2L139.8,377.6L138.9,377.7Z"/></a>
+<a class="muni" id="m-015181" data-code="015181" href="015181.html" aria-label="利尻町"><title>利尻町</title><path d="M214.0,79.8L212.0,79.9L206.2,75.2L203.0,71.0L202.9,68.1L201.8,67.7L203.2,66.3L202.1,63.5L203.9,61.9L213.5,68.3L215.1,73.1L214.0,79.8Z"/></a>
+<a class="muni" id="m-012050" data-code="012050" href="012050.html" aria-label="室蘭市"><title>室蘭市</title><path d="M181.2,478.5L181.0,477.5L183.1,476.0L185.2,478.4L185.1,479.8L186.4,480.0L186.9,478.7L186.1,477.1L189.1,476.5L185.8,476.3L186.4,474.9L183.3,474.7L182.8,475.6L183.3,474.6L179.7,473.0L179.5,473.8L178.7,472.2L183.1,470.6L186.5,467.4L186.6,464.2L188.7,463.8L190.0,464.6L189.6,467.2L191.1,468.4L192.3,473.9L194.0,475.8L189.6,480.2L189.2,482.7L187.9,483.2L182.8,480.9L181.2,478.5Z"/></a>
+<a class="muni" id="m-014231" data-code="014231" href="014231.html" aria-label="南幌町"><title>南幌町</title><path d="M250.2,382.5L247.3,377.4L250.0,374.4L250.1,371.6L249.3,371.4L258.2,365.1L262.5,371.2L260.1,373.2L259.3,373.9L259.8,375.1L257.6,376.5L257.7,378.0L254.0,379.2L251.6,382.9L250.2,382.5Z"/></a>
+<a class="muni" id="m-012262" data-code="012262" href="012262.html" aria-label="砂川市"><title>砂川市</title><path d="M279.9,316.2L279.2,313.3L281.8,311.1L282.4,309.0L280.5,309.4L279.7,308.3L282.9,307.9L281.4,304.6L282.7,305.7L283.5,303.8L288.6,301.3L290.6,302.0L290.4,303.6L290.3,305.6L292.7,308.1L289.7,311.4L289.6,312.9L287.2,313.0L290.3,314.5L289.5,315.8L287.1,317.7L279.9,316.2Z"/></a>
+<a class="muni" id="m-013048" data-code="013048" href="013048.html" aria-label="新篠津村"><title>新篠津村</title><path d="M249.0,359.7L247.5,348.1L250.2,344.2L251.6,344.0L251.6,342.4L256.3,341.3L257.0,342.9L255.8,343.6L257.8,345.5L257.2,347.0L258.7,349.6L256.7,350.7L257.3,351.8L255.9,352.6L256.1,355.2L254.5,355.1L252.1,358.2L253.4,359.2L249.0,359.7Z"/></a>
+<a class="muni" id="m-014028" data-code="014028" href="014028.html" aria-label="岩内町"><title>岩内町</title><path d="M136.0,395.0L134.0,396.7L131.5,395.3L123.5,396.0L127.3,390.8L133.5,386.8L136.2,385.2L136.9,382.9L136.7,384.5L137.7,384.5L138.1,383.8L137.3,383.6L138.3,382.9L137.3,382.6L139.2,384.1L139.6,396.7L137.7,397.0L136.0,395.0Z"/></a>
+<a class="muni" id="m-014532" data-code="014532" href="014532.html" aria-label="東神楽町"><title>東神楽町</title><path d="M345.2,290.1L335.8,283.1L333.8,278.4L335.0,277.1L346.0,282.9L349.7,285.4L351.5,288.1L358.7,292.3L351.5,291.6L351.2,289.3L345.2,290.1Z"/></a>
+<a class="muni" id="m-012271" data-code="012271" href="012271.html" aria-label="歌志内市"><title>歌志内市</title><path d="M292.9,312.9L289.6,312.7L289.7,311.5L291.9,309.5L292.3,307.3L293.6,307.7L295.2,305.6L302.0,306.9L301.9,309.3L302.6,311.8L300.9,312.2L299.4,315.1L300.4,319.6L298.2,319.0L295.6,316.2L294.7,313.2L292.9,312.9Z"/></a>
+<a class="muni" id="m-014338" data-code="014338" href="014338.html" aria-label="妹背牛町"><title>妹背牛町</title><path d="M284.0,287.1L283.9,285.0L282.3,283.9L284.4,281.9L282.9,279.0L283.7,277.4L282.8,275.1L289.4,274.6L290.2,276.6L291.0,278.5L290.2,280.0L292.3,283.3L288.9,286.1L287.3,285.6L284.0,287.1Z"/></a>
+<a class="muni" id="m-014346" data-code="014346" href="014346.html" aria-label="秩父別町"><title>秩父別町</title><path d="M282.0,274.4L282.2,271.9L285.0,269.1L286.2,270.2L285.5,268.8L286.4,268.5L286.3,267.4L289.4,265.8L292.4,265.2L294.0,267.6L293.0,274.4L282.0,274.4Z"/></a>
+<a class="muni" id="m-014257" data-code="014257" href="014257.html" aria-label="上砂川町"><title>上砂川町</title><path d="M292.8,322.9L289.9,323.5L291.1,320.5L291.1,317.6L289.5,316.7L287.1,317.7L290.3,314.5L287.2,313.8L287.6,312.6L292.6,312.8L294.7,313.2L296.7,317.5L300.4,319.6L298.5,321.6L296.3,321.2L292.8,322.9Z"/></a>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="472.0" y="261.0">北見市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="453.6" y="328.0">足寄町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="430.0" y="252.0">遠軽町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="608.0" y="326.0">別海町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="350.0" y="127.0">枝幸町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="353.9" y="221.0">士別市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="214.0" y="383.0">札幌市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="560.8" y="341.0">標茶町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="383.0" y="327.0">新得町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="385.5" y="274.0">上川町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="105.0" y="499.0">八雲町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="314.0" y="321.0">芦別市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="430.9" y="209.0">紋別市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="415.0" y="454.0">大樹町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="275.0" y="46.0">稚内市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="506.3" y="380.0">白糠町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="304.0" y="376.0">夕張市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="329.9" y="273.0">旭川市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="581.1" y="255.0">斜里町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="331.0" y="425.0">平取町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="470.8" y="406.0">浦幌町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="587.0" y="366.0">厚岸町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="502.0" y="295.0">津別町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="590.0" y="299.0">中標津町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="334.0" y="161.0">美深町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="385.9" y="485.0">浦河町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="357.0" y="302.0">美瑛町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="181.0" y="550.0">函館市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="380.0" y="161.0">雄武町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="365.8" y="181.0">下川町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="276.0" y="230.0">小平町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="600.9" y="277.0">標津町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="288.0" y="91.0">幌延町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="343.0" y="381.0">占冠村</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="355.0" y="401.0">日高町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="93.1" y="466.0">今金町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="249.0" y="428.0">苫小牧市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="440.7" y="295.0">置戸町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="281.6" y="190.0">羽幌町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="419.0" y="376.0">音更町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="135.9" y="404.0">蘭越町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="650.6" y="348.0">根室市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="91.0" y="432.0">島牧村</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="244.0" y="269.0">増毛町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="143.0" y="516.0">森町</text>
+</svg>
+<div class="legend"><span><i class="k-on"></i>選べる市町村（押すと財政レポートをひらきます）</span>
+<span><i class="k-np"></i>選べない区域</span>
+</div></div>
+<p class="nt-note">灰色の破線で描いた区域は、北方領土の6村（色丹村・泊村・留夜別村・留別村・紗那村・蘂取村）です。決算のデータが無いため、選べません。</p>
+<p class="credit-map">地図は『<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土数値情報（行政区域データ）</a>』（国土交通省）をもとに加工して作成しました。国土数値情報の原典表示によると、原典は国土地理院「数値地図（国土基本情報）」です。</p>
+<p class="credit-map">出典：総務省『<a href="https://www.soumu.go.jp/denshijiti/code.html">都道府県コード及び市区町村コード</a>』（令和6年1月1日現在）。読みは、この一覧のカナを車座プロジェクトがひらがなに直したものです。</p>
+<p class="credit-map credit-release">v1.0.0（2026年12月26日版）</p>
+<details class="map-notes" open>
+  <summary>地図について（北海道）</summary>
+  <ul>
+    <li>地図データの基準日は2026年1月1日です。利用条件は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</li>
+    <li>加工の中身：形を簡略化し、小さな島を省きました。</li>
+    <li>原典表示にある表記は「測量法に基づく国土地理院長承認（複製）R 7JHf 351」です（取得元：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土数値情報のデータページ</a>）。この表記はデータページの原典表示を写したもので、このサイトが承認を受けたことを示すものではありません。</li>
+  </ul>
+</details>
+</div>
+<aside class="side"><h2>北海道の市町村（179）</h2>
+<div class="order" role="radiogroup" aria-label="一覧の並び順" hidden>
+<label><input type="radio" name="ord" value="code" checked>市区町村の順</label>
+<label><input type="radio" name="ord" value="kana">五十音順<em class="prop">（読み付き）</em></label></div>
+<ul class="names">
+<li data-code="011002" data-kana-rank="62"><a href="011002.html">札幌市<small>さっぽろし</small></a></li>
+<li data-code="012025" data-kana-rank="129"><a href="012025.html">函館市<small>はこだてし</small></a></li>
+<li data-code="012033" data-kana-rank="35"><a href="012033.html">小樽市<small>おたるし</small></a></li>
+<li data-code="012041" data-kana-rank="4"><a href="012041.html">旭川市<small>あさひかわし</small></a></li>
+<li data-code="012050" data-kana-rank="160"><a href="012050.html">室蘭市<small>むろらんし</small></a></li>
+<li data-code="012068" data-kana-rank="54"><a href="012068.html">釧路市<small>くしろし</small></a></li>
+<li data-code="012076" data-kana-rank="39"><a href="012076.html">帯広市<small>おびひろし</small></a></li>
+<li data-code="012084" data-kana-rank="49"><a href="012084.html">北見市<small>きたみし</small></a></li>
+<li data-code="012092" data-kana-rank="166"><a href="012092.html">夕張市<small>ゆうばりし</small></a></li>
+<li data-code="012106" data-kana-rank="16"><a href="012106.html">岩見沢市<small>いわみざわし</small></a></li>
+<li data-code="012114" data-kana-rank="10"><a href="012114.html">網走市<small>あばしりし</small></a></li>
+<li data-code="012122" data-kana-rank="176"><a href="012122.html">留萌市<small>るもいし</small></a></li>
+<li data-code="012131" data-kana-rank="106"><a href="012131.html">苫小牧市<small>とまこまいし</small></a></li>
+<li data-code="012149" data-kana-rank="178"><a href="012149.html">稚内市<small>わっかないし</small></a></li>
+<li data-code="012157" data-kana-rank="138"><a href="012157.html">美唄市<small>びばいし</small></a></li>
+<li data-code="012165" data-kana-rank="5"><a href="012165.html">芦別市<small>あしべつし</small></a></li>
+<li data-code="012173" data-kana-rank="25"><a href="012173.html">江別市<small>えべつし</small></a></li>
+<li data-code="012181" data-kana-rank="3"><a href="012181.html">赤平市<small>あかびらし</small></a></li>
+<li data-code="012190" data-kana-rank="164"><a href="012190.html">紋別市<small>もんべつし</small></a></li>
+<li data-code="012203" data-kana-rank="70"><a href="012203.html">士別市<small>しべつし</small></a></li>
+<li data-code="012211" data-kana-rank="120"><a href="012211.html">名寄市<small>なよろし</small></a></li>
+<li data-code="012220" data-kana-rank="157"><a href="012220.html">三笠市<small>みかさし</small></a></li>
+<li data-code="012238" data-kana-rank="127"><a href="012238.html">根室市<small>ねむろし</small></a></li>
+<li data-code="012246" data-kana-rank="97"><a href="012246.html">千歳市<small>ちとせし</small></a></li>
+<li data-code="012254" data-kana-rank="93"><a href="012254.html">滝川市<small>たきかわし</small></a></li>
+<li data-code="012262" data-kana-rank="88"><a href="012262.html">砂川市<small>すながわし</small></a></li>
+<li data-code="012271" data-kana-rank="17"><a href="012271.html">歌志内市<small>うたしないし</small></a></li>
+<li data-code="012289" data-kana-rank="143"><a href="012289.html">深川市<small>ふかがわし</small></a></li>
+<li data-code="012297" data-kana-rank="145"><a href="012297.html">富良野市<small>ふらのし</small></a></li>
+<li data-code="012301" data-kana-rank="128"><a href="012301.html">登別市<small>のぼりべつし</small></a></li>
+<li data-code="012319" data-kana-rank="24"><a href="012319.html">恵庭市<small>えにわし</small></a></li>
+<li data-code="012335" data-kana-rank="95"><a href="012335.html" aria-label="北海道伊達市">伊達市<small>だてし</small></a></li>
+<li data-code="012343" data-kana-rank="48"><a href="012343.html">北広島市<small>きたひろしまし</small></a></li>
+<li data-code="012351" data-kana-rank="13"><a href="012351.html">石狩市<small>いしかりし</small></a></li>
+<li data-code="012360" data-kana-rank="148"><a href="012360.html">北斗市<small>ほくとし</small></a></li>
+<li data-code="013030" data-kana-rank="103"><a href="013030.html">当別町<small>とうべつちょう</small></a></li>
+<li data-code="013048" data-kana-rank="83"><a href="013048.html">新篠津村<small>しんしのつむら</small></a></li>
+<li data-code="013315" data-kana-rank="156"><a href="013315.html" aria-label="北海道松前町">松前町<small>まつまえちょう</small></a></li>
+<li data-code="013323" data-kana-rank="144"><a href="013323.html">福島町<small>ふくしまちょう</small></a></li>
+<li data-code="013331" data-kana-rank="82"><a href="013331.html">知内町<small>しりうちちょう</small></a></li>
+<li data-code="013340" data-kana-rank="47"><a href="013340.html">木古内町<small>きこないちょう</small></a></li>
+<li data-code="013374" data-kana-rank="119"><a href="013374.html">七飯町<small>ななえちょう</small></a></li>
+<li data-code="013439" data-kana-rank="68"><a href="013439.html">鹿部町<small>しかべちょう</small></a></li>
+<li data-code="013455" data-kana-rank="163"><a href="013455.html" aria-label="北海道森町">森町<small>もりまち</small></a></li>
+<li data-code="013463" data-kana-rank="165"><a href="013463.html">八雲町<small>やくもちょう</small></a></li>
+<li data-code="013471" data-kana-rank="34"><a href="013471.html">長万部町<small>おしゃまんべちょう</small></a></li>
+<li data-code="013617" data-kana-rank="22"><a href="013617.html">江差町<small>えさしちょう</small></a></li>
+<li data-code="013625" data-kana-rank="44"><a href="013625.html">上ノ国町<small>かみのくにちょう</small></a></li>
+<li data-code="013633" data-kana-rank="8"><a href="013633.html">厚沢部町<small>あっさぶちょう</small></a></li>
+<li data-code="013641" data-kana-rank="38"><a href="013641.html">乙部町<small>おとべちょう</small></a></li>
+<li data-code="013676" data-kana-rank="31"><a href="013676.html">奥尻町<small>おくしりちょう</small></a></li>
+<li data-code="013706" data-kana-rank="14"><a href="013706.html">今金町<small>いまかねちょう</small></a></li>
+<li data-code="013714" data-kana-rank="89"><a href="013714.html">せたな町<small>せたなちょう</small></a></li>
+<li data-code="013919" data-kana-rank="73"><a href="013919.html">島牧村<small>しままきむら</small></a></li>
+<li data-code="013927" data-kana-rank="87"><a href="013927.html">寿都町<small>すっつちょう</small></a></li>
+<li data-code="013935" data-kana-rank="58"><a href="013935.html">黒松内町<small>くろまつないちょう</small></a></li>
+<li data-code="013943" data-kana-rank="171"><a href="013943.html">蘭越町<small>らんこしちょう</small></a></li>
+<li data-code="013951" data-kana-rank="125"><a href="013951.html">ニセコ町<small>にせこちょう</small></a></li>
+<li data-code="013960" data-kana-rank="155"><a href="013960.html">真狩村<small>まっかりむら</small></a></li>
+<li data-code="013978" data-kana-rank="175"><a href="013978.html">留寿都村<small>るすつむら</small></a></li>
+<li data-code="013986" data-kana-rank="50"><a href="013986.html">喜茂別町<small>きもべつちょう</small></a></li>
+<li data-code="013994" data-kana-rank="51"><a href="013994.html">京極町<small>きょうごくちょう</small></a></li>
+<li data-code="014001" data-kana-rank="56"><a href="014001.html">倶知安町<small>くっちゃんちょう</small></a></li>
+<li data-code="014010" data-kana-rank="52"><a href="014010.html">共和町<small>きょうわちょう</small></a></li>
+<li data-code="014028" data-kana-rank="15"><a href="014028.html">岩内町<small>いわないちょう</small></a></li>
+<li data-code="014036" data-kana-rank="108"><a href="014036.html">泊村<small>とまりむら</small></a></li>
+<li data-code="014044" data-kana-rank="46"><a href="014044.html">神恵内村<small>かもえないむら</small></a></li>
+<li data-code="014052" data-kana-rank="77"><a href="014052.html">積丹町<small>しゃこたんちょう</small></a></li>
+<li data-code="014061" data-kana-rank="146"><a href="014061.html">古平町<small>ふるびらちょう</small></a></li>
+<li data-code="014079" data-kana-rank="123"><a href="014079.html">仁木町<small>にきちょう</small></a></li>
+<li data-code="014087" data-kana-rank="169"><a href="014087.html">余市町<small>よいちちょう</small></a></li>
+<li data-code="014095" data-kana-rank="2"><a href="014095.html">赤井川村<small>あかいがわむら</small></a></li>
+<li data-code="014231" data-kana-rank="121"><a href="014231.html">南幌町<small>なんぽろちょう</small></a></li>
+<li data-code="014249" data-kana-rank="112"><a href="014249.html">奈井江町<small>ないえちょう</small></a></li>
+<li data-code="014257" data-kana-rank="43"><a href="014257.html">上砂川町<small>かみすながわちょう</small></a></li>
+<li data-code="014273" data-kana-rank="168"><a href="014273.html">由仁町<small>ゆにちょう</small></a></li>
+<li data-code="014281" data-kana-rank="118"><a href="014281.html">長沼町<small>ながぬまちょう</small></a></li>
+<li data-code="014290" data-kana-rank="57"><a href="014290.html">栗山町<small>くりやまちょう</small></a></li>
+<li data-code="014303" data-kana-rank="98"><a href="014303.html">月形町<small>つきがたちょう</small></a></li>
+<li data-code="014311" data-kana-rank="18"><a href="014311.html">浦臼町<small>うらうすちょう</small></a></li>
+<li data-code="014320" data-kana-rank="85"><a href="014320.html">新十津川町<small>しんとつかわちょう</small></a></li>
+<li data-code="014338" data-kana-rank="162"><a href="014338.html">妹背牛町<small>もせうしちょう</small></a></li>
+<li data-code="014346" data-kana-rank="96"><a href="014346.html">秩父別町<small>ちっぷべつちょう</small></a></li>
+<li data-code="014362" data-kana-rank="21"><a href="014362.html">雨竜町<small>うりゅうちょう</small></a></li>
+<li data-code="014371" data-kana-rank="149"><a href="014371.html">北竜町<small>ほくりゅうちょう</small></a></li>
+<li data-code="014389" data-kana-rank="126"><a href="014389.html">沼田町<small>ぬまたちょう</small></a></li>
+<li data-code="014524" data-kana-rank="92"><a href="014524.html">鷹栖町<small>たかすちょう</small></a></li>
+<li data-code="014532" data-kana-rank="133"><a href="014532.html">東神楽町<small>ひがしかぐらちょう</small></a></li>
+<li data-code="014541" data-kana-rank="104"><a href="014541.html">当麻町<small>とうまちょう</small></a></li>
+<li data-code="014559" data-kana-rank="142"><a href="014559.html">比布町<small>ぴっぷちょう</small></a></li>
+<li data-code="014567" data-kana-rank="1"><a href="014567.html">愛別町<small>あいべつちょう</small></a></li>
+<li data-code="014575" data-kana-rank="41"><a href="014575.html">上川町<small>かみかわちょう</small></a></li>
+<li data-code="014583" data-kana-rank="134"><a href="014583.html">東川町<small>ひがしかわちょう</small></a></li>
+<li data-code="014591" data-kana-rank="137"><a href="014591.html">美瑛町<small>びえいちょう</small></a></li>
+<li data-code="014605" data-kana-rank="45"><a href="014605.html">上富良野町<small>かみふらのちょう</small></a></li>
+<li data-code="014613" data-kana-rank="117"><a href="014613.html">中富良野町<small>なかふらのちょう</small></a></li>
+<li data-code="014621" data-kana-rank="158"><a href="014621.html">南富良野町<small>みなみふらのちょう</small></a></li>
+<li data-code="014630" data-kana-rank="75"><a href="014630.html">占冠村<small>しむかっぷむら</small></a></li>
+<li data-code="014648" data-kana-rank="179"><a href="014648.html">和寒町<small>わっさむちょう</small></a></li>
+<li data-code="014656" data-kana-rank="60"><a href="014656.html">剣淵町<small>けんぶちちょう</small></a></li>
+<li data-code="014681" data-kana-rank="76"><a href="014681.html">下川町<small>しもかわちょう</small></a></li>
+<li data-code="014699" data-kana-rank="139"><a href="014699.html">美深町<small>びふかちょう</small></a></li>
+<li data-code="014702" data-kana-rank="36"><a href="014702.html">音威子府村<small>おといねっぷむら</small></a></li>
+<li data-code="014711" data-kana-rank="113"><a href="014711.html">中川町<small>なかがわちょう</small></a></li>
+<li data-code="014729" data-kana-rank="150"><a href="014729.html">幌加内町<small>ほろかないちょう</small></a></li>
+<li data-code="014818" data-kana-rank="154"><a href="014818.html">増毛町<small>ましけちょう</small></a></li>
+<li data-code="014826" data-kana-rank="40"><a href="014826.html">小平町<small>おびらちょう</small></a></li>
+<li data-code="014834" data-kana-rank="107"><a href="014834.html">苫前町<small>とままえちょう</small></a></li>
+<li data-code="014842" data-kana-rank="130"><a href="014842.html">羽幌町<small>はぼろちょう</small></a></li>
+<li data-code="014851" data-kana-rank="79"><a href="014851.html">初山別村<small>しょさんべつむら</small></a></li>
+<li data-code="014869" data-kana-rank="28"><a href="014869.html">遠別町<small>えんべつちょう</small></a></li>
+<li data-code="014877" data-kana-rank="101"><a href="014877.html">天塩町<small>てしおちょう</small></a></li>
+<li data-code="015113" data-kana-rank="65"><a href="015113.html">猿払村<small>さるふつむら</small></a></li>
+<li data-code="015121" data-kana-rank="131"><a href="015121.html">浜頓別町<small>はまとんべつちょう</small></a></li>
+<li data-code="015130" data-kana-rank="116"><a href="015130.html">中頓別町<small>なかとんべつちょう</small></a></li>
+<li data-code="015148" data-kana-rank="23"><a href="015148.html">枝幸町<small>えさしちょう</small></a></li>
+<li data-code="015164" data-kana-rank="111"><a href="015164.html">豊富町<small>とよとみちょう</small></a></li>
+<li data-code="015172" data-kana-rank="177"><a href="015172.html">礼文町<small>れぶんちょう</small></a></li>
+<li data-code="015181" data-kana-rank="173"><a href="015181.html">利尻町<small>りしりちょう</small></a></li>
+<li data-code="015199" data-kana-rank="174"><a href="015199.html">利尻富士町<small>りしりふじちょう</small></a></li>
+<li data-code="015202" data-kana-rank="151"><a href="015202.html">幌延町<small>ほろのべちょう</small></a></li>
+<li data-code="015431" data-kana-rank="140"><a href="015431.html">美幌町<small>びほろちょう</small></a></li>
+<li data-code="015440" data-kana-rank="99"><a href="015440.html">津別町<small>つべつちょう</small></a></li>
+<li data-code="015458" data-kana-rank="78"><a href="015458.html">斜里町<small>しゃりちょう</small></a></li>
+<li data-code="015466" data-kana-rank="53"><a href="015466.html">清里町<small>きよさとちょう</small></a></li>
+<li data-code="015474" data-kana-rank="61"><a href="015474.html">小清水町<small>こしみずちょう</small></a></li>
+<li data-code="015491" data-kana-rank="59"><a href="015491.html">訓子府町<small>くんねっぷちょう</small></a></li>
+<li data-code="015504" data-kana-rank="32"><a href="015504.html">置戸町<small>おけとちょう</small></a></li>
+<li data-code="015521" data-kana-rank="66"><a href="015521.html">佐呂間町<small>さろまちょう</small></a></li>
+<li data-code="015555" data-kana-rank="27"><a href="015555.html">遠軽町<small>えんがるちょう</small></a></li>
+<li data-code="015598" data-kana-rank="167"><a href="015598.html">湧別町<small>ゆうべつちょう</small></a></li>
+<li data-code="015601" data-kana-rank="94"><a href="015601.html">滝上町<small>たきのうえちょう</small></a></li>
+<li data-code="015610" data-kana-rank="33"><a href="015610.html">興部町<small>おこっぺちょう</small></a></li>
+<li data-code="015628" data-kana-rank="124"><a href="015628.html">西興部村<small>にしおこっぺむら</small></a></li>
+<li data-code="015636" data-kana-rank="29"><a href="015636.html">雄武町<small>おうむちょう</small></a></li>
+<li data-code="015644" data-kana-rank="30"><a href="015644.html">大空町<small>おおぞらちょう</small></a></li>
+<li data-code="015717" data-kana-rank="109"><a href="015717.html">豊浦町<small>とようらちょう</small></a></li>
+<li data-code="015750" data-kana-rank="90"><a href="015750.html">壮瞥町<small>そうべつちょう</small></a></li>
+<li data-code="015784" data-kana-rank="80"><a href="015784.html">白老町<small>しらおいちょう</small></a></li>
+<li data-code="015814" data-kana-rank="9"><a href="015814.html">厚真町<small>あつまちょう</small></a></li>
+<li data-code="015849" data-kana-rank="105"><a href="015849.html">洞爺湖町<small>とうやこちょう</small></a></li>
+<li data-code="015857" data-kana-rank="11"><a href="015857.html">安平町<small>あびらちょう</small></a></li>
+<li data-code="015865" data-kana-rank="159"><a href="015865.html">むかわ町<small>むかわちょう</small></a></li>
+<li data-code="016012" data-kana-rank="135"><a href="016012.html" aria-label="北海道日高町">日高町<small>ひだかちょう</small></a></li>
+<li data-code="016021" data-kana-rank="141"><a href="016021.html">平取町<small>びらとりちょう</small></a></li>
+<li data-code="016047" data-kana-rank="122"><a href="016047.html">新冠町<small>にいかっぷちょう</small></a></li>
+<li data-code="016071" data-kana-rank="19"><a href="016071.html">浦河町<small>うらかわちょう</small></a></li>
+<li data-code="016080" data-kana-rank="63"><a href="016080.html">様似町<small>さまにちょう</small></a></li>
+<li data-code="016098" data-kana-rank="26"><a href="016098.html">えりも町<small>えりもちょう</small></a></li>
+<li data-code="016101" data-kana-rank="86"><a href="016101.html">新ひだか町<small>しんひだかちょう</small></a></li>
+<li data-code="016314" data-kana-rank="37"><a href="016314.html">音更町<small>おとふけちょう</small></a></li>
+<li data-code="016322" data-kana-rank="72"><a href="016322.html">士幌町<small>しほろちょう</small></a></li>
+<li data-code="016331" data-kana-rank="42"><a href="016331.html">上士幌町<small>かみしほろちょう</small></a></li>
+<li data-code="016349" data-kana-rank="67"><a href="016349.html">鹿追町<small>しかおいちょう</small></a></li>
+<li data-code="016357" data-kana-rank="84"><a href="016357.html">新得町<small>しんとくちょう</small></a></li>
+<li data-code="016365" data-kana-rank="74"><a href="016365.html" aria-label="北海道清水町">清水町<small>しみずちょう</small></a></li>
+<li data-code="016373" data-kana-rank="161"><a href="016373.html">芽室町<small>めむろちょう</small></a></li>
+<li data-code="016381" data-kana-rank="114"><a href="016381.html">中札内村<small>なかさつないむら</small></a></li>
+<li data-code="016390" data-kana-rank="64"><a href="016390.html">更別村<small>さらべつむら</small></a></li>
+<li data-code="016411" data-kana-rank="91"><a href="016411.html">大樹町<small>たいきちょう</small></a></li>
+<li data-code="016420" data-kana-rank="136"><a href="016420.html">広尾町<small>ひろおちょう</small></a></li>
+<li data-code="016438" data-kana-rank="153"><a href="016438.html">幕別町<small>まくべつちょう</small></a></li>
+<li data-code="016446" data-kana-rank="12"><a href="016446.html" aria-label="北海道池田町">池田町<small>いけだちょう</small></a></li>
+<li data-code="016454" data-kana-rank="110"><a href="016454.html">豊頃町<small>とよころちょう</small></a></li>
+<li data-code="016462" data-kana-rank="152"><a href="016462.html">本別町<small>ほんべつちょう</small></a></li>
+<li data-code="016471" data-kana-rank="6"><a href="016471.html">足寄町<small>あしょろちょう</small></a></li>
+<li data-code="016489" data-kana-rank="172"><a href="016489.html">陸別町<small>りくべつちょう</small></a></li>
+<li data-code="016497" data-kana-rank="20"><a href="016497.html">浦幌町<small>うらほろちょう</small></a></li>
+<li data-code="016616" data-kana-rank="55"><a href="016616.html">釧路町<small>くしろちょう</small></a></li>
+<li data-code="016624" data-kana-rank="7"><a href="016624.html">厚岸町<small>あっけしちょう</small></a></li>
+<li data-code="016632" data-kana-rank="132"><a href="016632.html">浜中町<small>はまなかちょう</small></a></li>
+<li data-code="016641" data-kana-rank="69"><a href="016641.html">標茶町<small>しべちゃちょう</small></a></li>
+<li data-code="016659" data-kana-rank="102"><a href="016659.html">弟子屈町<small>てしかがちょう</small></a></li>
+<li data-code="016675" data-kana-rank="100"><a href="016675.html">鶴居村<small>つるいむら</small></a></li>
+<li data-code="016683" data-kana-rank="81"><a href="016683.html">白糠町<small>しらぬかちょう</small></a></li>
+<li data-code="016918" data-kana-rank="147"><a href="016918.html">別海町<small>べつかいちょう</small></a></li>
+<li data-code="016926" data-kana-rank="115"><a href="016926.html">中標津町<small>なかしべつちょう</small></a></li>
+<li data-code="016934" data-kana-rank="71"><a href="016934.html">標津町<small>しべつちょう</small></a></li>
+<li data-code="016942" data-kana-rank="170"><a href="016942.html">羅臼町<small>らうすちょう</small></a></li>
+</ul>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p class="credit">車座プロジェクト</p><p>各ページは、総務省が公表している市町村の決算の数字をもとに、割合を計算して作成しています。良し悪しの判断は含まれていません。</p>
+<div class="contact">
+<p>数字の誤りやご意見は、LINE公式アカウントかメールでお送りください。内容は、このレポートの確認と改善にだけ使い、個人が分からない形にして記録します。内容の確認にはAIを使います。返信できないことがあります。</p>
+<p><a data-contact href="https://lin.ee/rolH97J" target="_blank" rel="noopener">LINEで送る</a>
+<a data-contact href="mailto:yakumo.factory@outlook.jp">メールで送る</a>
+<br>メールアドレス: yakumo.factory@outlook.jp</p>
+</div>
+</div></footer>
+<script>
+(function () {
+  'use strict';
+  var KEYS = ['data-slug', 'data-code'];
+  var line = document.getElementById('mapname');
+  var idle = line ? line.textContent : '';
+
+  function showName(slug, on) {
+    var link = on ? document.querySelector('li[data-slug="' + slug + '"] a') : null;
+    line.textContent = link ? link.textContent : idle;
+  }
+
+  function mark(element, on) {
+    for (var i = 0; i < KEYS.length; i++) {
+      var value = element.getAttribute(KEYS[i]);
+      if (!value) { continue; }
+      var group = document.querySelectorAll('[' + KEYS[i] + '="' + value + '"]');
+      for (var j = 0; j < group.length; j++) {
+        if (on) { group[j].classList.add('hot'); } else { group[j].classList.remove('hot'); }
+      }
+      if (line && KEYS[i] === 'data-slug') { showName(value, on); }
+    }
+  }
+
+  function listen(element) {
+    element.addEventListener('mouseenter', function () { mark(element, true); });
+    element.addEventListener('mouseleave', function () { mark(element, false); });
+    element.addEventListener('focusin', function () { mark(element, true); });
+    element.addEventListener('focusout', function () { mark(element, false); });
+  }
+
+  var elements = document.querySelectorAll('[data-slug], [data-code]');
+  for (var k = 0; k < elements.length; k++) { listen(elements[k]); }
+})();
+(function () {
+  'use strict';
+
+  var list = document.querySelector('aside.side ul.names');
+  var order = document.querySelector('aside.side .order');
+
+  if (list && order) {
+    var items = Array.prototype.slice.call(list.children);
+    var sorted = function (key) {
+      return items.slice().sort(function (a, b) {
+        return Number(a.getAttribute(key)) - Number(b.getAttribute(key));
+      });
+    };
+    var show = function (kana) {
+      var line = sorted(kana ? 'data-kana-rank' : 'data-code');
+      for (var i = 0; i < line.length; i++) { list.appendChild(line[i]); }
+      if (kana) { list.classList.add('by-kana'); } else { list.classList.remove('by-kana'); }
+    };
+    var radios = order.querySelectorAll('input[name="ord"]');
+    for (var r = 0; r < radios.length; r++) {
+      radios[r].addEventListener('change', function () {
+        show(order.querySelector('input[name="ord"]:checked').value === 'kana');
+      });
+    }
+    order.hidden = false;
+    order.removeAttribute('hidden');
+  }
+
+  var back = /^#m-(\d{6})$/.exec(location.hash);
+  if (back) {
+    var target = document.querySelector('aside.side li[data-code="' + back[1] + '"]');
+    if (target) {
+      target.classList.add('hot');
+      var side = document.querySelector('aside.side');
+      if (side && window.matchMedia('(min-width:960px)').matches && side.scrollHeight > side.clientHeight) {
+        var above = target.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+        side.scrollTop = above - (side.clientHeight - target.offsetHeight) / 2;
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>

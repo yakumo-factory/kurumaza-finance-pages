@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半田市のお金 — 令和6年度決算</title>
+<meta name="kurumaza-release" content="v1.0.0 2026-12-26">
+<style>:root{color-scheme:light dark;--bg:#f6f5f0;--surface:#fff;--ink:#1c1e26;--soft:#4c5060;--faint:#666a78;--line:#d9d6ca;
+  --accent:#2c3a70;--on-accent:#fff;--accent-soft:#e9ecf8;--you:#b45309;--city:#2c3a70;--track:#ecebe4}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--surface:#1d2029;--ink:#eceef4;--soft:#c2c5d1;--faint:#a3a7b5;--line:#3a3e4b;
+  --accent:#a9b6ee;--on-accent:#14161c;--accent-soft:#272c40;--you:#f0a952;--city:#a9b6ee;--track:#2c303b}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+header.site{border-bottom:1px solid var(--line);background:var(--surface);padding:10px 16px;font-weight:700;font-size:.95rem}
+main{min-width:0;padding:10px 12px 48px}
+a{color:var(--accent)}
+h1{font-size:1.5rem;line-height:1.4}
+.crumbs{font-size:.85rem;margin-bottom:10px}
+.intro{color:var(--soft);font-size:.84rem;margin-top:4px}
+.side{background:var(--surface);border-bottom:1px solid var(--line);padding:6px 12px}
+.menu{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;background:none;border:1px solid var(--line);border-radius:10px;padding:0 12px;color:inherit;font:inherit;cursor:pointer}
+.menu::after{content:"▾";color:var(--accent)}
+.menu[aria-expanded=true]::after{content:"▴"}
+.side ul{list-style:none}
+.side>ul{display:none;margin-top:6px}
+.side.unfolded>ul{display:block}
+.side a,.side .grp{display:flex;align-items:center;min-height:44px;padding:4px 12px;border-left:4px solid transparent;text-decoration:none;color:var(--ink);line-height:1.4}
+.side .grp{color:var(--faint);font-size:.84rem;min-height:30px}
+.side ul ul a{padding-left:28px}
+.side a[aria-current=page]{border-left-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.side li.last{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.card,.screen{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 0;margin-top:10px}
+.card{padding-bottom:14px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--faint)}
+h2{font-size:1.25rem;line-height:1.45}
+.ask{font-size:1rem;font-weight:700;color:var(--accent)}
+.lead2{font-size:.86rem;color:var(--soft);margin-top:4px}
+.total{font-size:.9rem;color:var(--soft)}
+.total b{font-size:1.9rem;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:6px}
+.groups{list-style:none}
+.groups li{padding:8px 0;border-top:1px solid var(--line)}
+.groups .name small{display:block;font-weight:400;font-size:.72rem;color:var(--faint)}
+.amt{display:grid;grid-template-columns:minmax(0,1fr) 4.6em 5.2em;align-items:center;column-gap:8px;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt .track i{min-width:2px}
+.pct,.yen{position:relative;text-align:right;font-weight:700}
+.pct{font-size:1.15rem}
+.yen{font-size:1.15rem}
+.colhead{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:2px solid var(--line);margin-top:8px;padding:6px 0}
+.colhead .pct,.colhead .yen{font-size:.72rem;font-weight:700;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prow{border-top:1px solid var(--line);padding:6px 0}
+.prow .name{display:block;font-size:.9rem}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.switch button{min-height:44px;padding:6px 14px;border:1px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.links{font-size:.86rem;margin-top:12px}
+.arow,.rrow{border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:8px 0}
+.label{display:contents}
+.label .name{grid-column:1;grid-row:1}
+.label .desc{grid-column:1/-1;grid-row:2;display:block}
+.arow .ctl{grid-column:2;grid-row:1}
+.name{font-weight:700;font-size:1rem;line-height:1.4}
+.name small{display:block;font-weight:400;font-size:.74rem;color:var(--faint)}
+.desc{font-size:.76rem;line-height:1.45;color:var(--soft)}
+.ctl{display:flex;align-items:center;gap:4px}
+.ctl output,.ctl .num{display:block;width:2em;text-align:center;font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.step{width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font-size:1.35rem;line-height:1;cursor:pointer;touch-action:manipulation}
+.step:disabled{opacity:.35;cursor:default}
+.step{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ctl .num{width:2.4em;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font-family:inherit}
+.ctl .num:focus{border-color:var(--accent);outline:2px solid var(--accent)}
+.ctl.fixed .tag{font-size:.72rem;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--faint)}
+.ctl.fixed output{width:2.4em;margin-right:44px}
+.arow input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--you);cursor:pointer}
+.mine,.pane{display:none}
+.rrow{padding:10px 0}
+.open{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin-top:-5px}
+.open[aria-expanded=true] .chev{transform:rotate(225deg);margin-top:4px}
+.bar{display:grid;grid-template-columns:4.2em 1fr 3.6em;align-items:center;gap:8px;font-size:.82rem}
+.bar .who{color:var(--soft);white-space:nowrap}
+.track{display:block;height:14px;background:var(--track);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--city)}
+.bar.you .track i{background:var(--you)}
+.bar.rest .track i{background:var(--faint)}
+.bar b{text-align:right;font-size:1rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prow .bar{grid-template-columns:4.2em 1fr 4.6em}
+.detail{display:none;margin-top:8px;padding-top:4px;border-top:2px solid var(--accent-soft)}
+.rrow.sel .detail{display:block}
+.kan,.kou{list-style:none}
+.li{font-size:.86rem;margin-top:8px}
+.li.head{font-weight:700}
+.kou .li{padding-left:14px;color:var(--soft)}
+.kou.solo .li{padding-left:0}
+.kou .track{height:10px}
+.masked2{font-size:.76rem;color:var(--faint)}
+.again{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.again button,.again a{min-height:44px;padding:8px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--accent);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+.note{font-size:.78rem;color:var(--soft);margin-top:8px}
+.panel{position:sticky;z-index:1;bottom:0;margin:0 -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:2px solid var(--line);border-radius:0 0 13px 13px;
+  display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.remain{font-size:.9rem;white-space:nowrap}.remain b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.primary{min-height:46px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;cursor:pointer}
+.primary.notyet{opacity:.55}
+.sub{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sub button,.sub a{background:none;border:0;color:var(--accent);font:inherit;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.msg{grid-column:1/-1;font-size:.84rem;font-weight:700;color:var(--you)}
+.msg:empty{display:none}
+h3{font-size:1rem;margin-top:18px}
+.tscroll{overflow-x:auto;margin-top:14px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.8rem}
+col.c-own,col.c-med{width:3.8em}col.c-rank{width:6.5em}col.c-ref{width:4.2em}
+caption{text-align:left;font-weight:700;font-size:.88rem;padding-bottom:4px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+thead th{font-size:.72rem;color:var(--soft);white-space:nowrap}
+th small{display:block;font-weight:400;font-size:.68rem;color:var(--faint)}
+th.r,td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table:not(.mem) th.r,table:not(.mem) td.r{padding-left:2px;padding-right:2px}
+.mk{display:block;font-size:.68rem;white-space:nowrap;color:var(--accent);font-weight:700}
+.ref{color:var(--soft);border-left:2px solid var(--line)}
+table.mem{table-layout:auto;min-width:100%}
+table.mem th:first-child{min-width:9em}
+table.mem th.r,table.mem td.r{min-width:4.6em;white-space:nowrap}
+table.mem th.r small{font-weight:400}
+table.mem thead th.own{color:var(--you)}
+@media (min-width:900px){
+  .shell{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start}
+  .side{position:sticky;top:0;min-height:100vh;border-bottom:0;border-right:1px solid var(--line);padding:12px 0}
+  .menu{display:none}
+  .side>ul{display:block;margin-top:0}
+  .side a{font-size:.9rem;padding-right:6px}
+  main{max-width:1180px;padding:10px 24px 48px}
+  .card.tab{max-width:860px}
+  col.c-own,col.c-med{width:6em}col.c-rank{width:8em}col.c-ref{width:6em}
+  h1{font-size:1.25rem}
+}
+@media (min-width:1100px){
+  .screen{padding:10px 18px 0;margin-top:8px}
+  .card{padding:16px 18px}
+  .qhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:4px}
+  .split{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+  .alloc .split{grid-template-columns:1.5fr 1fr}
+  .arow{padding:2px 0;min-height:49px}
+  .arow .name{font-size:.95rem}
+  .arow .desc{font-size:.72rem;line-height:1.35}
+  .arow input[type=range]{display:none}
+  .label{display:block}
+  .arow .ctl{grid-row:auto}
+  .step{width:42px;height:42px}
+  .ctl .num{height:40px}
+  .ctl.fixed output{margin-right:42px}
+  .panel{grid-template-columns:auto 1fr auto;margin:0;padding:8px 0;border-radius:0}
+  .panel .sub{grid-column:auto;flex-direction:column;gap:0;align-items:flex-end}
+  .panel .sub button,.panel .sub a{min-height:22px;font-size:.76rem}
+  .mine{display:block;position:sticky;top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .mine h3{margin:0 0 8px;font-size:.95rem}
+  .mine .bar{grid-template-columns:11em 1fr 2.6em;min-height:42px}
+  .mine .track{height:18px}
+}
+.about{margin-top:24px;font-size:.8rem;color:var(--soft)}
+.about li{margin:4px 0 4px 1.3em}
+.contact{margin-top:16px;font-size:.8rem;color:var(--soft)}
+.contact a{display:inline-block;min-height:24px}
+.contact a+a{margin-left:16px}
+</style>
+<noscript><style>.detail{display:block}[data-panel][hidden]{display:block!important}.switch{display:none}</style></noscript>
+</head>
+<body>
+<header class="site">車座プロジェクト</header>
+<div class="shell">
+<nav class="side" aria-label="このページの中">
+<button type="button" class="menu" aria-expanded="false" aria-controls="nav"><span>表示中：<b id="cur">歳入</b></span></button>
+<ul id="nav">
+<li><a href="#rev">歳入</a></li>
+<li><span class="grp">歳出</span><ul><li><a href="#exp">分野別</a></li><li><a href="#nat">支払い別</a></li></ul></li>
+<li><a href="#cmp">似た市町村との比較</a></li>
+<li class="last"><a href="#mine">あなたならどう分けますか</a></li>
+</ul>
+</nav>
+<main>
+<nav class="crumbs" aria-label="現在地"><a href="index.html">全国</a> ／ <a href="aichi.html#m-232050">愛知県</a> ／ 半田市</nav>
+<h1>半田市のお金</h1>
+<p class="intro">令和6年度（2024年4月〜2025年3月）の決算です。</p>
+<section class="card tab" id="t-rev" data-tab="rev">
+<h2>歳入：お金はどこから来るのか</h2>
+<p class="total">歳入総額 <b>542.2億円</b></p>
+<p class="lead2">割合は、全体を100としたときの値です。見出しを押すと、決算の名前と内訳が開きます。</p>
+<div class="amt colhead"><span></span><span class="pct">割合（％）</span><span class="yen">金額（億円）</span></div>
+<h3>大きく4つに分けると</h3>
+<ul class="groups">
+<li><span class="name">国と県から<small>国から、県から、国や県が集めて分ける税</small></span><div class="amt group"><span class="track"><i style="width:35.50%"></i></span><span class="pct"><span class="sr">割合</span>35.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>192.5<span class="sr">億円</span></span></div></li>
+<li><span class="name">市が自分で集めたお金<small>市の税、利用料と手数料、寄附金、財産・貸付金・雑収入</small></span><div class="amt group"><span class="track"><i style="width:50.65%"></i></span><span class="pct"><span class="sr">割合</span>50.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>274.6<span class="sr">億円</span></span></div></li>
+<li><span class="name">借りたお金<small>市の借入金</small></span><div class="amt group"><span class="track"><i style="width:6.69%"></i></span><span class="pct"><span class="sr">割合</span>6.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>36.3<span class="sr">億円</span></span></div></li>
+<li><span class="name">前から持っていたお金<small>貯金と前の年の残り</small></span><div class="amt group"><span class="track"><i style="width:7.15%"></i></span><span class="pct"><span class="sr">割合</span>7.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>38.8<span class="sr">億円</span></span></div></li>
+</ul>
+<h3>出どころごと</h3>
+<div class="list">
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-0"><span class="name">市の税<small>地方税</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">住んでいる人や会社が、市に納める税金</p>
+<div class="amt top"><span class="track"><i style="width:45.13%"></i></span><span class="pct"><span class="sr">割合</span>45.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>244.7<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-0">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">固定資産税</div><div class="amt"><span class="track"><i style="width:20.70%"></i></span><span class="pct"><span class="sr">割合</span>20.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>112.2<span class="sr">億円</span></span></div></li>
+<li><div class="li">市町村民税（個人分）</div><div class="amt"><span class="track"><i style="width:13.82%"></i></span><span class="pct"><span class="sr">割合</span>13.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>74.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">市町村民税（法人分）</div><div class="amt"><span class="track"><i style="width:4.95%"></i></span><span class="pct"><span class="sr">割合</span>5.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>26.8<span class="sr">億円</span></span></div></li>
+<li><div class="li">都市計画税</div><div class="amt"><span class="track"><i style="width:3.41%"></i></span><span class="pct"><span class="sr">割合</span>3.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>18.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">市町村たばこ税</div><div class="amt"><span class="track"><i style="width:1.55%"></i></span><span class="pct"><span class="sr">割合</span>1.6<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>8.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">表に区分がない税</div><div class="amt"><span class="track"><i style="width:0.69%"></i></span><span class="pct"><span class="sr">割合</span>0.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>3.8<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-1"><span class="name">国から<small>地方交付税・国庫支出金</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">国が市に渡すお金。使い道を市が決められる分と、決まっている分があります</p>
+<div class="amt top"><span class="track"><i style="width:18.52%"></i></span><span class="pct"><span class="sr">割合</span>18.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>100.4<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-1">
+<ul class="kan">
+<li>
+<div class="li head">国庫支出金</div><div class="amt"><span class="track"><i style="width:16.41%"></i></span><span class="pct"><span class="sr">割合</span>16.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>89.0<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">物価高騰対応重点支援地方創生臨時交付金</div><div class="amt"><span class="track"><i style="width:2.87%"></i></span><span class="pct"><span class="sr">割合</span>2.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>15.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">児童手当等交付金</div><div class="amt"><span class="track"><i style="width:2.74%"></i></span><span class="pct"><span class="sr">割合</span>2.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>14.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">普通建設事業費支出金</div><div class="amt"><span class="track"><i style="width:2.53%"></i></span><span class="pct"><span class="sr">割合</span>2.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>13.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">障害者自立支援給付費等負担金</div><div class="amt"><span class="track"><i style="width:2.36%"></i></span><span class="pct"><span class="sr">割合</span>2.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>12.8<span class="sr">億円</span></span></div></li>
+<li><div class="li">児童保護費等負担金</div><div class="amt"><span class="track"><i style="width:1.98%"></i></span><span class="pct"><span class="sr">割合</span>2.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>10.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">生活保護費負担金</div><div class="amt"><span class="track"><i style="width:1.52%"></i></span><span class="pct"><span class="sr">割合</span>1.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>8.2<span class="sr">億円</span></span></div></li>
+<li><div class="li">国庫支出金のうち区分のない分</div><div class="amt"><span class="track"><i style="width:1.41%"></i></span><span class="pct"><span class="sr">割合</span>1.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>7.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">社会資本整備総合交付金</div><div class="amt"><span class="track"><i style="width:0.83%"></i></span><span class="pct"><span class="sr">割合</span>0.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>4.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">デジタル田園都市国家構想交付金</div><div class="amt"><span class="track"><i style="width:0.12%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">委託金</div><div class="amt"><span class="track"><i style="width:0.05%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.3<span class="sr">億円</span></span></div></li>
+<li><div class="li">上に挙げた以外の新型コロナウイルス感染症対策の交付金</div><div class="amt"><span class="track"><i style="width:0.00%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+<li>
+<div class="li head">地方交付税</div><div class="amt"><span class="track"><i style="width:2.12%"></i></span><span class="pct"><span class="sr">割合</span>2.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>11.5<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">普通交付税</div><div class="amt"><span class="track"><i style="width:1.75%"></i></span><span class="pct"><span class="sr">割合</span>1.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>9.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">特別交付税</div><div class="amt"><span class="track"><i style="width:0.37%"></i></span><span class="pct"><span class="sr">割合</span>0.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.0<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-2"><span class="name">県から<small>都道府県支出金</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">県が市に渡すお金。多くは使い道が決まっています</p>
+<div class="amt top"><span class="track"><i style="width:6.90%"></i></span><span class="pct"><span class="sr">割合</span>6.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>37.4<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-2">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">県のお金だけのもの</div><div class="amt"><span class="track"><i style="width:3.64%"></i></span><span class="pct"><span class="sr">割合</span>3.6<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>19.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">国のお金を財源に含むもの</div><div class="amt"><span class="track"><i style="width:3.26%"></i></span><span class="pct"><span class="sr">割合</span>3.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>17.7<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-3"><span class="name">国や県が集めて分ける税<small>地方譲与税・各種交付金</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">消費税の一部のように、いったん国や県に納められてから市に配られる税</p>
+<div class="amt top"><span class="track"><i style="width:10.08%"></i></span><span class="pct"><span class="sr">割合</span>10.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>54.7<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-3">
+<ul class="kan">
+<li>
+<div class="li head">地方消費税交付金</div><div class="amt"><span class="track"><i style="width:5.78%"></i></span><span class="pct"><span class="sr">割合</span>5.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>31.3<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">地方特例交付金等</div><div class="amt"><span class="track"><i style="width:1.33%"></i></span><span class="pct"><span class="sr">割合</span>1.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>7.2<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">法人事業税交付金</div><div class="amt"><span class="track"><i style="width:1.06%"></i></span><span class="pct"><span class="sr">割合</span>1.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>5.8<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">地方譲与税</div><div class="amt"><span class="track"><i style="width:0.63%"></i></span><span class="pct"><span class="sr">割合</span>0.6<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>3.4<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">株式等譲渡所得割交付金</div><div class="amt"><span class="track"><i style="width:0.58%"></i></span><span class="pct"><span class="sr">割合</span>0.6<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>3.1<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">配当割交付金</div><div class="amt"><span class="track"><i style="width:0.44%"></i></span><span class="pct"><span class="sr">割合</span>0.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.4<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">自動車税環境性能割交付金</div><div class="amt"><span class="track"><i style="width:0.16%"></i></span><span class="pct"><span class="sr">割合</span>0.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.9<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">ゴルフ場利用税交付金</div><div class="amt"><span class="track"><i style="width:0.04%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.2<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">交通安全対策特別交付金</div><div class="amt"><span class="track"><i style="width:0.03%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.2<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">利子割交付金</div><div class="amt"><span class="track"><i style="width:0.02%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">自動車取得税交付金</div><div class="amt"><span class="track"><i style="width:0.01%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-4"><span class="name">市の借入金<small>地方債</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">この年に借りたお金。あとの年に返します</p>
+<div class="amt top"><span class="track"><i style="width:6.69%"></i></span><span class="pct"><span class="sr">割合</span>6.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>36.3<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-4">
+<ul class="kan">
+<li>
+</li>
+</ul>
+<p class="masked2">このページで使った表には、これより細かい内訳はありません。</p>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-5"><span class="name">貯金と前の年の残り<small>繰入金・繰越金</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">貯金を取り崩した分と、前の年に使い残した分</p>
+<div class="amt top"><span class="track"><i style="width:7.15%"></i></span><span class="pct"><span class="sr">割合</span>7.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>38.8<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-5">
+<ul class="kan">
+<li>
+<div class="li head">繰越金</div><div class="amt"><span class="track"><i style="width:4.91%"></i></span><span class="pct"><span class="sr">割合</span>4.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>26.6<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">純繰越金</div><div class="amt"><span class="track"><i style="width:2.87%"></i></span><span class="pct"><span class="sr">割合</span>2.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>15.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">繰越事業の財源として持ち越した分</div><div class="amt"><span class="track"><i style="width:2.04%"></i></span><span class="pct"><span class="sr">割合</span>2.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>11.0<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+<li>
+<div class="li head">繰入金</div><div class="amt"><span class="track"><i style="width:2.24%"></i></span><span class="pct"><span class="sr">割合</span>2.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>12.2<span class="sr">億円</span></span></div>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-6"><span class="name">利用料と手数料<small>使用料・手数料・分担金及び負担金</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">施設を使う料金、証明書の手数料、事業にかかわる人が負担するお金</p>
+<div class="amt top"><span class="track"><i style="width:1.96%"></i></span><span class="pct"><span class="sr">割合</span>2.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>10.6<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-6">
+<ul class="kan">
+<li>
+<div class="li head">使用料</div><div class="amt"><span class="track"><i style="width:0.96%"></i></span><span class="pct"><span class="sr">割合</span>1.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>5.2<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">使用料のうち上の区分に入らない分</div><div class="amt"><span class="track"><i style="width:0.56%"></i></span><span class="pct"><span class="sr">割合</span>0.6<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>3.0<span class="sr">億円</span></span></div></li>
+<li><div class="li">公営住宅使用料</div><div class="amt"><span class="track"><i style="width:0.29%"></i></span><span class="pct"><span class="sr">割合</span>0.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">保育所使用料</div><div class="amt"><span class="track"><i style="width:0.11%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">授業料</div><div class="amt"><span class="track"><i style="width:0.00%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+<li>
+<div class="li head">手数料</div><div class="amt"><span class="track"><i style="width:0.53%"></i></span><span class="pct"><span class="sr">割合</span>0.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.9<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">分担金及び負担金</div><div class="amt"><span class="track"><i style="width:0.48%"></i></span><span class="pct"><span class="sr">割合</span>0.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.6<span class="sr">億円</span></span></div>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-7"><span class="name">寄附金<small>寄附金</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">ふるさと納税や、会社からの寄附</p>
+<div class="amt top"><span class="track"><i style="width:0.20%"></i></span><span class="pct"><span class="sr">割合</span>0.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.1<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-7">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">ふるさと納税</div><div class="amt"><span class="track"><i style="width:0.17%"></i></span><span class="pct"><span class="sr">割合</span>0.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">企業版ふるさと納税</div><div class="amt"><span class="track"><i style="width:0.02%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">ふるさと納税と企業版を除く寄附金</div><div class="amt"><span class="track"><i style="width:0.01%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="rev-8"><span class="name">財産・貸付金・雑収入<small>財産収入・諸収入</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">市の土地や建物から入るお金、貸したお金の返済、こまかな収入</p>
+<div class="amt top"><span class="track"><i style="width:3.36%"></i></span><span class="pct"><span class="sr">割合</span>3.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>18.2<span class="sr">億円</span></span></div>
+<div class="detail" id="rev-8">
+<ul class="kan">
+<li>
+<div class="li head">諸収入</div><div class="amt"><span class="track"><i style="width:3.01%"></i></span><span class="pct"><span class="sr">割合</span>3.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>16.3<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">雑入</div><div class="amt"><span class="track"><i style="width:2.47%"></i></span><span class="pct"><span class="sr">割合</span>2.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>13.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">貸付金の元利収入</div><div class="amt"><span class="track"><i style="width:0.40%"></i></span><span class="pct"><span class="sr">割合</span>0.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.2<span class="sr">億円</span></span></div></li>
+<li><div class="li">収益事業収入</div><div class="amt"><span class="track"><i style="width:0.10%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">受託事業収入</div><div class="amt"><span class="track"><i style="width:0.02%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">延滞金・加算金及び過料</div><div class="amt"><span class="track"><i style="width:0.02%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">預金利子</div><div class="amt"><span class="track"><i style="width:0.00%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+<li>
+<div class="li head">財産収入</div><div class="amt"><span class="track"><i style="width:0.35%"></i></span><span class="pct"><span class="sr">割合</span>0.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.9<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">財産運用収入</div><div class="amt"><span class="track"><i style="width:0.25%"></i></span><span class="pct"><span class="sr">割合</span>0.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">財産売払収入</div><div class="amt"><span class="track"><i style="width:0.09%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.5<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="card tab" id="t-exp" data-tab="exp">
+<h2>歳出（分野別）：何に使われているのか</h2>
+<p class="total">歳出総額 <b>502.6億円</b></p>
+<p class="lead2">割合は、全体を100としたときの値です。見出しを押すと、決算の名前と内訳が開きます。</p>
+<div class="amt colhead"><span></span><span class="pct">割合（％）</span><span class="yen">金額（億円）</span></div>
+<div class="list">
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-0"><span class="name">福祉<small>民生費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">子育て、高齢者、障がいのある人への支援、生活保護</p>
+<div class="amt top"><span class="track"><i style="width:39.32%"></i></span><span class="pct"><span class="sr">割合</span>39.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>197.6<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-0">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">児童福祉費</div><div class="amt"><span class="track"><i style="width:17.85%"></i></span><span class="pct"><span class="sr">割合</span>17.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>89.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">社会福祉費</div><div class="amt"><span class="track"><i style="width:11.95%"></i></span><span class="pct"><span class="sr">割合</span>11.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>60.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">老人福祉費</div><div class="amt"><span class="track"><i style="width:6.98%"></i></span><span class="pct"><span class="sr">割合</span>7.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>35.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">生活保護費</div><div class="amt"><span class="track"><i style="width:2.54%"></i></span><span class="pct"><span class="sr">割合</span>2.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>12.8<span class="sr">億円</span></span></div></li>
+<li><div class="li">災害救助費</div><div class="amt"><span class="track"><i style="width:0.00%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-1"><span class="name">市役所と議会<small>総務費・議会費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">市役所の運営、税の徴収、戸籍、選挙、市議会</p>
+<div class="amt top"><span class="track"><i style="width:9.11%"></i></span><span class="pct"><span class="sr">割合</span>9.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>45.8<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-1">
+<ul class="kan">
+<li>
+<div class="li head">総務費</div><div class="amt"><span class="track"><i style="width:8.53%"></i></span><span class="pct"><span class="sr">割合</span>8.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>42.9<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">総務管理費</div><div class="amt"><span class="track"><i style="width:7.15%"></i></span><span class="pct"><span class="sr">割合</span>7.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>35.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">徴税費</div><div class="amt"><span class="track"><i style="width:0.73%"></i></span><span class="pct"><span class="sr">割合</span>0.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>3.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">戸籍住民基本台帳費</div><div class="amt"><span class="track"><i style="width:0.51%"></i></span><span class="pct"><span class="sr">割合</span>0.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">選挙費</div><div class="amt"><span class="track"><i style="width:0.09%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">監査委員費</div><div class="amt"><span class="track"><i style="width:0.05%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.2<span class="sr">億円</span></span></div></li>
+<li><div class="li">統計調査費</div><div class="amt"><span class="track"><i style="width:0.01%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+<li>
+<div class="li head">議会費</div><div class="amt"><span class="track"><i style="width:0.58%"></i></span><span class="pct"><span class="sr">割合</span>0.6<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.9<span class="sr">億円</span></span></div>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-2"><span class="name">教育<small>教育費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">学校、学校給食、社会教育、体育施設</p>
+<div class="amt top"><span class="track"><i style="width:18.53%"></i></span><span class="pct"><span class="sr">割合</span>18.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>93.1<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-2">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">学校給食費</div><div class="amt"><span class="track"><i style="width:6.42%"></i></span><span class="pct"><span class="sr">割合</span>6.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>32.3<span class="sr">億円</span></span></div></li>
+<li><div class="li">小学校費</div><div class="amt"><span class="track"><i style="width:5.08%"></i></span><span class="pct"><span class="sr">割合</span>5.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>25.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">社会教育費</div><div class="amt"><span class="track"><i style="width:2.00%"></i></span><span class="pct"><span class="sr">割合</span>2.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>10.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">幼稚園費</div><div class="amt"><span class="track"><i style="width:1.40%"></i></span><span class="pct"><span class="sr">割合</span>1.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>7.0<span class="sr">億円</span></span></div></li>
+<li><div class="li">体育施設費等</div><div class="amt"><span class="track"><i style="width:1.35%"></i></span><span class="pct"><span class="sr">割合</span>1.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>6.8<span class="sr">億円</span></span></div></li>
+<li><div class="li">中学校費</div><div class="amt"><span class="track"><i style="width:1.33%"></i></span><span class="pct"><span class="sr">割合</span>1.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>6.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">教育総務費</div><div class="amt"><span class="track"><i style="width:0.95%"></i></span><span class="pct"><span class="sr">割合</span>0.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>4.8<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-3"><span class="name">借入金の返済<small>公債費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">過去に借りたお金を返す分</p>
+<div class="amt top"><span class="track"><i style="width:2.67%"></i></span><span class="pct"><span class="sr">割合</span>2.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>13.4<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-3">
+<ul class="kan">
+<li>
+</li>
+</ul>
+<p class="masked2">このページで使った表には、これより細かい内訳はありません。</p>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-4"><span class="name">健康とごみ<small>衛生費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">健康づくり、ごみとし尿の処理</p>
+<div class="amt top"><span class="track"><i style="width:11.81%"></i></span><span class="pct"><span class="sr">割合</span>11.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>59.4<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-4">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">清掃費</div><div class="amt"><span class="track"><i style="width:6.97%"></i></span><span class="pct"><span class="sr">割合</span>7.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>35.0<span class="sr">億円</span></span></div></li>
+<li><div class="li">保健衛生費</div><div class="amt"><span class="track"><i style="width:4.83%"></i></span><span class="pct"><span class="sr">割合</span>4.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>24.3<span class="sr">億円</span></span></div></li>
+<li><div class="li">結核対策費</div><div class="amt"><span class="track"><i style="width:0.01%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-5"><span class="name">道路とまちづくり<small>土木費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">道路、橋、河川、公園、下水道、住宅</p>
+<div class="amt top"><span class="track"><i style="width:11.28%"></i></span><span class="pct"><span class="sr">割合</span>11.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>56.7<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-5">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">下水道費</div><div class="amt"><span class="track"><i style="width:3.35%"></i></span><span class="pct"><span class="sr">割合</span>3.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>16.8<span class="sr">億円</span></span></div></li>
+<li><div class="li">区画整理費等</div><div class="amt"><span class="track"><i style="width:3.14%"></i></span><span class="pct"><span class="sr">割合</span>3.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>15.8<span class="sr">億円</span></span></div></li>
+<li><div class="li">道路橋りょう費</div><div class="amt"><span class="track"><i style="width:3.04%"></i></span><span class="pct"><span class="sr">割合</span>3.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>15.3<span class="sr">億円</span></span></div></li>
+<li><div class="li">公園費</div><div class="amt"><span class="track"><i style="width:0.52%"></i></span><span class="pct"><span class="sr">割合</span>0.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">土木管理費</div><div class="amt"><span class="track"><i style="width:0.41%"></i></span><span class="pct"><span class="sr">割合</span>0.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">住宅費</div><div class="amt"><span class="track"><i style="width:0.39%"></i></span><span class="pct"><span class="sr">割合</span>0.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.0<span class="sr">億円</span></span></div></li>
+<li><div class="li">河川費</div><div class="amt"><span class="track"><i style="width:0.26%"></i></span><span class="pct"><span class="sr">割合</span>0.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.3<span class="sr">億円</span></span></div></li>
+<li><div class="li">街路費</div><div class="amt"><span class="track"><i style="width:0.16%"></i></span><span class="pct"><span class="sr">割合</span>0.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.8<span class="sr">億円</span></span></div></li>
+<li><div class="li">港湾費</div><div class="amt"><span class="track"><i style="width:0.01%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-6"><span class="name">産業と仕事<small>商工費・農林水産業費・労働費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">商工業、農林水産業、働く人への支援</p>
+<div class="amt top"><span class="track"><i style="width:3.74%"></i></span><span class="pct"><span class="sr">割合</span>3.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>18.8<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-6">
+<ul class="kan">
+<li>
+<div class="li head">商工費</div><div class="amt"><span class="track"><i style="width:2.21%"></i></span><span class="pct"><span class="sr">割合</span>2.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>11.1<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">農林水産業費</div><div class="amt"><span class="track"><i style="width:1.46%"></i></span><span class="pct"><span class="sr">割合</span>1.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>7.3<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">畜産業費</div><div class="amt"><span class="track"><i style="width:1.18%"></i></span><span class="pct"><span class="sr">割合</span>1.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>5.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">農業費</div><div class="amt"><span class="track"><i style="width:0.19%"></i></span><span class="pct"><span class="sr">割合</span>0.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">農地費</div><div class="amt"><span class="track"><i style="width:0.09%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">林業費</div><div class="amt"><span class="track"><i style="width:0.01%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+<li>
+<div class="li head">労働費</div><div class="amt"><span class="track"><i style="width:0.07%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.3<span class="sr">億円</span></span></div>
+<ul class="kou">
+<li><div class="li">労働諸費</div><div class="amt"><span class="track"><i style="width:0.07%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.3<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="exp-7"><span class="name">消防と災害復旧<small>消防費</small></span><span class="chev" aria-hidden="true"></span></button>
+<p class="desc">消防</p>
+<div class="amt top"><span class="track"><i style="width:3.54%"></i></span><span class="pct"><span class="sr">割合</span>3.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>17.8<span class="sr">億円</span></span></div>
+<div class="detail" id="exp-7">
+<ul class="kan">
+<li>
+</li>
+</ul>
+<p class="masked2">このページで使った表には、これより細かい内訳はありません。</p>
+</div>
+</div>
+</div>
+</section>
+<section class="card tab" id="t-nat" data-tab="nat">
+<h2>歳出（支払い別）：どんな形で支払われているのか</h2>
+<p class="total">歳出総額 <b>502.6億円</b></p>
+<p class="lead2">割合は、全体を100としたときの値です。同じ歳出を、分野ではなく支払いの形で分けたものです（性質別）。分野ごとの支払いの形は、このデータにはありません。</p>
+<div class="amt colhead"><span></span><span class="pct">割合（％）</span><span class="yen">金額（億円）</span></div>
+<div class="list">
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-0"><span class="name">手当と医療費の支給<small>扶助費</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:23.43%"></i></span><span class="pct"><span class="sr">割合</span>23.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>117.7<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-0">
+<ul class="kan">
+<li>
+</li>
+</ul>
+<p class="masked2">このページで使った表には、これより細かい内訳はありません。</p>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-1"><span class="name">建物と道路の工事<small>普通建設事業費</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:22.37%"></i></span><span class="pct"><span class="sr">割合</span>22.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>112.4<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-1">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">市の単独の事業</div><div class="amt"><span class="track"><i style="width:11.76%"></i></span><span class="pct"><span class="sr">割合</span>11.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>59.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">国の補助を受ける事業</div><div class="amt"><span class="track"><i style="width:9.20%"></i></span><span class="pct"><span class="sr">割合</span>9.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>46.2<span class="sr">億円</span></span></div></li>
+<li><div class="li">県の事業の負担金</div><div class="amt"><span class="track"><i style="width:0.71%"></i></span><span class="pct"><span class="sr">割合</span>0.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>3.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">ほかの団体の事業の負担金</div><div class="amt"><span class="track"><i style="width:0.43%"></i></span><span class="pct"><span class="sr">割合</span>0.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">受託した事業</div><div class="amt"><span class="track"><i style="width:0.27%"></i></span><span class="pct"><span class="sr">割合</span>0.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.4<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-2"><span class="name">業務の委託と物品の費用<small>物件費</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:15.02%"></i></span><span class="pct"><span class="sr">割合</span>15.0<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>75.5<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-2">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">委託料</div><div class="amt"><span class="track"><i style="width:9.48%"></i></span><span class="pct"><span class="sr">割合</span>9.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>47.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">需用費（消耗品や光熱水の費用）</div><div class="amt"><span class="track"><i style="width:3.45%"></i></span><span class="pct"><span class="sr">割合</span>3.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>17.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">物件費のうち区分のない分</div><div class="amt"><span class="track"><i style="width:1.37%"></i></span><span class="pct"><span class="sr">割合</span>1.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>6.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">役務費（通信運搬や手数料の費用）</div><div class="amt"><span class="track"><i style="width:0.51%"></i></span><span class="pct"><span class="sr">割合</span>0.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">旅費</div><div class="amt"><span class="track"><i style="width:0.10%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">備品購入費</div><div class="amt"><span class="track"><i style="width:0.10%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">交際費</div><div class="amt"><span class="track"><i style="width:0.00%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1未満<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-3"><span class="name">職員と議員の給料と報酬<small>人件費</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:13.81%"></i></span><span class="pct"><span class="sr">割合</span>13.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>69.4<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-3">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">任期の定めのない常勤職員の給与</div><div class="amt"><span class="track"><i style="width:7.14%"></i></span><span class="pct"><span class="sr">割合</span>7.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>35.9<span class="sr">億円</span></span></div></li>
+<li><div class="li">委員の報酬</div><div class="amt"><span class="track"><i style="width:3.27%"></i></span><span class="pct"><span class="sr">割合</span>3.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>16.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">共済組合の負担金</div><div class="amt"><span class="track"><i style="width:1.65%"></i></span><span class="pct"><span class="sr">割合</span>1.6<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>8.3<span class="sr">億円</span></span></div></li>
+<li><div class="li">退職金</div><div class="amt"><span class="track"><i style="width:0.67%"></i></span><span class="pct"><span class="sr">割合</span>0.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>3.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">議員の報酬と手当</div><div class="amt"><span class="track"><i style="width:0.35%"></i></span><span class="pct"><span class="sr">割合</span>0.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">人件費のうち区分のない分</div><div class="amt"><span class="track"><i style="width:0.30%"></i></span><span class="pct"><span class="sr">割合</span>0.3<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.5<span class="sr">億円</span></span></div></li>
+<li><div class="li">暫定再任用職員の給与</div><div class="amt"><span class="track"><i style="width:0.20%"></i></span><span class="pct"><span class="sr">割合</span>0.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>1.0<span class="sr">億円</span></span></div></li>
+<li><div class="li">任期付職員の給与</div><div class="amt"><span class="track"><i style="width:0.12%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.6<span class="sr">億円</span></span></div></li>
+<li><div class="li">特別職（市長や副市長）の給与</div><div class="amt"><span class="track"><i style="width:0.09%"></i></span><span class="pct"><span class="sr">割合</span>0.1<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.4<span class="sr">億円</span></span></div></li>
+<li><div class="li">災害補償費</div><div class="amt"><span class="track"><i style="width:0.01%"></i></span><span class="pct"><span class="sr">割合</span>0.1未満<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>0.1<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-4"><span class="name">団体への補助と負担金<small>補助費等</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:10.50%"></i></span><span class="pct"><span class="sr">割合</span>10.5<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>52.8<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-4">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">負担金と補助交付金に入らない分</div><div class="amt"><span class="track"><i style="width:4.91%"></i></span><span class="pct"><span class="sr">割合</span>4.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>24.7<span class="sr">億円</span></span></div></li>
+<li><div class="li">負担金・寄附金</div><div class="amt"><span class="track"><i style="width:4.20%"></i></span><span class="pct"><span class="sr">割合</span>4.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>21.1<span class="sr">億円</span></span></div></li>
+<li><div class="li">補助交付金</div><div class="amt"><span class="track"><i style="width:1.38%"></i></span><span class="pct"><span class="sr">割合</span>1.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>7.0<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-5"><span class="name">別の会計へ回すお金<small>繰出金</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:7.23%"></i></span><span class="pct"><span class="sr">割合</span>7.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>36.3<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-5">
+<ul class="kan">
+<li>
+</li>
+</ul>
+<p class="masked2">このページで使った表には、これより細かい内訳はありません。</p>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-6"><span class="name">借入金の返済<small>公債費</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:2.67%"></i></span><span class="pct"><span class="sr">割合</span>2.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>13.4<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-6">
+<ul class="kan">
+<li>
+<ul class="kou solo">
+<li><div class="li">地方債の元金と利子の返済</div><div class="amt"><span class="track"><i style="width:2.67%"></i></span><span class="pct"><span class="sr">割合</span>2.7<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>13.4<span class="sr">億円</span></span></div></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-7"><span class="name">出資と貸付け<small>投資及び出資金・貸付金</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:2.25%"></i></span><span class="pct"><span class="sr">割合</span>2.2<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>11.3<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-7">
+<ul class="kan">
+<li>
+<div class="li head">投資及び出資金</div><div class="amt"><span class="track"><i style="width:1.82%"></i></span><span class="pct"><span class="sr">割合</span>1.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>9.1<span class="sr">億円</span></span></div>
+</li>
+<li>
+<div class="li head">貸付金</div><div class="amt"><span class="track"><i style="width:0.43%"></i></span><span class="pct"><span class="sr">割合</span>0.4<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>2.2<span class="sr">億円</span></span></div>
+</li>
+</ul>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-8"><span class="name">貯金への積み立て<small>積立金</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:1.79%"></i></span><span class="pct"><span class="sr">割合</span>1.8<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>9.0<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-8">
+<ul class="kan">
+<li>
+</li>
+</ul>
+<p class="masked2">このページで使った表には、これより細かい内訳はありません。</p>
+</div>
+</div>
+<div class="rrow">
+<button type="button" class="open" aria-expanded="false" aria-controls="nat-9"><span class="name">施設の修繕<small>維持補修費</small></span><span class="chev" aria-hidden="true"></span></button>
+<div class="amt top"><span class="track"><i style="width:0.94%"></i></span><span class="pct"><span class="sr">割合</span>0.9<span class="sr">パーセント</span></span><span class="yen"><span class="sr">金額</span>4.7<span class="sr">億円</span></span></div>
+<div class="detail" id="nat-9">
+<ul class="kan">
+<li>
+</li>
+</ul>
+<p class="masked2">このページで使った表には、これより細かい内訳はありません。</p>
+</div>
+</div>
+</div>
+</section>
+<section class="card tab" id="t-cmp" data-tab="cmp">
+<h2>似た市町村との比較</h2>
+<p class="lead2">割合（全体を100としたとき）で比べます。全国平均とは比べていません。</p>
+<p class="note">「▲」は大きいほうから4分の1、「▼」は小さいほうから4分の1に入る項目に付けた印です。印は割合が1％以上の項目にだけ付けます。中央値は、割合の小さい順に並べて真ん中になる値です。順位は丸める前の値で付けています。</p>
+<p class="note">総務省の「類似団体」の区分で、半田市は<b>都市Ⅲ－２</b>です。人口と産業の構成が近い市町村を集めた区分で、ここでは同じ区分の全29市と比べます。</p>
+<p class="note">右端の名古屋市の列は、県庁所在地を参考に並べたものです。順位も印も付けていません。名古屋市は政令指定都市で、県の仕事の一部も受け持つため、規模と担う仕事の範囲が半田市とは違います。</p>
+<div class="tscroll"><table>
+<caption>歳入（都市Ⅲ－２の29市）</caption>
+<colgroup><col><col class="c-own"><col class="c-med"><col class="c-rank"><col class="c-ref"></colgroup>
+<thead><tr><th>見出し</th><th class="r">半田市</th><th class="r">中央値</th><th class="r">大きい順<br>（29市中）</th><th class="r ref">名古屋市<br>（参考）</th></tr></thead>
+<tbody>
+<tr><th scope="row">市の税<small>地方税</small></th><td class="r"><b>45.1</b></td><td class="r">32.4</td><td class="r">3番目<span class="mk">▲上位4分の1</span></td><td class="r ref">42.7</td></tr>
+<tr><th scope="row">国から<small>地方交付税・国庫支出金</small></th><td class="r"><b>18.5</b></td><td class="r">28.0</td><td class="r">27番目<span class="mk">▼下位4分の1</span></td><td class="r ref">19.7</td></tr>
+<tr><th scope="row">県から<small>都道府県支出金</small></th><td class="r"><b>6.9</b></td><td class="r">6.7</td><td class="r">12番目</td><td class="r ref">5.2</td></tr>
+<tr><th scope="row">国や県が集めて分ける税<small>地方譲与税・各種交付金</small></th><td class="r"><b>10.1</b></td><td class="r">8.4</td><td class="r">4番目<span class="mk">▲上位4分の1</span></td><td class="r ref">9.0</td></tr>
+<tr><th scope="row">市の借入金<small>地方債</small></th><td class="r"><b>6.7</b></td><td class="r">5.9</td><td class="r">14番目</td><td class="r ref">9.8</td></tr>
+<tr><th scope="row">貯金と前の年の残り<small>繰入金・繰越金</small></th><td class="r"><b>7.2</b></td><td class="r">7.2</td><td class="r">16番目</td><td class="r ref">2.9</td></tr>
+<tr><th scope="row">利用料と手数料<small>使用料・手数料・分担金及び負担金</small></th><td class="r"><b>2.0</b></td><td class="r">1.4</td><td class="r">7番目<span class="mk">▲上位4分の1</span></td><td class="r ref">2.9</td></tr>
+<tr><th scope="row">寄附金<small>寄附金</small></th><td class="r"><b>0.2</b></td><td class="r">0.9</td><td class="r">27番目</td><td class="r ref">1.0</td></tr>
+<tr><th scope="row">財産・貸付金・雑収入<small>財産収入・諸収入</small></th><td class="r"><b>3.4</b></td><td class="r">3.4</td><td class="r">16番目</td><td class="r ref">6.8</td></tr>
+</tbody>
+</table></div>
+<div class="tscroll"><table>
+<caption>歳出・分野別（都市Ⅲ－２の29市）</caption>
+<colgroup><col><col class="c-own"><col class="c-med"><col class="c-rank"><col class="c-ref"></colgroup>
+<thead><tr><th>見出し</th><th class="r">半田市</th><th class="r">中央値</th><th class="r">大きい順<br>（29市中）</th><th class="r ref">名古屋市<br>（参考）</th></tr></thead>
+<tbody>
+<tr><th scope="row">福祉<small>民生費</small></th><td class="r"><b>39.3</b></td><td class="r">36.6</td><td class="r">10番目</td><td class="r ref">40.2</td></tr>
+<tr><th scope="row">市役所と議会<small>総務費・議会費</small></th><td class="r"><b>9.1</b></td><td class="r">13.1</td><td class="r">29番目<span class="mk">▼下位4分の1</span></td><td class="r ref">5.5</td></tr>
+<tr><th scope="row">教育<small>教育費</small></th><td class="r"><b>18.5</b></td><td class="r">12.7</td><td class="r">3番目<span class="mk">▲上位4分の1</span></td><td class="r ref">17.5</td></tr>
+<tr><th scope="row">借入金の返済<small>公債費</small></th><td class="r"><b>2.7</b></td><td class="r">7.9</td><td class="r">28番目<span class="mk">▼下位4分の1</span></td><td class="r ref">9.0</td></tr>
+<tr><th scope="row">健康とごみ<small>衛生費</small></th><td class="r"><b>11.8</b></td><td class="r">8.7</td><td class="r">1番目<span class="mk">▲上位4分の1</span></td><td class="r ref">7.7</td></tr>
+<tr><th scope="row">道路とまちづくり<small>土木費</small></th><td class="r"><b>11.3</b></td><td class="r">9.5</td><td class="r">5番目<span class="mk">▲上位4分の1</span></td><td class="r ref">10.4</td></tr>
+<tr><th scope="row">産業と仕事<small>商工費・農林水産業費・労働費</small></th><td class="r"><b>3.7</b></td><td class="r">4.4</td><td class="r">20番目</td><td class="r ref">5.4</td></tr>
+<tr><th scope="row">消防と災害復旧<small>消防費</small></th><td class="r"><b>3.5</b></td><td class="r">3.5</td><td class="r">15番目</td><td class="r ref">2.4</td></tr>
+</tbody>
+</table></div>
+<div class="tscroll"><table>
+<caption>歳出・支払い別（都市Ⅲ－２の29市）</caption>
+<colgroup><col><col class="c-own"><col class="c-med"><col class="c-rank"><col class="c-ref"></colgroup>
+<thead><tr><th>見出し</th><th class="r">半田市</th><th class="r">中央値</th><th class="r">大きい順<br>（29市中）</th><th class="r ref">名古屋市<br>（参考）</th></tr></thead>
+<tbody>
+<tr><th scope="row">手当と医療費の支給<small>扶助費</small></th><td class="r"><b>23.4</b></td><td class="r">23.3</td><td class="r">14番目</td><td class="r ref">29.6</td></tr>
+<tr><th scope="row">建物と道路の工事<small>普通建設事業費</small></th><td class="r"><b>22.4</b></td><td class="r">12.4</td><td class="r">4番目<span class="mk">▲上位4分の1</span></td><td class="r ref">10.8</td></tr>
+<tr><th scope="row">業務の委託と物品の費用<small>物件費</small></th><td class="r"><b>15.0</b></td><td class="r">13.9</td><td class="r">8番目</td><td class="r ref">9.9</td></tr>
+<tr><th scope="row">職員と議員の給料と報酬<small>人件費</small></th><td class="r"><b>13.8</b></td><td class="r">15.5</td><td class="r">21番目</td><td class="r ref">19.4</td></tr>
+<tr><th scope="row">団体への補助と負担金<small>補助費等</small></th><td class="r"><b>10.5</b></td><td class="r">11.3</td><td class="r">16番目</td><td class="r ref">8.0</td></tr>
+<tr><th scope="row">別の会計へ回すお金<small>繰出金</small></th><td class="r"><b>7.2</b></td><td class="r">8.0</td><td class="r">21番目</td><td class="r ref">6.4</td></tr>
+<tr><th scope="row">借入金の返済<small>公債費</small></th><td class="r"><b>2.7</b></td><td class="r">7.9</td><td class="r">28番目<span class="mk">▼下位4分の1</span></td><td class="r ref">9.0</td></tr>
+<tr><th scope="row">出資と貸付け<small>投資及び出資金・貸付金</small></th><td class="r"><b>2.2</b></td><td class="r">1.3</td><td class="r">5番目<span class="mk">▲上位4分の1</span></td><td class="r ref">4.5</td></tr>
+<tr><th scope="row">貯金への積み立て<small>積立金</small></th><td class="r"><b>1.8</b></td><td class="r">2.9</td><td class="r">24番目<span class="mk">▼下位4分の1</span></td><td class="r ref">0.3</td></tr>
+<tr><th scope="row">施設の修繕<small>維持補修費</small></th><td class="r"><b>0.9</b></td><td class="r">0.9</td><td class="r">14番目</td><td class="r ref">2.0</td></tr>
+</tbody>
+</table></div>
+
+</section>
+<div class="tab" data-tab="mine" hidden>
+<p class="intro">全体を100として割り振ります。入力した数字はどこにも送らず、保存もしません。</p>
+<section class="screen alloc" id="s-rev" data-side="rev" hidden>
+<div class="qhead"><p class="kicker">1/2　歳入</p><h2>お金はどこから来るのか</h2><p class="ask">あなたなら、どう100を集めますか</p></div>
+<div class="split">
+<div class="list">
+<div class="arow">
+<div class="label"><span class="name">市の税</span><span class="desc">住んでいる人や会社が、市に納める税金</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="市の税を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="市の税の数字（0から100）"><button type="button" class="step plus" aria-label="市の税を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="市の税の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">国から</span><span class="desc">国が市に渡すお金。使い道を市が決められる分と、決まっている分があります</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="国からを1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="国からの数字（0から100）"><button type="button" class="step plus" aria-label="国からを1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="国からの割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">県から</span><span class="desc">県が市に渡すお金。多くは使い道が決まっています</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="県からを1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="県からの数字（0から100）"><button type="button" class="step plus" aria-label="県からを1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="県からの割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">国や県が集めて分ける税</span><span class="desc">消費税の一部のように、いったん国や県に納められてから市に配られる税</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="国や県が集めて分ける税を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="国や県が集めて分ける税の数字（0から100）"><button type="button" class="step plus" aria-label="国や県が集めて分ける税を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="国や県が集めて分ける税の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">市の借入金</span><span class="desc">この年に借りたお金。あとの年に返します</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="市の借入金を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="市の借入金の数字（0から100）"><button type="button" class="step plus" aria-label="市の借入金を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="市の借入金の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">貯金と前の年の残り</span><span class="desc">貯金を取り崩した分と、前の年に使い残した分</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="貯金と前の年の残りを1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="貯金と前の年の残りの数字（0から100）"><button type="button" class="step plus" aria-label="貯金と前の年の残りを1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="貯金と前の年の残りの割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">利用料と手数料</span><span class="desc">施設を使う料金、証明書の手数料、事業にかかわる人が負担するお金</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="利用料と手数料を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="利用料と手数料の数字（0から100）"><button type="button" class="step plus" aria-label="利用料と手数料を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="利用料と手数料の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">寄附金</span><span class="desc">ふるさと納税や、会社からの寄附</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="寄附金を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="寄附金の数字（0から100）"><button type="button" class="step plus" aria-label="寄附金を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="寄附金の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">財産・貸付金・雑収入</span><span class="desc">市の土地や建物から入るお金、貸したお金の返済、こまかな収入</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="財産・貸付金・雑収入を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="財産・貸付金・雑収入の数字（0から100）"><button type="button" class="step plus" aria-label="財産・貸付金・雑収入を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="財産・貸付金・雑収入の割り振り">
+</div>
+<div class="panel">
+<div class="remain">残り <b class="left">100</b></div>
+<button type="button" class="primary go">歳出へ進む</button>
+<p class="msg" role="status"></p>
+</div>
+</div>
+<aside class="mine"><h3>あなたの分け方</h3>
+<div class="bar you"><span class="who">市の税</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">国から</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">県から</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">国や県が集めて分ける税</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">市の借入金</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">貯金と前の年の残り</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">利用料と手数料</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">寄附金</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">財産・貸付金・雑収入</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar rest"><span class="who">残り</span><span class="track"><i></i></span><b>100</b></div>
+</aside>
+</div>
+</section>
+<section class="screen alloc" id="s-exp" data-side="exp" hidden>
+<div class="qhead"><p class="kicker">2/2　歳出</p><h2>何に使われているのか</h2><p class="ask">あなたなら、どう100を分けますか</p></div>
+<div class="split">
+<div class="list">
+<div class="arow">
+<div class="label"><span class="name">福祉</span><span class="desc">子育て、高齢者、障がいのある人への支援、生活保護</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="福祉を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="福祉の数字（0から100）"><button type="button" class="step plus" aria-label="福祉を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="福祉の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">市役所と議会</span><span class="desc">市役所の運営、税の徴収、戸籍、選挙、市議会</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="市役所と議会を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="市役所と議会の数字（0から100）"><button type="button" class="step plus" aria-label="市役所と議会を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="市役所と議会の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">教育</span><span class="desc">学校、学校給食、社会教育、体育施設</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="教育を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="教育の数字（0から100）"><button type="button" class="step plus" aria-label="教育を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="教育の割り振り">
+</div>
+<div class="arow" data-fixed="3">
+<div class="label"><span class="name">借入金の返済</span><span class="desc">過去に借りたお金を返す分（半田市の値で固定）</span></div>
+<div class="ctl fixed"><span class="tag">固定</span><output>3</output></div>
+</div>
+<div class="arow">
+<div class="label"><span class="name">健康とごみ</span><span class="desc">健康づくり、ごみとし尿の処理</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="健康とごみを1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="健康とごみの数字（0から100）"><button type="button" class="step plus" aria-label="健康とごみを1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="健康とごみの割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">道路とまちづくり</span><span class="desc">道路、橋、河川、公園、下水道、住宅</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="道路とまちづくりを1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="道路とまちづくりの数字（0から100）"><button type="button" class="step plus" aria-label="道路とまちづくりを1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="道路とまちづくりの割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">産業と仕事</span><span class="desc">商工業、農林水産業、働く人への支援</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="産業と仕事を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="産業と仕事の数字（0から100）"><button type="button" class="step plus" aria-label="産業と仕事を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="産業と仕事の割り振り">
+</div>
+<div class="arow">
+<div class="label"><span class="name">消防と災害復旧</span><span class="desc">消防</span></div>
+<div class="ctl"><button type="button" class="step minus" aria-label="消防と災害復旧を1減らす">−</button><input type="text" class="num" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" enterkeyhint="done" aria-label="消防と災害復旧の数字（0から100）"><button type="button" class="step plus" aria-label="消防と災害復旧を1増やす">＋</button></div>
+<input type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="消防と災害復旧の割り振り">
+</div>
+<div class="panel">
+<div class="remain">残り <b class="left">100</b></div>
+<button type="button" class="primary go">半田市と比べる</button>
+<div class="sub"><a class="back" href="#mine">歳入に戻る</a></div>
+<p class="msg" role="status"></p>
+</div>
+</div>
+<aside class="mine"><h3>あなたの分け方</h3>
+<div class="bar you"><span class="who">福祉</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">市役所と議会</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">教育</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">借入金の返済</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">健康とごみ</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">道路とまちづくり</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">産業と仕事</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar you"><span class="who">消防と災害復旧</span><span class="track"><i></i></span><b>0</b></div>
+<div class="bar rest"><span class="who">残り</span><span class="track"><i></i></span><b>100</b></div>
+</aside>
+</div>
+</section>
+<section class="card" id="result" hidden>
+<h2>あなたの分け方と、半田市</h2>
+<p class="lead2">全体を100としたときの割合です。半田市の値は小数第1位までで、四捨五入のため合計がちょうど100にならないことがあります。</p>
+<div class="split">
+<div id="res-rev"><h3>歳入</h3>
+<div class="prow"><span class="name">市の税</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:45.13%"></i></span><b>45.1</b></div>
+</div>
+<div class="prow"><span class="name">国から</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:18.52%"></i></span><b>18.5</b></div>
+</div>
+<div class="prow"><span class="name">県から</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:6.90%"></i></span><b>6.9</b></div>
+</div>
+<div class="prow"><span class="name">国や県が集めて分ける税</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:10.08%"></i></span><b>10.1</b></div>
+</div>
+<div class="prow"><span class="name">市の借入金</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:6.69%"></i></span><b>6.7</b></div>
+</div>
+<div class="prow"><span class="name">貯金と前の年の残り</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:7.15%"></i></span><b>7.2</b></div>
+</div>
+<div class="prow"><span class="name">利用料と手数料</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:1.96%"></i></span><b>2.0</b></div>
+</div>
+<div class="prow"><span class="name">寄附金</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:0.20%"></i></span><b>0.2</b></div>
+</div>
+<div class="prow"><span class="name">財産・貸付金・雑収入</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:3.36%"></i></span><b>3.4</b></div>
+</div>
+</div>
+<div id="res-exp"><h3>歳出</h3>
+<div class="prow"><span class="name">福祉</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:39.32%"></i></span><b>39.3</b></div>
+</div>
+<div class="prow"><span class="name">市役所と議会</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:9.11%"></i></span><b>9.1</b></div>
+</div>
+<div class="prow"><span class="name">教育</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:18.53%"></i></span><b>18.5</b></div>
+</div>
+<div class="prow"><span class="name">借入金の返済</span>
+<div class="bar you" data-fixed="3"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:2.67%"></i></span><b>2.7</b></div>
+</div>
+<div class="prow"><span class="name">健康とごみ</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:11.81%"></i></span><b>11.8</b></div>
+</div>
+<div class="prow"><span class="name">道路とまちづくり</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:11.28%"></i></span><b>11.3</b></div>
+</div>
+<div class="prow"><span class="name">産業と仕事</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:3.74%"></i></span><b>3.7</b></div>
+</div>
+<div class="prow"><span class="name">消防と災害復旧</span>
+<div class="bar you"><span class="who">あなた</span><span class="track"><i></i></span><b></b></div>
+<div class="bar city"><span class="who">半田市</span><span class="track"><i style="width:3.54%"></i></span><b>3.5</b></div>
+</div>
+</div>
+</div>
+<p class="links">金額と中身は、<a href="#rev">歳入</a>、<a href="#exp">歳出の分野別</a>、<a href="#nat">支払い別</a>で見られます。</p>
+<div class="again"><a href="#mine">割り振りに戻る</a><button type="button" id="restart">最初からやり直す</button></div>
+</section>
+</div>
+<div class="about">
+<ul>
+<li>令和6年度の1年分の決算（普通会計）です。大きな事業や災害があると、年度によって動く項目があります。</li>
+<li>金額は総務省の千円単位の値を億円に直して小数第1位に丸めています。足しても総額と合わないことがあります。</li>
+<li>出典: 総務省「令和6年度 市町村別決算状況調」「類似団体」。総務省のデータを加工して作成しました（国が作成したものではありません）。億円への換算、割合、見出しへのまとめ、順位、中央値は車座が計算しました。</li>
+<li>v1.0.0（2026年12月26日版）</li>
+</ul>
+</div>
+<div class="contact">
+<p>数字の誤りやご意見は、LINE公式アカウントかメールでお送りください。内容は、このレポートの確認と改善にだけ使い、個人が分からない形にして記録します。内容の確認にはAIを使います。返信できないことがあります。</p>
+<p><a data-contact href="https://lin.ee/rolH97J" target="_blank" rel="noopener">LINEで送る</a>
+<a data-contact href="mailto:yakumo.factory@outlook.jp">メールで送る</a>
+<br>メールアドレス: yakumo.factory@outlook.jp</p>
+</div>
+</main>
+</div>
+<script>(function(){
+  var byId = function(id){ return document.getElementById(id); };
+  var all = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var values = {};  // what the reader has put on each row, by side
+  var screens = all('.alloc');
+  var editing = null;  // the number field being typed in is not rewritten meanwhile
+  // + and -: a short press moves by 1 on release; holding repeats after a pause.
+  var WAIT = 400, SLOW = 110, FAST = 45, stopHold = function(){};
+  function hold(button, step){
+    function start(){
+      stopHold();
+      var count = 0, timer = setTimeout(tick, WAIT);
+      function tick(){
+        if (!step()) { stop(); return; }
+        count += 1;
+        timer = setTimeout(tick, count < 10 ? SLOW : FAST);
+      }
+      function stop(){
+        clearTimeout(timer);
+        stopHold = function(){};
+      }
+      stopHold = stop;
+      // Moves once on release only when the press did not turn into a hold.
+      return function(){ var tapped = stopHold === stop && count === 0; stop(); if (tapped) step(); };
+    }
+    var release = null;
+    function cancel(){ release = null; stopHold(); }
+    button.addEventListener('pointerdown', function(e){ if (e.button === 0 && !button.disabled) release = start(); });
+    button.addEventListener('pointerup', function(){ if (release) release(); release = null; });
+    button.addEventListener('pointermove', function(e){
+      if (!release) return;
+      var b = button.getBoundingClientRect();
+      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) cancel();
+    });
+    button.addEventListener('pointercancel', cancel);
+    button.addEventListener('pointerleave', cancel);
+    button.addEventListener('blur', cancel);
+    button.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    button.addEventListener('keydown', function(e){
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      step();
+      start();
+    });
+    button.addEventListener('keyup', function(e){
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      stopHold();
+    });
+    // A press by a screen reader comes with no pointer and no key (detail is 0).
+    button.addEventListener('click', function(e){ if (e.detail === 0) step(); });
+  }
+  ['pointerup', 'pointercancel', 'blur', 'hashchange'].forEach(function(n){
+    window.addEventListener(n, function(){ stopHold(); });
+  });
+  document.addEventListener('visibilitychange', function(){ stopHold(); });
+  function init(sec){ return all('.arow', sec).map(function(r){ return r.dataset.fixed ? Number(r.dataset.fixed) : 0; }); }
+  function rest(side){ return 100 - (values[side] || []).reduce(function(a, b){ return a + b; }, 0); }
+  function draw(sec){
+    var side = sec.dataset.side, v = values[side], r = rest(side);
+    var bars = all('.mine .bar.you', sec);
+    all('.arow', sec).forEach(function(row, i){
+      var num = row.querySelector('.num'), slider = row.querySelector('input[type=range]');
+      if (num && num !== editing) num.value = v[i];
+      if (slider) {
+        slider.value = v[i];
+        row.querySelector('.minus').disabled = v[i] === 0;
+        row.querySelector('.plus').disabled = r === 0;
+      }
+      bars[i].querySelector('i').style.width = v[i] + '%';
+      bars[i].querySelector('b').textContent = v[i];
+    });
+    sec.querySelector('.mine .rest i').style.width = r + '%';
+    sec.querySelector('.mine .rest b').textContent = r;
+    sec.querySelector('.left').textContent = r;
+    sec.querySelector('.go').classList.toggle('notyet', r !== 0);
+  }
+  screens.forEach(function(sec){
+    var side = sec.dataset.side, msg = sec.querySelector('.msg');
+    values[side] = init(sec);
+    function set(i, n){
+      var max = values[side][i] + rest(side);
+      values[side][i] = Math.max(0, Math.min(max, n));
+      msg.textContent = '';
+      draw(sec);
+    }
+    all('.arow', sec).forEach(function(row, i){
+      var slider = row.querySelector('input[type=range]');
+      if (!slider) return;
+      slider.addEventListener('input', function(){ set(i, Number(slider.value)); });
+      hold(row.querySelector('.minus'), function(){ return bump(i, -1); });
+      hold(row.querySelector('.plus'), function(){ return bump(i, 1); });
+      typed(row.querySelector('.num'), i);
+    });
+    function bump(i, d){
+      var before = values[side][i];
+      set(i, before + d);
+      return values[side][i] !== before;
+    }
+    function typed(num, i){
+      function read(){
+        var t = num.value.normalize('NFKC').trim();
+        var n = /^[0-9]+$/.test(t) ? Number(t) : 0;
+        var max = values[side][i] + rest(side);
+        editing = num;
+        set(i, n);
+        editing = null;
+        if (n > max) {
+          num.value = max;
+          msg.textContent = '合計が100を超えないように、' + max + ' にしました。';
+        }
+      }
+      num.addEventListener('input', function(e){ if (!e.isComposing) read(); });
+      num.addEventListener('compositionend', read);
+      num.addEventListener('focus', function(){ setTimeout(function(){ if (document.activeElement === num) num.select(); }, 0); });
+      num.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing) num.blur(); });
+      num.addEventListener('blur', function(){ num.value = values[side][i]; });
+    }
+    sec.querySelector('.go').addEventListener('click', function(){
+      var r = rest(side);
+      if (r !== 0) {
+        msg.textContent = '残りが ' + r + ' あります。100を使い切ると' + (side === 'rev' ? '進めます。' : '比べられます。');
+        return;
+      }
+      msg.textContent = '';
+      location.hash = side === 'rev' ? 'mine-exp' : 'mine-result';
+    });
+    draw(sec);
+  });
+  function fillResult(){
+    ['rev', 'exp'].forEach(function(side){
+      all('#res-' + side + ' .bar.you').forEach(function(bar, i){
+        bar.querySelector('i').style.width = values[side][i] + '%';
+        bar.querySelector('b').textContent = values[side][i];
+      });
+    });
+  }
+  var side = document.querySelector('.side'), menu = document.querySelector('.menu');
+  var NAMES = {rev: '歳入', exp: '歳出・分野別', nat: '歳出・支払い別', cmp: document.querySelector('a[href="#cmp"]').textContent, mine: 'あなたならどう分けますか'};
+  function fold(){
+    side.classList.remove('unfolded');
+    menu.setAttribute('aria-expanded', 'false');
+  }
+  menu.addEventListener('click', function(){
+    var on = !side.classList.contains('unfolded');
+    side.classList.toggle('unfolded', on);
+    menu.setAttribute('aria-expanded', String(on));
+  });
+  function show(){
+    var h = location.hash.slice(1) || 'rev';
+    // mine-exp and mine-result are the later screens of the mine tab.
+    if (!NAMES.hasOwnProperty(h) && h !== 'mine-exp' && h !== 'mine-result') h = 'rev';
+    // Neither is reached while something of the 100 is left.
+    if ((h === 'mine-exp' && rest('rev') !== 0) || (h === 'mine-result' && (rest('rev') !== 0 || rest('exp') !== 0))) {
+      location.replace('#mine');
+      h = 'mine';
+    }
+    var tab = h.split('-')[0];
+    all('.tab').forEach(function(sec){ sec.hidden = sec.dataset.tab !== tab; });
+    screens.forEach(function(sec){ sec.hidden = h !== (sec.dataset.side === 'rev' ? 'mine' : 'mine-exp'); });
+    var result = byId('result');
+    if (result) result.hidden = h !== 'mine-result';
+    if (h === 'mine-result') fillResult();
+    all('.side a').forEach(function(a){
+      if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    byId('cur').textContent = NAMES[tab];
+    fold();
+    window.scrollTo(0, 0);
+  }
+  all('.side a').forEach(function(a){ a.addEventListener('click', fold); });
+  all('.rrow').forEach(function(row){
+    var b = row.querySelector('.open');
+    b.addEventListener('click', function(){
+      var on = !row.classList.contains('sel');
+      row.classList.toggle('sel', on);
+      b.setAttribute('aria-expanded', String(on));
+    });
+  });
+  all('.switch button').forEach(function(b){
+    b.addEventListener('click', function(){
+      all('.switch button').forEach(function(o){ o.setAttribute('aria-pressed', String(o === b)); });
+      all('[data-panel]').forEach(function(p){ p.hidden = p.dataset.panel !== b.dataset.group; });
+    });
+  });
+  var restart = byId('restart');
+  if (restart) restart.addEventListener('click', function(){
+    screens.forEach(function(sec){ values[sec.dataset.side] = init(sec); sec.querySelector('.msg').textContent = ''; draw(sec); });
+    location.hash = 'mine';
+  });
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>

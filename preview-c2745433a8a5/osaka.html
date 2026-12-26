@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪府の市町村のお金</title>
+<meta name="kurumaza-release" content="v1.0.0 2026-12-26">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f3ef; --surface:#ffffff; --panel:#f6f5f1;
+  --ink:#1c1e26; --ink-soft:#55596b;
+  --ink-faint:#636778;
+  --line:#e3e1d9; --line-soft:#eeece5;
+  --accent:#3a4a8c; --accent-soft:#e8ebf7; --accent-ink:#2c3a70; --accent-deep:#1f2a57;
+  --land-off:#e2dfd5; --land-edge:#8a8574; --sea:#fbfaf7;
+  --ink-land:#5a5642;
+  --focus-inner:#ffffff;
+  --focus-outer:#111827;
+  --footer-bg:#334155; --footer-ink:#cbd5e1;
+  --on-accent:#ffffff; --footer-strong:#ffffff;
+  --shadow-near:rgba(28,30,38,.05); --shadow-far:rgba(28,30,38,.20);
+  --inset:#a9a596; --label-halo:rgba(31,42,87,.55);
+  --cell-chars:8.4;
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#14161c; --surface:#1d2029; --panel:#232733;
+  --ink:#eceef4; --ink-soft:#c2c5d1;
+  --ink-faint:#a3a7b5;
+  --line:#3a3e4b; --line-soft:#2c303b;
+  --accent:#a9b6ee; --accent-soft:#272c40; --accent-ink:#c3ccf3; --accent-deep:#c9d2f7;
+  --land-off:#343844; --land-edge:#6f7484; --sea:#1a1d25;
+  --ink-land:#d5d7e0;
+  --focus-inner:#14161c;
+  --focus-outer:#ffffff;
+  --footer-bg:#0f1117; --footer-ink:#cbd5e1;
+  --on-accent:#14161c; --footer-strong:#ffffff;
+  --shadow-near:rgba(0,0,0,.3); --shadow-far:rgba(0,0,0,.55);
+  --inset:#6f7484; --label-halo:rgba(201,210,247,.6);
+}
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none !important}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo",sans-serif;line-height:1.7;
+  background:var(--bg);color:var(--ink);font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+a:focus-visible,summary:focus-visible,.here:focus-visible,input:focus-visible{
+  outline:2px solid var(--focus-outer);outline-offset:2px;
+  box-shadow:0 0 0 2px var(--focus-inner),0 0 0 4px var(--focus-outer)}
+
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:12px}
+.brand-mark{width:26px;height:26px;color:var(--accent);flex:none}
+.site-title{font-size:1.15rem;font-weight:700;letter-spacing:.02em}
+.site-footer{background:var(--footer-bg);color:var(--footer-ink);font-size:.85rem;margin-top:48px}
+.footer-inner{max-width:1080px;margin:0 auto;padding:22px 24px;line-height:1.6}
+.site-footer .credit{color:var(--footer-strong);font-weight:700;margin-bottom:4px}
+.contact{margin-top:12px}
+.contact a{display:inline-block;min-height:24px;color:var(--footer-strong)}
+.contact a+a{margin-left:16px}
+
+.content{max-width:1080px;margin:0 auto;padding:28px 24px 56px;overflow-wrap:anywhere}
+h1{font-size:1.5rem;font-weight:700;line-height:1.4}
+.lead{margin-top:8px;color:var(--ink-soft);max-width:40em}
+
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.9rem;color:var(--ink-soft);min-height:1.8em;margin-top:18px}
+.crumbs a{color:var(--accent-ink);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px;
+  min-height:28px;padding:2px 10px 2px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.crumbs a:hover{background:var(--accent-soft);border-color:var(--accent)}
+.crumbs .here{font-weight:700;color:var(--ink);font-size:1.15rem}
+.crumbs .hint{margin-left:auto;font-size:.85rem;color:var(--ink-soft)}
+
+.search{margin-top:18px}
+.search label{font-weight:700;display:block;margin-bottom:6px}
+.search input{width:100%;max-width:28em;font:inherit;padding:10px 12px;border:1px solid var(--land-edge);border-radius:8px;background:var(--surface);color:var(--ink)}
+.results{list-style:none;margin-top:8px;max-width:40em}
+.results li{border-bottom:1px solid var(--line-soft)}
+.results a{display:flex;flex-wrap:wrap;gap:2px 10px;padding:8px 6px;text-decoration:none;color:var(--accent-ink);font-weight:700}
+.results small{font-weight:400;color:var(--ink-soft)}
+.results-note{font-size:.85rem;color:var(--ink-soft);margin-top:6px}
+
+.stage2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:10px;align-items:start}
+.stage2>*{min-width:0}
+@media (min-width:960px){
+  .stage2{grid-template-columns:minmax(0,1fr) 380px}
+  .side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;align-self:start}
+}
+
+.mapcard{background:var(--sea);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden;
+  box-shadow:0 1px 2px var(--shadow-near),0 12px 30px -16px var(--shadow-far)}
+.mapcard svg{display:block;width:100%;height:auto}
+.mapname{min-height:2.2em;padding:6px 14px;font-weight:700;color:var(--accent-ink);border-bottom:1px solid var(--line-soft);background:var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px;border-top:1px solid var(--line-soft);background:var(--surface);font-size:.85rem;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--land-edge);flex:none}
+.legend .k-on{background:var(--accent);border-color:var(--accent)}
+.legend .k-np{background:var(--land-off);border:1px dashed var(--land-edge)}
+.legend .k-frame{background:none;border:1px dashed var(--inset)}
+
+#map path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+a.pref{cursor:pointer;outline:none}
+a.pref .edge{fill:var(--on-accent);stroke:var(--on-accent);stroke-width:1.8px}
+a.pref .body{fill:var(--accent);stroke:var(--accent);stroke-width:.2px}
+a.pref:hover .body,a.pref.hot .body,a.pref:focus-visible .body{fill:var(--accent-deep)}
+a.pref:focus-visible .edge{stroke:var(--focus-outer);stroke-width:7px}
+a.pref:focus-visible .body{stroke:var(--focus-inner);stroke-width:3px}
+
+a.muni{cursor:pointer;outline:none}
+a.muni path{fill:var(--accent);stroke:var(--on-accent);stroke-width:1.1px;stroke-linejoin:round;transition:fill .12s}
+a.muni:hover path,a.muni.hot path,a.muni:target path,a.muni:focus-visible path{fill:var(--accent-deep)}
+a.muni:focus-visible path{stroke:var(--focus-inner);stroke-width:3px}
+a.muni:target path{stroke:var(--focus-outer);stroke-width:3px}
+a.muni:focus-visible{outline:2px solid var(--focus-outer);outline-offset:2px}
+.mlabel{font-size:10.5px;font-weight:700;fill:var(--on-accent);text-anchor:middle;dominant-baseline:middle;pointer-events:none;
+  paint-order:stroke;stroke:var(--label-halo);stroke-width:2px;stroke-linejoin:round}
+.np{fill:var(--land-off);stroke:var(--land-edge);stroke-width:1.4px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.inset{fill:none;stroke:var(--inset);stroke-width:1px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.frame-label{font-size:12px;fill:var(--ink-soft);text-anchor:start}
+.nt-note{margin-top:12px;font-size:.88rem;color:var(--ink);padding:8px 12px;border-left:4px solid var(--land-edge);background:var(--panel)}
+
+.side h2{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.side h3{font-size:.9rem;margin:14px 0 6px;color:var(--ink-soft)}
+.side h3:first-of-type{margin-top:0}
+.order{display:flex;gap:14px;align-items:center;margin:0 0 8px;font-size:.88rem;color:var(--ink-soft)}
+.order label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+.prop{font-style:normal;font-size:.75rem;color:var(--ink-faint);margin-left:2px}
+
+.names{list-style:none;display:grid;gap:6px;font-size:.88rem;
+  grid-template-columns:repeat(auto-fill,minmax(calc(var(--cell-chars) * 1em),1fr))}
+.names a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;
+  min-width:24px;min-height:2.5em;padding:5px 4px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--accent-ink);font-size:inherit;font-weight:700;
+  text-decoration:none;white-space:nowrap;overflow-wrap:normal}
+.names a:hover,.names li.hot a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.names small{display:block;font-weight:400;opacity:.85;font-size:.72rem;line-height:1.3}
+.names:not(.by-kana) small{display:none}
+.by-kana a{min-height:3.5em}
+@media (min-width:960px){
+  .side .names{grid-template-columns:repeat(3,1fr)}
+}
+
+.fulllist{margin-top:28px}
+.fulllist h2{font-size:1.15rem}
+.fulllist h3{font-size:1rem;margin:18px 0 6px;padding-top:6px;border-top:1px solid var(--line)}
+.fulllist h3 a{color:var(--accent-ink)}
+.fulllist .names a{min-height:2.2em}
+.pjump{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6em,1fr));gap:6px;margin:10px 0 18px}
+.pjump a{display:block;text-align:center;padding:4px 4px;border-radius:8px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--accent-ink);font-size:.9rem}
+
+.credit-map{margin-top:16px;font-size:.78rem;color:var(--ink-faint)}
+.credit-map a{color:var(--accent-ink);text-underline-offset:3px}
+.credit-map+.credit-map{margin-top:6px}
+
+.map-notes{margin-top:14px;font-size:.85rem;color:var(--ink-soft)}
+.map-notes summary{cursor:pointer;display:inline-block;min-height:24px;padding:2px 4px;font-weight:700;color:var(--accent-ink)}
+.map-notes ul{margin:8px 0 0 1.4em}
+.map-notes li{margin-top:4px}
+.map-notes a{color:var(--accent-ink);text-underline-offset:3px;overflow-wrap:anywhere}
+
+@media (max-width:959px){
+  .content{padding:20px 14px 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+:has(#m-271004:target) li[data-code="271004"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-271403:target) li[data-code="271403"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272167:target) li[data-code="272167"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272078:target) li[data-code="272078"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273228:target) li[data-code="273228"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272191:target) li[data-code="272191"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272027:target) li[data-code="272027"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272108:target) li[data-code="272108"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272272:target) li[data-code="272272"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272132:target) li[data-code="272132"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273660:target) li[data-code="273660"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272205:target) li[data-code="272205"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272281:target) li[data-code="272281"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272124:target) li[data-code="272124"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272141:target) li[data-code="272141"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273830:target) li[data-code="273830"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272035:target) li[data-code="272035"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272051:target) li[data-code="272051"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272116:target) li[data-code="272116"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272329:target) li[data-code="272329"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273210:target) li[data-code="273210"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272221:target) li[data-code="272221"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272302:target) li[data-code="272302"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272213:target) li[data-code="272213"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273821:target) li[data-code="273821"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272159:target) li[data-code="272159"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272043:target) li[data-code="272043"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272299:target) li[data-code="272299"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272183:target) li[data-code="272183"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273619:target) li[data-code="273619"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272086:target) li[data-code="272086"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273015:target) li[data-code="273015"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272175:target) li[data-code="272175"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272248:target) li[data-code="272248"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273813:target) li[data-code="273813"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272060:target) li[data-code="272060"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272094:target) li[data-code="272094"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272230:target) li[data-code="272230"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272311:target) li[data-code="272311"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272264:target) li[data-code="272264"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-272256:target) li[data-code="272256"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273414:target) li[data-code="273414"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:has(#m-273627:target) li[data-code="273627"] a{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-kurumaza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3.8M12 17.2V21M3 12h3.8M17.2 12H21"/></symbol></svg>
+<header class="site-header"><div class="header-inner"><svg class="brand-mark"><use href="#ic-kurumaza"/></svg><div class="site-title">車座プロジェクト</div></div></header>
+<main class="content">
+<nav class="crumbs"><a href="index.html">全国へ</a><span class="here">大阪府</span>
+<span class="hint">市町村をえらぶと財政レポートをひらきます</span></nav>
+<h1>大阪府の市町村のお金</h1>
+<div class="stage2">
+<div><div class="mapcard">
+<svg id="map" viewBox="0.0 0.0 719.0 1028.0" role="group" aria-label="大阪府の地図">
+<a class="muni" id="m-271004" data-code="271004" href="271004.html" aria-label="大阪市"><title>大阪市</title><path d="M361.2,486.7L363.2,490.8L347.3,496.9L346.9,498.2L349.1,496.2L349.0,500.1L347.9,500.4L350.3,502.2L350.7,501.0L357.3,499.0L359.3,502.4L357.8,504.8L358.0,511.2L365.6,508.6L367.5,506.0L364.9,511.4L357.1,514.2L354.9,526.7L356.6,525.9L358.8,516.6L361.3,515.7L360.0,524.5L361.7,524.0L363.5,520.1L362.2,523.9L364.4,519.3L369.3,522.6L370.1,525.8L366.7,527.2L367.3,528.9L369.2,529.1L368.2,528.6L369.7,527.8L370.5,529.4L369.2,527.7L370.6,526.9L374.8,529.8L379.4,527.7L382.3,530.1L380.8,529.4L377.1,531.3L381.8,533.7L386.3,531.4L389.2,533.0L384.2,534.7L386.3,535.9L392.4,533.1L393.8,538.4L389.5,540.0L390.7,548.2L395.3,548.1L396.3,555.5L390.6,553.6L389.9,570.0L385.0,569.7L383.5,560.4L385.2,560.5L383.3,559.4L373.2,563.7L374.3,563.2L374.5,564.5L372.8,565.0L372.5,564.0L372.7,565.6L371.7,565.5L372.9,567.1L371.7,567.3L373.0,567.7L373.0,568.9L372.0,568.9L373.2,570.5L371.6,570.3L371.6,572.4L374.5,573.7L374.5,576.3L367.8,576.3L367.3,569.9L364.7,568.4L364.5,579.2L379.3,579.2L379.4,582.5L388.9,582.3L412.9,590.6L425.8,596.7L439.4,599.9L442.3,602.1L444.6,608.3L447.6,610.7L451.9,610.0L473.1,597.6L474.5,599.8L476.6,600.3L477.5,604.6L477.0,600.6L478.8,597.5L479.0,594.7L491.1,593.7L491.3,595.9L491.3,599.1L496.4,599.3L497.6,598.3L497.7,599.7L513.0,600.0L513.2,597.9L516.1,598.7L516.9,603.3L518.5,605.4L518.2,609.6L520.3,609.7L520.1,603.1L521.2,602.5L520.1,602.1L521.2,601.9L520.9,600.7L526.4,601.9L526.8,600.8L529.6,600.6L529.7,591.8L531.1,591.8L531.2,589.5L537.4,586.9L537.0,581.2L534.4,581.2L532.2,577.5L525.8,577.6L526.4,574.0L524.4,573.9L522.9,570.7L523.3,575.2L521.8,575.3L518.3,575.2L517.0,572.8L510.7,571.2L511.0,563.6L512.4,565.7L514.8,565.6L524.6,569.6L525.0,561.7L526.1,558.9L525.5,553.8L524.2,553.8L524.0,549.4L517.6,548.9L517.5,544.0L514.3,544.1L514.1,540.4L510.0,540.6L509.4,528.6L510.6,528.7L510.7,525.2L508.0,525.1L507.1,521.3L512.1,521.3L512.7,518.3L510.5,518.2L509.8,512.7L505.5,511.7L505.9,505.7L510.9,505.8L512.3,489.7L514.5,480.4L518.8,480.5L519.9,479.3L522.9,480.5L521.7,479.1L525.9,479.9L529.2,477.9L532.8,469.5L531.8,468.8L540.5,464.0L540.4,462.1L545.5,460.2L540.6,454.8L547.7,455.8L550.1,445.8L540.1,447.1L537.1,450.7L535.7,449.4L537.3,441.3L535.2,436.9L532.9,435.0L532.5,436.1L532.0,434.7L532.1,437.6L533.4,438.2L532.1,438.8L532.9,439.1L532.6,441.0L533.5,440.7L532.7,442.4L524.5,442.3L527.2,448.3L524.2,448.1L523.7,453.2L519.0,453.3L517.7,445.1L513.3,433.8L508.5,431.1L503.4,432.8L503.2,424.8L501.6,422.2L508.9,417.4L509.6,415.8L509.6,412.9L504.7,404.8L505.6,398.9L509.1,395.4L506.7,391.7L498.8,391.4L498.1,386.0L499.1,383.2L497.1,380.9L499.1,382.3L499.4,380.8L497.9,377.4L491.8,376.9L489.2,379.7L486.9,386.0L479.6,388.2L475.9,394.7L478.6,397.5L473.1,403.0L463.3,400.5L453.1,407.5L444.7,403.2L445.2,400.6L440.2,398.8L439.0,399.6L435.3,398.8L429.0,404.0L429.1,406.6L425.6,415.4L419.4,418.3L413.8,422.8L413.5,424.9L410.4,425.3L398.2,420.7L390.1,421.5L387.8,426.8L390.5,436.9L388.5,441.2L372.6,448.8L366.3,456.7L353.3,462.1L347.4,468.4L351.4,475.8L358.5,480.0L361.2,486.7ZM339.8,552.7L344.5,552.5L352.7,545.2L355.4,548.3L347.6,555.2L350.8,559.8L361.5,559.8L363.1,564.9L374.2,561.9L383.9,556.5L381.2,540.1L374.1,537.5L374.0,536.5L365.3,538.3L357.1,535.5L355.4,536.2L345.3,540.5L344.6,542.3L341.7,542.1L338.2,544.0L337.3,543.3L338.2,544.1L338.2,552.8L336.0,556.2L338.3,552.7L339.8,552.7ZM313.4,530.1L317.5,537.6L331.3,538.7L332.1,539.9L344.5,524.1L339.5,519.9L334.4,519.0L318.1,515.9L318.3,514.9L325.1,516.1L318.3,514.8L311.2,526.2L313.4,530.1ZM326.8,507.4L325.9,512.6L345.3,516.3L350.1,517.2L351.3,508.7L349.1,508.4L349.7,504.7L342.5,499.1L327.1,505.9L327.4,504.6L326.8,507.4ZM331.0,558.8L341.0,569.3L340.4,570.7L342.6,577.5L341.1,579.2L342.7,577.5L357.7,577.5L358.2,579.1L361.6,579.1L360.0,579.0L360.0,576.7L361.3,576.4L359.2,568.0L344.9,568.2L342.1,566.4L339.3,566.4L331.0,558.8ZM282.4,570.8L286.3,567.3L287.4,568.2L288.4,567.4L287.1,568.1L286.0,566.9L302.9,551.3L296.0,557.5L293.7,554.8L290.6,551.5L293.2,547.9L280.6,563.9L280.2,565.9L282.4,570.8Z"/></a>
+<a class="muni" id="m-271403" data-code="271403" href="271403.html" aria-label="堺市"><title>堺市</title><path d="M392.6,614.4L394.4,622.3L400.5,624.1L399.6,628.0L398.3,626.8L398.3,624.0L395.4,623.9L394.0,625.1L391.9,634.0L396.0,636.0L395.0,638.1L387.2,635.3L386.5,626.6L383.6,614.8L376.0,615.2L375.4,610.1L367.4,606.3L370.8,630.6L361.7,631.9L356.4,601.0L342.1,592.9L350.7,643.1L349.5,647.1L350.9,643.3L372.6,643.3L387.0,647.9L385.9,649.1L386.9,649.9L386.0,651.8L385.0,651.5L385.1,649.2L385.0,651.7L386.3,652.1L385.9,655.7L379.5,668.6L381.1,669.4L380.5,670.5L384.4,670.7L388.4,674.0L387.3,675.9L388.5,674.9L388.7,676.1L389.1,675.0L389.0,677.5L390.4,677.7L388.6,681.6L393.9,682.3L393.0,683.7L390.6,683.4L388.4,685.6L388.0,687.9L396.7,689.1L397.4,690.4L398.9,689.8L399.0,692.4L401.3,693.2L400.3,694.4L402.7,696.1L403.0,697.6L401.5,697.6L399.9,700.9L397.1,700.1L397.0,701.0L400.3,702.2L401.2,707.2L402.6,705.2L403.8,705.7L405.1,708.4L403.9,711.5L405.3,710.7L405.3,713.0L406.6,712.8L406.0,718.4L404.2,721.0L404.1,725.4L406.6,721.2L407.3,723.3L407.8,715.8L409.4,717.1L408.1,720.3L408.9,726.2L410.0,726.4L409.5,743.0L413.6,742.7L414.0,745.4L415.5,745.6L415.6,751.6L422.3,758.6L419.6,760.6L422.6,766.3L428.8,771.2L434.3,772.1L439.5,777.8L442.4,783.4L444.5,796.4L443.4,800.1L445.8,806.2L451.9,806.0L457.2,809.2L465.2,810.8L465.9,809.6L464.7,807.2L465.2,804.3L468.5,798.1L472.9,795.4L479.4,788.9L483.6,781.4L487.8,777.2L488.8,774.1L493.2,769.9L488.5,762.7L486.0,760.7L483.5,753.2L483.9,749.9L482.5,746.7L483.3,739.9L480.7,737.2L481.0,732.8L482.1,730.5L485.9,727.4L487.5,722.9L487.0,719.4L483.4,715.2L481.2,710.3L479.7,702.5L481.6,704.3L481.2,702.0L488.2,707.0L489.0,705.7L490.5,708.4L491.7,706.6L491.3,700.8L494.2,698.2L503.3,698.2L501.5,695.1L503.4,685.4L507.1,683.5L507.9,683.9L506.9,686.9L510.1,686.8L510.8,687.4L509.8,689.6L510.9,689.7L510.9,688.6L512.2,690.4L511.8,692.8L513.2,695.6L511.6,695.6L512.2,698.7L514.7,700.7L515.5,703.9L524.6,707.2L528.7,706.6L531.7,707.8L532.2,703.3L530.5,699.0L532.5,696.3L532.6,697.2L535.5,696.7L535.5,694.1L534.1,691.3L534.3,687.3L535.7,687.1L535.1,686.0L537.7,681.0L533.6,678.0L531.3,677.8L530.9,676.1L532.4,676.7L530.5,672.8L531.8,672.9L527.2,667.3L524.1,665.9L523.6,664.8L524.9,664.5L525.2,663.0L523.2,661.0L521.3,661.8L521.9,659.1L516.4,658.8L516.3,653.5L517.2,652.8L517.9,647.8L516.2,644.3L509.7,644.3L510.2,651.4L507.2,650.9L507.0,652.2L505.6,652.2L502.6,650.9L501.4,652.1L499.7,650.3L499.7,648.7L496.1,647.4L497.6,643.5L495.9,641.2L497.0,638.2L496.0,636.7L484.6,637.1L482.5,632.0L482.8,629.4L479.1,628.2L478.1,625.9L478.8,622.9L468.9,622.9L469.3,609.7L467.6,609.0L467.4,606.5L469.2,606.0L468.5,600.2L451.9,610.0L447.6,610.7L444.6,608.3L442.3,602.1L439.4,599.9L425.8,596.7L412.9,590.6L388.9,582.3L379.4,582.5L378.8,586.9L388.9,590.6L387.7,595.3L386.0,596.0L374.9,592.0L375.9,589.2L372.4,589.3L364.6,586.5L366.7,601.5L379.5,607.5L385.5,605.2L386.2,606.7L388.0,606.2L394.4,603.4L402.1,605.7L403.0,604.9L402.8,599.6L403.7,599.6L404.0,603.3L405.8,603.8L405.5,609.2L395.1,605.8L391.8,609.6L407.6,614.6L406.8,612.7L409.6,612.8L408.6,616.0L406.9,616.8L405.9,615.1L406.6,615.2L402.2,614.0L400.3,615.4L392.6,614.4ZM367.9,661.1L378.1,666.6L382.8,658.8L383.0,651.7L380.6,650.6L378.6,650.0L376.6,653.7L372.1,652.2L367.9,661.1ZM348.5,662.1L349.5,662.6L349.0,663.8L352.6,665.4L356.5,657.1L349.5,650.6L345.3,660.7L348.5,662.1Z"/></a>
+<a class="muni" id="m-272167" data-code="272167" href="272167.html" aria-label="河内長野市"><title>河内長野市</title><path d="M581.5,824.0L585.9,825.0L589.7,823.7L592.6,826.4L594.4,829.5L594.3,831.7L597.9,835.0L605.2,848.5L608.4,849.0L610.1,850.6L610.7,852.4L609.4,854.8L613.4,855.3L617.7,854.0L616.9,858.2L613.8,860.5L612.2,865.0L608.3,870.5L591.9,870.8L591.9,872.4L589.2,873.3L584.3,871.2L578.4,870.3L577.6,871.3L571.8,869.5L569.6,871.0L567.1,877.7L565.3,879.5L555.4,878.7L553.0,877.4L552.2,875.1L548.3,874.7L546.4,876.4L546.7,878.9L545.5,881.1L543.6,881.8L536.5,881.2L532.9,879.1L526.7,880.3L522.1,885.4L518.8,886.8L515.8,885.8L515.6,887.4L512.2,888.9L509.8,893.5L503.0,901.5L499.7,901.3L495.3,905.3L487.2,904.1L481.7,911.0L472.5,913.2L467.9,919.5L466.3,919.8L458.0,928.7L453.5,931.0L450.0,931.4L447.7,928.8L449.9,927.3L450.4,925.0L447.7,920.0L449.1,918.0L447.1,913.4L444.0,913.3L443.0,910.7L434.6,906.8L429.8,897.2L434.1,893.7L435.8,884.0L445.6,881.1L449.1,873.2L457.7,873.1L462.8,869.4L466.1,864.6L466.5,858.5L465.6,857.6L466.7,855.0L465.7,853.9L467.6,849.9L469.2,849.5L471.0,844.7L469.7,842.2L472.0,838.7L471.9,834.3L473.7,832.0L472.4,826.1L472.7,822.8L471.8,821.2L473.2,817.3L471.0,811.8L465.2,808.6L464.7,807.2L466.2,802.1L468.7,797.8L472.9,795.4L480.6,787.5L483.6,781.4L487.8,777.2L488.8,774.1L493.1,770.1L490.0,766.2L489.7,764.2L493.3,763.1L497.4,758.5L501.3,757.3L502.4,751.0L505.0,750.3L507.6,747.2L511.8,751.9L516.2,750.1L521.0,751.9L521.6,753.4L522.8,751.4L526.5,753.6L526.5,756.2L532.4,761.8L531.6,766.0L528.7,767.1L527.5,772.6L527.5,779.2L533.0,781.1L532.4,785.8L536.3,788.0L537.5,787.5L539.5,789.3L540.8,792.8L546.0,797.3L548.0,796.5L552.9,798.6L553.2,801.6L554.4,801.8L555.8,805.0L559.5,808.9L561.9,810.6L567.1,810.2L575.0,817.3L578.3,822.6L581.5,824.0Z"/></a>
+<a class="muni" id="m-272078" data-code="272078" href="272078.html" aria-label="高槻市"><title>高槻市</title><path d="M582.2,182.6L581.5,185.3L581.7,188.8L583.1,191.4L582.6,199.2L585.6,198.4L589.3,194.9L589.5,198.9L588.4,200.0L589.0,202.9L586.2,205.7L587.4,218.0L589.2,219.7L593.4,219.5L594.6,221.0L593.6,222.6L599.7,224.6L597.9,226.7L598.1,230.3L600.3,232.3L603.8,232.6L606.1,238.1L609.5,240.6L608.4,242.7L608.9,243.4L611.1,243.7L615.2,239.9L617.3,243.7L620.1,243.4L627.6,246.5L626.3,252.1L618.8,266.4L606.8,272.2L603.7,275.3L599.9,286.6L599.8,297.6L595.4,304.8L593.4,315.7L588.8,319.7L578.9,322.9L572.5,328.2L569.6,334.8L566.9,337.6L565.8,347.3L563.4,352.3L560.3,356.2L553.2,361.4L548.8,354.6L549.6,345.8L548.8,343.0L549.4,339.4L548.2,337.3L549.4,334.3L549.1,320.3L555.0,315.7L556.9,315.6L557.5,312.7L549.6,312.3L549.6,309.8L544.2,309.9L544.2,308.8L540.4,308.6L540.5,307.1L536.6,306.0L537.0,298.6L536.1,295.6L534.1,295.7L532.8,290.3L533.4,285.6L535.7,285.5L535.6,283.2L532.8,279.6L531.7,275.9L521.4,274.0L518.7,270.3L515.7,263.6L518.4,260.0L518.8,252.7L517.8,248.4L511.4,244.1L516.0,240.3L514.1,238.3L514.8,237.1L518.4,237.7L519.0,237.0L516.2,236.1L519.2,232.8L523.1,232.6L515.4,226.7L515.1,223.7L518.5,221.8L519.5,219.5L518.2,213.3L520.2,210.9L514.7,208.0L524.7,200.8L525.0,199.3L523.2,199.0L524.1,196.0L525.5,195.4L526.1,191.9L522.4,186.5L525.2,183.0L531.0,179.3L530.2,176.6L531.4,173.0L530.3,169.1L531.5,162.2L531.0,160.7L526.0,158.4L521.2,158.0L518.1,160.9L516.3,161.0L516.3,162.6L513.5,165.7L511.5,165.2L514.5,160.1L514.9,156.6L513.7,155.9L513.7,153.8L511.8,154.0L510.7,159.3L507.8,161.7L507.1,163.2L508.1,164.8L506.9,166.1L505.8,163.4L507.1,160.2L505.6,158.5L507.7,156.3L508.3,153.9L511.1,152.0L509.8,148.5L511.4,145.2L510.8,143.1L511.9,139.3L515.4,140.3L517.5,137.9L528.2,136.4L527.9,130.4L523.0,129.9L520.6,126.4L520.1,123.8L520.1,118.6L525.8,113.6L530.0,112.7L532.3,109.7L534.7,110.5L536.8,117.5L539.4,121.9L541.0,121.7L542.7,123.4L545.3,118.7L548.0,119.5L554.5,116.7L556.5,118.4L558.3,117.5L558.9,119.2L564.8,116.8L565.3,121.7L567.1,123.2L567.3,127.5L569.6,129.8L570.5,133.5L568.2,134.2L568.9,136.6L566.8,139.2L567.8,140.4L566.4,140.9L567.0,142.2L564.1,148.2L565.5,149.1L563.0,151.8L564.7,154.6L562.4,154.0L562.2,157.1L559.8,157.3L557.3,163.1L556.4,161.7L554.4,161.9L554.9,163.0L551.3,168.6L552.0,170.0L550.1,171.8L554.4,173.1L559.1,171.7L566.8,172.7L568.9,171.2L571.0,167.1L576.1,163.3L581.0,165.7L581.8,171.5L580.7,174.4L583.7,177.4L585.4,177.5L585.1,180.1L582.2,182.6Z"/></a>
+<a class="muni" id="m-273228" data-code="273228" href="273228.html" aria-label="能勢町"><title>能勢町</title><path d="M311.6,138.9L308.1,138.1L305.6,136.0L301.7,136.0L299.4,137.8L297.2,137.9L291.5,127.8L287.7,126.8L285.8,124.6L283.4,125.5L281.8,122.5L285.7,115.8L285.4,110.9L287.6,105.1L289.6,106.0L295.6,103.9L297.0,102.1L293.0,98.1L289.7,92.1L291.1,90.2L290.0,87.8L290.9,82.1L289.9,80.5L290.7,78.6L288.6,74.3L289.3,72.3L292.0,71.2L291.5,65.5L290.5,64.5L292.6,61.7L293.1,58.5L292.0,55.8L291.9,48.0L286.9,46.6L286.0,45.3L280.8,47.2L276.2,46.6L272.7,37.8L269.7,34.7L267.0,35.5L266.1,34.6L274.4,23.9L278.0,24.5L280.0,22.4L284.9,21.6L287.0,17.2L286.4,14.5L288.7,14.0L297.0,15.5L299.6,18.9L299.3,20.2L304.9,23.1L309.3,21.7L314.7,23.4L316.8,28.1L318.7,29.8L318.5,34.7L320.8,39.7L320.6,45.9L318.5,47.4L317.9,49.2L318.7,51.3L316.2,53.7L317.3,58.8L319.3,60.7L320.4,66.7L328.2,65.2L333.4,68.6L337.1,66.2L339.0,69.0L343.2,71.2L350.1,65.0L354.6,68.9L359.1,76.1L361.6,77.0L363.8,77.1L375.1,69.6L377.9,69.0L384.3,71.4L384.8,72.4L390.6,73.6L394.6,77.6L398.0,76.8L402.9,77.8L414.9,86.5L421.0,87.3L426.2,86.0L427.3,89.1L431.5,89.4L433.6,92.6L438.5,94.5L435.6,97.2L431.2,98.7L427.5,103.1L428.6,104.4L428.8,107.4L432.0,111.3L431.3,114.1L432.9,121.8L435.7,120.8L430.8,126.1L430.1,125.8L431.7,122.4L428.1,125.0L426.2,124.4L425.4,128.0L428.9,130.6L429.8,134.5L431.9,134.8L425.1,143.4L429.4,148.6L423.2,151.3L422.2,156.6L420.9,158.2L420.9,162.7L418.7,166.4L418.9,169.1L415.1,170.7L411.0,170.4L404.1,174.4L400.0,170.7L395.0,169.8L394.8,167.9L391.6,163.8L390.0,164.0L383.7,157.6L380.4,160.7L376.8,159.0L374.6,159.3L373.9,160.6L367.7,160.8L362.4,164.6L359.3,164.6L357.6,159.3L358.6,157.4L358.2,154.5L350.6,156.8L349.7,154.7L352.5,152.9L352.0,151.3L349.4,149.7L351.7,151.7L351.0,153.3L348.9,153.7L345.9,151.6L343.5,152.4L335.5,151.1L331.7,155.0L329.7,152.4L327.8,151.9L326.4,149.2L327.0,143.9L324.4,138.5L322.2,138.1L320.8,136.0L316.5,137.3L314.4,135.8L311.6,138.9Z"/></a>
+<a class="muni" id="m-272191" data-code="272191" href="272191.html" aria-label="和泉市"><title>和泉市</title><path d="M392.5,861.4L392.7,858.8L395.1,855.5L395.5,849.3L397.2,849.0L396.5,845.9L398.3,842.3L396.2,839.7L394.7,830.9L392.1,830.4L394.1,827.3L393.5,820.2L394.2,819.0L390.5,812.9L391.3,808.0L389.2,806.1L387.1,805.9L386.0,804.1L386.9,802.2L384.4,795.6L385.5,790.9L383.9,789.1L384.3,786.8L383.1,786.6L383.3,785.2L382.1,784.3L384.2,778.6L383.3,776.7L384.3,772.0L377.3,765.3L377.3,763.9L376.1,764.1L371.0,759.3L365.3,764.5L355.8,755.4L356.9,751.8L359.5,749.6L355.9,745.4L357.7,743.4L356.9,742.6L358.1,740.9L356.8,736.7L359.2,737.8L362.1,734.3L363.8,734.8L364.6,733.5L365.7,734.9L367.9,732.1L369.7,733.7L370.8,732.1L369.5,730.2L370.6,728.5L368.6,726.8L369.4,724.1L368.0,724.1L366.7,721.0L365.0,720.4L368.4,716.2L369.3,716.9L368.6,716.0L370.0,716.0L369.5,715.1L370.3,715.8L373.3,714.4L375.5,710.1L376.8,709.8L373.5,706.9L375.5,706.7L373.5,705.0L375.3,703.1L377.9,702.7L378.1,703.9L385.0,705.2L386.2,706.4L387.4,705.8L386.9,706.8L387.8,705.9L390.1,706.8L393.2,703.6L395.7,705.7L397.1,704.3L397.4,701.8L399.9,701.8L401.2,707.2L402.6,705.2L403.8,705.7L405.1,708.4L403.9,711.5L405.3,710.7L405.2,712.9L406.7,713.4L405.9,718.7L404.2,721.0L404.1,725.4L406.6,721.2L407.3,723.3L407.8,715.8L409.4,717.1L408.1,720.3L408.9,726.2L410.0,726.4L409.5,733.5L409.5,743.0L413.6,742.7L414.0,745.4L415.5,745.6L415.6,751.6L422.3,758.6L419.6,760.6L421.5,764.9L428.8,771.2L434.3,772.1L439.5,777.8L442.1,782.6L444.5,796.4L443.4,801.1L445.0,805.2L449.1,806.8L451.9,806.0L457.2,809.2L464.7,810.9L465.9,809.6L471.0,811.8L473.3,817.5L471.8,821.2L472.7,822.8L472.4,829.1L473.7,831.7L471.9,834.3L472.0,838.7L469.7,842.2L471.0,844.7L469.2,849.5L467.6,849.9L465.7,853.9L466.7,855.0L465.6,857.6L466.5,858.5L466.1,864.6L462.8,869.4L457.7,873.1L449.6,872.8L445.6,881.1L435.8,884.0L434.1,893.7L423.4,903.3L421.3,906.7L421.7,909.3L416.0,910.1L413.7,913.1L410.8,914.0L409.1,917.1L406.5,915.9L400.5,917.1L395.8,913.9L399.8,909.6L397.1,902.8L399.4,896.7L399.2,891.7L400.9,891.2L402.1,888.9L402.7,882.1L405.8,881.6L407.0,880.2L406.9,878.2L405.6,872.4L404.3,870.7L399.1,868.0L396.6,862.2L392.5,861.4Z"/></a>
+<a class="muni" id="m-272027" data-code="272027" href="272027.html" aria-label="岸和田市"><title>岸和田市</title><path d="M334.9,828.2L333.5,828.4L331.6,824.0L326.9,826.9L325.9,824.0L324.0,822.4L318.2,808.9L319.3,805.0L316.3,800.2L318.2,799.1L318.4,796.9L320.1,794.9L319.9,791.3L311.0,783.3L310.4,784.8L307.3,783.6L300.4,776.3L298.9,777.0L298.4,775.7L299.8,774.8L296.9,772.8L298.4,770.6L296.4,769.3L295.0,771.4L291.2,768.9L290.1,769.5L293.5,767.2L300.4,756.8L302.8,759.5L301.7,758.9L301.1,759.8L302.1,760.6L301.0,759.9L299.8,761.8L300.8,762.5L302.2,761.0L299.8,764.1L301.3,765.2L301.9,764.2L301.0,763.7L301.9,764.2L302.9,761.6L304.6,762.3L304.6,758.1L304.7,762.5L304.9,761.5L305.6,762.9L308.3,762.6L310.4,757.6L305.8,758.4L305.3,756.0L301.6,750.0L304.0,746.0L312.9,752.2L311.8,753.8L314.3,755.6L315.0,753.7L313.4,752.8L315.6,753.1L314.3,752.2L315.4,748.7L310.0,745.3L310.7,742.6L314.3,743.9L315.9,738.6L312.3,736.3L312.0,737.3L312.2,736.3L307.8,734.1L310.7,728.5L309.0,726.9L309.0,720.8L334.2,735.6L365.3,764.5L370.4,759.1L376.1,764.1L377.3,763.9L377.3,765.3L384.3,772.0L383.3,776.7L384.2,778.6L382.1,784.3L384.2,786.8L383.9,789.1L385.5,790.9L384.4,795.6L386.9,802.2L386.0,804.1L387.1,805.9L391.2,807.9L390.5,812.9L394.2,819.0L393.5,820.2L394.1,827.3L392.1,830.4L394.7,830.9L396.2,839.7L398.3,842.3L396.5,845.9L397.2,849.0L395.5,849.3L394.7,852.1L395.1,855.5L392.3,861.1L397.7,863.1L399.1,868.0L405.6,872.4L406.9,877.7L407.0,880.2L405.8,881.6L402.7,882.1L402.1,888.9L400.9,891.2L399.2,891.7L399.4,896.7L397.1,902.8L399.8,909.2L399.1,911.4L394.5,914.8L390.0,914.4L383.8,917.1L374.9,915.0L373.8,910.2L372.2,908.4L372.8,904.8L371.6,902.5L372.4,899.6L370.8,895.4L370.1,888.7L367.9,884.0L368.3,882.4L366.9,879.7L363.7,880.1L360.1,876.5L357.1,876.0L356.7,871.2L351.3,865.0L350.5,859.7L348.8,858.0L349.8,853.4L348.5,849.8L345.6,847.7L345.3,843.3L351.5,838.1L349.7,832.5L348.2,832.1L345.1,834.4L341.1,833.8L340.4,835.3L337.5,831.1L338.5,827.2L336.6,825.1L334.9,828.2ZM287.0,764.0L284.7,760.4L286.0,762.2L288.7,761.2L287.3,757.7L288.6,757.2L289.1,754.1L287.6,752.3L290.2,747.9L289.3,747.8L282.3,758.2L292.0,743.4L292.1,735.8L292.1,743.4L293.3,743.5L292.1,743.5L290.1,746.7L297.1,755.0L297.6,754.4L298.7,750.0L297.8,749.7L298.6,749.7L298.5,746.8L297.6,746.4L297.6,749.3L297.5,746.3L298.6,746.3L297.3,741.3L294.6,738.4L295.6,738.7L298.1,743.2L298.8,752.3L292.1,763.1L288.1,765.4L287.0,764.0Z"/></a>
+<a class="muni" id="m-272108" data-code="272108" href="272108.html" aria-label="枚方市"><title>枚方市</title><path d="M565.8,347.3L566.8,337.7L569.6,334.8L572.5,328.2L578.9,322.9L588.8,319.7L593.4,315.7L595.4,304.8L599.8,297.6L599.9,286.6L603.7,275.3L606.8,272.2L615.5,268.9L619.6,265.3L626.3,252.1L627.0,247.5L632.0,240.0L635.1,232.0L637.5,233.1L638.9,236.8L637.2,239.6L637.8,243.7L644.2,247.8L647.0,248.0L647.8,252.9L647.2,257.6L650.7,257.7L647.2,261.5L646.5,263.9L648.3,265.5L647.6,268.5L650.6,271.4L651.0,274.4L658.7,270.0L664.5,273.2L667.1,276.6L666.8,279.0L668.9,282.3L668.0,283.4L672.9,287.8L675.6,293.8L675.0,294.6L676.9,298.3L680.8,302.0L681.8,306.5L690.6,307.6L693.3,310.9L696.4,321.1L699.6,324.0L701.6,329.4L704.9,331.7L704.8,338.0L702.1,344.2L699.2,344.9L698.0,347.7L699.4,351.2L690.4,358.5L685.1,366.9L679.0,369.2L677.4,368.7L673.6,362.7L669.0,360.3L669.9,358.7L672.5,358.0L674.0,354.4L673.9,350.6L671.7,349.1L671.7,344.4L670.1,344.1L669.9,342.8L665.9,342.0L665.4,338.9L651.8,335.6L642.7,337.2L641.1,335.9L637.3,336.1L635.0,333.3L631.6,333.7L631.3,332.0L630.0,334.2L628.6,334.2L628.3,336.9L620.4,339.7L621.3,341.2L618.6,342.3L623.8,347.4L626.7,354.7L625.1,355.5L626.5,363.9L623.8,364.2L622.1,366.7L617.1,366.9L614.0,368.4L611.1,367.1L607.1,370.9L605.4,370.3L605.7,368.9L602.7,361.3L603.2,359.9L601.5,357.2L597.2,357.0L596.7,355.0L594.7,354.5L584.4,355.1L584.7,350.4L582.4,348.8L574.9,349.3L565.8,347.3Z"/></a>
+<a class="muni" id="m-272272" data-code="272272" href="272272.html" aria-label="東大阪市"><title>東大阪市</title><path d="M505.5,511.6L505.9,505.7L510.9,505.8L512.3,489.7L514.5,480.4L518.8,480.5L519.9,479.3L522.9,480.5L521.7,479.1L525.9,479.9L528.4,478.6L532.6,470.2L531.8,468.8L540.5,464.0L540.4,462.1L545.5,460.2L547.4,463.9L554.2,463.0L554.2,464.3L556.7,462.7L559.1,467.0L564.4,467.9L564.5,466.4L565.4,466.5L565.5,468.0L570.6,469.9L569.6,463.4L578.8,463.2L579.7,462.5L579.3,459.0L581.4,462.6L586.1,462.7L586.5,466.3L591.7,465.4L592.0,462.1L606.5,461.4L614.0,462.9L617.7,466.1L627.7,463.2L629.0,467.0L627.9,472.5L627.9,477.3L628.9,478.3L633.2,484.7L633.9,493.2L629.2,501.1L628.7,503.5L625.8,507.1L624.7,512.2L625.9,514.5L624.2,519.5L622.7,520.5L621.2,524.4L619.3,525.3L618.5,528.7L620.3,530.1L619.8,536.6L618.6,537.5L614.6,537.0L614.1,538.4L601.0,535.2L597.1,536.7L587.7,535.8L585.2,536.0L584.8,541.1L583.9,541.1L584.4,536.1L577.7,535.7L577.7,528.4L569.8,528.5L569.7,531.5L568.4,530.8L568.5,528.5L545.0,528.0L545.1,535.9L546.5,536.0L546.5,539.4L541.0,539.4L541.2,540.8L535.2,542.5L537.9,545.7L537.0,546.8L540.2,549.4L539.1,551.4L524.1,551.7L524.0,549.4L517.6,548.9L517.5,544.0L514.3,544.1L514.1,540.4L510.0,540.6L509.4,528.6L510.6,528.7L510.7,525.2L508.0,525.1L507.1,521.3L512.1,521.3L512.7,518.3L510.5,518.2L509.8,512.7L505.5,511.6Z"/></a>
+<a class="muni" id="m-272132" data-code="272132" href="272132.html" aria-label="泉佐野市"><title>泉佐野市</title><path d="M313.4,938.0L309.5,939.2L305.8,937.9L304.2,939.7L301.2,939.6L300.2,940.7L296.5,935.5L293.0,934.9L291.1,936.8L282.7,938.7L278.8,932.8L275.3,933.0L276.8,930.9L275.5,925.2L271.6,925.0L270.6,923.8L265.5,926.7L262.5,913.4L259.7,912.2L259.2,908.9L257.4,906.8L259.1,899.2L260.8,896.4L257.9,896.1L253.2,885.6L251.3,884.6L248.6,879.7L246.0,878.6L244.4,875.2L240.2,872.5L234.8,874.7L232.4,873.2L228.1,876.2L223.3,876.6L223.3,873.0L224.3,872.3L223.0,869.8L225.5,868.3L227.4,868.6L229.1,866.9L231.1,869.3L232.9,868.2L230.9,864.8L231.8,864.2L231.3,863.4L234.6,862.4L231.2,859.5L232.7,858.6L232.6,857.1L229.1,852.4L230.7,850.7L228.5,850.6L222.4,844.9L226.9,840.4L227.4,831.6L228.5,830.3L236.5,829.3L245.1,820.0L241.0,824.6L244.3,827.7L247.5,822.7L245.7,824.9L246.3,826.2L249.1,823.7L248.4,822.6L249.9,820.9L248.5,822.6L249.2,823.6L250.8,821.2L251.1,823.5L251.8,822.4L252.3,823.4L251.3,823.7L251.9,824.7L253.3,823.7L252.4,822.8L253.6,823.1L252.8,821.2L254.3,823.2L255.1,821.5L250.5,819.9L254.9,821.3L254.9,820.5L248.8,815.4L253.7,809.8L258.3,813.5L258.9,812.8L256.0,816.5L258.3,818.3L259.1,817.3L258.2,816.4L259.8,816.6L264.2,811.2L261.8,809.3L260.0,811.5L260.6,810.6L258.9,809.2L256.4,807.2L260.5,802.2L267.3,807.5L273.9,808.2L276.0,812.2L284.8,817.6L286.7,821.8L291.8,825.5L294.1,824.7L294.5,826.7L292.2,828.8L290.9,835.1L290.9,841.9L283.9,836.1L282.0,839.7L280.3,838.4L278.9,840.7L276.9,839.5L276.4,840.9L274.2,841.0L275.3,842.6L272.2,847.8L271.6,850.8L272.6,851.6L273.1,855.3L275.4,855.9L275.9,860.1L279.9,862.7L279.3,866.1L284.3,871.2L284.9,873.8L292.0,876.5L292.9,884.6L300.8,890.5L304.4,890.7L308.5,895.2L310.0,895.2L310.4,893.6L313.2,895.5L319.9,896.6L320.3,898.6L318.5,903.0L319.3,905.2L324.1,907.5L327.4,906.7L329.1,911.3L330.7,912.3L331.6,917.2L335.5,916.4L340.9,917.8L341.7,915.7L344.3,915.6L347.7,917.4L349.0,920.0L349.5,924.0L347.1,928.1L346.9,932.3L345.6,934.4L338.8,936.2L336.6,938.9L333.9,938.3L330.4,935.5L327.3,936.3L325.8,940.5L321.7,940.1L319.0,941.4L313.4,938.0ZM181.5,783.9L186.5,784.7L182.4,787.0L184.2,789.2L185.4,788.3L170.8,800.2L159.7,790.5L172.6,778.7L176.7,783.8L181.5,783.9ZM181.5,809.4L172.6,801.7L186.3,790.5L189.7,791.6L187.2,790.3L183.4,792.9L191.6,793.8L197.5,801.4L188.4,806.2L183.8,809.9L183.6,811.3L181.5,809.4Z"/></a>
+<a class="muni" id="m-273660" data-code="273660" href="273660.html" aria-label="岬町"><title>岬町</title><path d="M47.2,1009.9L41.4,1012.4L37.9,1010.7L35.7,1012.1L35.5,1014.0L34.1,1012.8L30.9,1005.5L32.8,1000.1L32.3,998.4L28.9,997.6L26.4,995.4L24.6,996.0L21.7,991.7L22.9,987.2L22.3,984.8L19.8,982.2L23.5,977.3L26.8,975.2L29.9,970.4L29.6,966.8L26.7,965.3L26.9,963.6L20.1,967.7L15.6,962.4L17.1,961.2L15.9,960.2L17.0,961.0L17.5,960.0L14.8,959.1L14.7,960.0L14.7,958.7L21.3,959.2L25.4,952.5L33.7,949.8L42.2,948.5L41.9,950.1L43.3,950.2L42.6,949.0L43.6,949.9L43.5,948.1L43.9,948.8L44.4,947.9L47.1,952.3L45.6,949.2L46.2,948.5L44.9,947.5L49.3,945.3L52.1,946.6L55.4,944.3L58.1,948.0L54.7,950.5L55.0,951.6L59.1,953.4L60.3,951.6L59.7,953.2L64.5,953.9L66.9,951.7L64.7,953.8L65.6,955.1L68.1,952.6L69.4,953.2L68.8,950.9L67.6,950.8L71.1,949.8L71.5,947.6L71.2,949.7L74.0,947.9L73.4,947.1L71.8,948.3L73.4,947.1L72.2,945.3L70.7,946.3L75.1,944.4L79.0,937.9L83.2,936.8L86.8,938.1L90.5,937.4L94.7,933.7L95.8,931.1L97.4,930.2L96.2,930.9L96.9,931.9L98.4,930.4L98.9,931.1L97.0,932.4L98.0,932.9L100.0,931.4L98.0,929.8L100.4,931.0L107.7,925.6L111.2,928.1L107.7,925.8L105.8,927.7L106.6,928.4L105.8,927.7L104.2,929.7L105.4,930.6L106.5,929.6L106.0,928.8L108.0,929.8L109.9,928.1L105.6,930.8L110.4,931.4L110.9,930.2L110.8,931.1L112.6,931.1L115.0,930.8L114.9,929.7L115.0,930.8L119.1,930.0L120.6,928.4L120.4,929.8L121.6,929.3L122.3,931.5L116.2,936.9L117.5,940.6L120.6,939.8L121.1,940.7L122.6,949.1L121.9,950.7L117.7,951.7L116.6,953.1L118.9,954.3L119.6,961.0L121.0,962.7L123.6,963.9L127.3,962.0L130.6,962.0L132.5,966.7L136.8,966.0L137.7,973.9L134.2,977.4L133.3,980.5L134.2,992.8L128.5,993.9L127.3,993.2L124.9,995.8L122.3,994.5L120.0,995.0L117.8,999.9L115.8,999.4L112.8,1002.1L112.2,1005.0L108.0,1003.6L106.2,1004.9L98.9,1002.7L93.7,1003.6L92.3,1005.1L83.8,1007.2L79.7,1010.9L78.4,1010.3L80.2,1007.9L79.5,1004.8L81.0,1002.2L79.4,1000.4L76.9,1000.6L72.5,998.6L69.0,1003.0L65.0,1001.1L63.2,1010.4L61.8,1011.8L56.1,1013.1L53.6,1008.7L50.4,1006.8L47.2,1009.9Z"/></a>
+<a class="muni" id="m-272205" data-code="272205" href="272205.html" aria-label="箕面市"><title>箕面市</title><path d="M446.4,299.7L442.7,303.5L441.0,307.8L438.2,308.4L437.3,310.4L437.8,313.7L436.2,314.9L427.9,314.5L420.1,309.2L409.3,316.5L404.4,322.0L400.4,323.3L396.2,327.1L390.5,325.6L392.1,319.9L390.2,316.0L391.9,314.0L393.8,314.2L393.5,312.5L394.6,312.0L392.9,304.7L393.7,298.5L395.3,297.2L396.6,293.4L395.4,290.8L395.8,287.5L397.3,286.1L396.5,281.5L397.3,279.9L403.0,279.4L401.8,277.0L403.9,270.5L402.9,270.9L402.7,267.6L401.4,265.4L402.6,259.2L399.1,253.3L393.7,252.0L391.7,250.4L388.0,243.9L385.8,243.1L385.7,241.0L383.5,240.1L381.3,241.8L380.2,241.0L380.0,237.9L378.8,236.8L383.0,220.3L386.0,219.3L387.0,214.0L388.5,214.5L389.6,213.1L395.5,214.7L397.4,212.3L400.1,212.0L400.8,211.7L401.4,205.5L403.9,206.9L407.2,203.8L409.1,199.6L408.4,197.7L409.1,195.9L417.2,194.7L417.2,196.8L419.1,197.4L419.7,203.8L426.6,210.0L431.5,210.1L431.8,213.5L424.3,217.3L421.7,221.0L423.3,225.9L422.9,227.6L424.8,228.5L426.0,232.6L425.3,234.9L426.3,240.4L429.2,242.2L431.6,241.8L433.5,237.5L439.0,234.4L442.2,237.0L444.8,236.9L448.8,246.6L454.3,239.9L455.5,239.4L457.6,241.0L459.3,245.1L457.7,249.3L459.0,252.8L462.0,254.2L461.9,257.9L460.5,259.2L466.5,264.1L466.8,269.5L469.4,269.7L469.4,275.4L472.0,275.3L471.0,279.1L472.7,280.5L471.6,281.0L471.6,284.0L468.5,285.3L466.1,284.2L464.9,286.5L466.4,286.4L467.0,290.6L469.8,292.0L472.8,291.8L471.1,294.1L472.9,297.1L471.5,302.0L468.6,303.2L465.4,302.8L464.4,300.4L461.6,300.3L458.2,302.1L456.2,299.5L451.1,296.8L445.6,297.6L445.4,299.2L446.4,299.7Z"/></a>
+<a class="muni" id="m-272281" data-code="272281" href="272281.html" aria-label="泉南市"><title>泉南市</title><path d="M205.7,935.3L202.3,930.6L201.9,927.3L199.3,924.5L197.6,917.9L192.5,910.2L191.7,904.8L189.4,902.6L185.1,901.1L181.4,896.5L181.1,887.6L183.5,884.2L181.8,884.0L181.8,882.5L184.6,883.9L185.3,882.2L182.0,881.1L182.2,879.1L191.3,871.2L188.8,873.9L189.5,874.6L191.4,872.3L190.9,873.4L192.5,874.3L196.0,873.8L196.7,873.1L196.0,872.5L197.2,872.5L202.7,866.5L206.9,860.4L205.4,862.1L206.3,862.9L207.2,861.2L208.1,862.1L210.2,857.5L212.7,857.4L212.3,855.0L216.4,859.1L217.5,861.5L214.5,862.9L218.7,870.3L221.1,868.5L224.1,871.7L223.3,876.6L228.1,876.2L232.4,873.2L234.8,874.7L240.2,872.5L244.4,875.2L246.0,878.6L248.6,879.7L251.3,884.6L253.2,885.6L257.5,893.9L257.4,895.5L260.8,896.4L259.1,899.2L257.4,906.8L259.2,908.9L259.7,912.2L262.5,913.4L265.5,926.7L270.6,923.8L271.6,925.0L272.6,924.3L275.7,925.5L276.8,930.9L275.3,933.0L273.8,933.0L275.9,936.7L275.7,939.8L270.6,945.0L266.1,945.4L263.8,947.0L264.3,950.3L266.4,952.8L266.3,956.4L263.9,954.0L259.8,953.3L246.2,960.4L243.9,960.8L242.3,959.3L238.4,960.3L239.1,964.2L236.9,971.9L235.9,972.1L235.1,974.5L232.7,974.4L231.6,976.8L230.0,976.1L229.8,977.5L226.8,978.8L225.1,978.2L221.4,971.6L219.4,964.5L219.8,960.7L215.8,954.9L212.0,944.5L212.6,943.9L205.7,935.3ZM154.6,828.2L148.9,821.0L157.8,813.8L157.3,812.9L157.9,813.7L160.9,811.3L168.3,817.6L171.3,820.2L157.9,832.3L154.6,828.2ZM147.8,800.2L159.2,809.9L156.5,811.9L157.0,812.8L151.5,806.7L135.3,819.9L138.2,823.8L130.0,813.5L147.8,800.2Z"/></a>
+<a class="muni" id="m-272124" data-code="272124" href="272124.html" aria-label="八尾市"><title>八尾市</title><path d="M556.1,614.4L552.0,614.2L551.9,612.2L549.5,610.3L547.5,610.8L546.8,612.4L543.6,610.8L542.4,612.2L541.4,609.7L540.5,611.3L537.4,610.9L537.5,609.4L536.4,608.8L537.1,607.1L536.1,606.4L534.6,607.8L535.8,605.8L526.4,601.9L526.8,600.8L529.6,600.6L529.7,591.8L531.1,591.8L531.2,589.5L537.4,586.9L537.0,581.2L534.4,581.2L532.2,577.5L525.8,577.6L526.4,574.0L524.4,573.9L522.9,570.7L523.3,575.2L521.8,575.3L518.3,575.2L517.0,572.8L510.7,571.2L511.0,563.6L512.4,565.7L514.8,565.6L524.6,569.6L525.0,561.7L526.1,558.9L525.5,553.8L524.2,553.8L524.1,551.7L539.1,551.4L540.2,549.4L537.0,546.8L537.9,545.7L535.2,542.5L541.2,540.8L541.0,539.4L546.5,539.4L546.5,536.0L545.1,535.9L545.0,528.0L568.5,528.5L568.3,530.7L569.8,531.5L569.8,528.5L577.7,528.4L577.7,535.7L584.4,536.1L583.9,541.1L584.8,541.1L585.2,536.0L587.7,535.8L597.1,536.7L601.0,535.2L614.1,538.4L614.6,537.0L618.6,537.5L616.9,541.5L617.3,546.9L615.3,547.3L617.7,550.3L617.5,555.1L612.9,563.3L613.7,565.4L611.8,571.9L613.2,574.0L610.7,578.1L607.0,578.5L604.3,580.5L603.8,583.2L605.5,584.2L604.4,585.2L604.0,590.5L602.3,593.2L601.1,594.0L599.4,592.5L596.1,592.5L594.2,593.6L584.4,591.8L584.4,593.1L576.3,593.5L575.2,595.5L572.6,594.7L574.5,598.9L570.7,600.2L570.8,602.1L562.2,602.0L562.3,603.1L558.9,604.3L559.8,608.9L556.6,610.7L556.1,614.4Z"/></a>
+<a class="muni" id="m-272141" data-code="272141" href="272141.html" aria-label="富田林市"><title>富田林市</title><path d="M577.8,737.4L577.7,736.4L575.0,736.0L575.5,734.3L573.5,732.1L573.3,729.1L570.6,729.5L569.7,734.0L564.5,733.7L564.2,736.7L565.6,739.1L565.4,740.5L564.1,741.0L564.1,743.7L567.1,745.8L569.2,750.3L566.5,759.4L569.6,769.6L568.1,771.9L568.3,775.1L566.6,776.1L568.3,777.8L567.1,779.7L567.8,782.8L562.2,791.2L558.4,791.0L555.6,795.2L554.9,798.6L553.5,799.3L548.0,796.5L546.0,797.3L540.8,792.8L539.5,789.3L537.5,787.5L536.3,788.0L532.4,785.8L533.0,781.1L527.5,779.2L528.5,767.8L529.5,766.0L531.6,766.0L532.4,762.0L526.5,756.2L526.5,753.6L522.8,751.4L521.6,753.4L521.0,751.9L516.2,750.1L513.2,751.8L511.8,751.9L509.3,749.7L507.8,746.5L509.6,744.5L508.4,741.3L506.2,739.9L506.9,734.4L508.9,732.1L512.3,732.6L512.8,730.1L509.6,729.0L508.2,724.7L509.5,724.4L509.9,721.1L507.8,718.2L508.9,714.4L508.9,706.2L510.0,704.7L515.6,703.9L524.6,707.2L528.7,706.6L531.9,707.7L532.2,703.3L530.5,699.0L532.5,696.3L532.6,697.2L535.5,696.7L535.5,694.1L534.1,691.3L534.3,687.3L535.7,687.1L535.1,686.0L537.8,680.2L539.9,679.8L541.5,682.1L545.3,682.5L548.9,684.5L553.2,682.9L561.9,683.7L561.8,686.6L563.9,687.8L574.1,687.1L575.7,688.4L579.4,688.6L579.5,693.0L578.3,690.5L576.5,691.1L576.5,692.1L573.4,692.3L574.0,699.7L570.1,704.0L569.2,708.2L569.4,712.2L571.5,714.6L573.9,721.1L576.2,721.7L577.9,723.9L580.0,723.9L579.4,738.9L578.0,739.2L577.8,737.4Z"/></a>
+<a class="muni" id="m-273830" data-code="273830" href="273830.html" aria-label="千早赤阪村"><title>千早赤阪村</title><path d="M594.3,830.5L592.6,826.4L589.9,823.8L585.9,825.0L578.3,822.6L575.0,817.3L567.2,810.3L561.5,810.5L553.1,801.4L558.2,791.3L562.2,791.2L567.8,782.8L567.1,779.7L568.3,777.8L566.6,776.1L568.3,775.1L568.1,771.9L569.6,769.6L566.5,760.1L567.3,756.1L568.7,754.1L571.2,754.1L572.8,751.9L579.4,751.7L580.4,763.0L585.6,762.9L586.6,761.8L589.6,764.5L589.9,767.2L593.7,768.5L596.0,773.3L600.2,775.2L599.2,777.3L600.2,777.5L600.5,779.3L604.8,777.5L608.1,777.7L617.1,786.7L619.7,790.0L623.3,789.1L621.3,788.8L616.8,784.2L616.0,782.0L614.1,781.2L614.0,775.7L613.0,776.8L611.0,776.2L607.7,772.8L609.7,771.0L613.2,770.4L610.5,767.6L611.9,767.8L611.9,764.0L617.2,762.8L621.5,764.9L620.4,762.5L621.1,761.0L624.7,761.9L630.3,760.5L635.3,763.5L637.8,767.5L637.2,771.2L638.5,776.3L637.8,777.7L642.4,782.7L641.9,788.0L636.3,795.7L636.8,800.9L634.1,807.5L628.9,812.7L627.1,816.3L623.4,815.2L618.6,819.8L620.7,821.0L620.6,825.6L624.1,832.0L627.9,833.4L632.4,831.8L632.9,834.8L635.3,837.8L634.8,839.6L631.0,842.4L631.1,849.5L613.4,855.3L609.5,854.9L610.7,852.4L610.1,850.6L608.4,849.0L605.2,848.5L597.9,835.0L595.8,833.9L594.3,830.5Z"/></a>
+<a class="muni" id="m-272035" data-code="272035" href="272035.html" aria-label="豊中市"><title>豊中市</title><path d="M446.4,339.4L442.9,339.9L440.6,341.9L441.8,346.0L440.1,346.2L436.1,350.2L438.6,351.7L436.8,355.7L436.9,360.2L439.8,361.4L440.2,364.0L445.2,366.5L442.0,369.5L441.5,373.2L436.4,373.7L433.2,378.2L431.4,397.3L432.5,400.8L429.0,404.0L429.1,406.6L425.6,415.4L419.4,418.3L413.8,422.8L413.5,424.9L410.4,425.3L403.4,422.2L401.9,419.5L403.3,403.5L402.2,399.9L403.0,399.3L402.3,397.9L400.0,399.3L399.5,398.4L398.7,394.0L399.6,390.0L399.2,387.3L397.2,387.8L395.7,390.4L394.5,390.0L392.6,387.7L392.9,379.6L390.5,377.0L386.9,376.8L388.5,365.8L386.0,356.7L384.4,356.3L384.9,353.9L383.6,349.8L385.0,350.1L383.3,348.3L384.9,347.7L383.0,345.9L385.8,341.2L385.0,336.5L390.4,337.0L388.9,330.9L395.1,328.6L390.5,328.6L390.5,325.6L396.2,327.1L400.4,323.3L404.4,322.0L409.3,316.5L420.1,309.2L427.9,314.5L436.2,314.9L437.8,313.7L437.3,310.4L438.2,308.4L441.0,307.8L442.3,304.5L449.5,314.1L451.0,317.9L452.9,319.4L452.6,321.7L454.0,322.8L450.4,326.8L449.3,326.7L450.4,336.1L446.4,339.4Z"/></a>
+<a class="muni" id="m-272051" data-code="272051" href="272051.html" aria-label="吹田市"><title>吹田市</title><path d="M432.5,400.8L431.4,397.3L433.2,378.2L436.4,373.7L441.5,373.2L442.0,369.5L445.2,366.5L440.2,364.0L439.8,361.4L436.9,360.2L436.8,355.7L438.6,351.7L436.1,350.0L440.1,346.2L441.8,346.0L440.6,341.9L441.5,340.9L447.0,339.1L450.4,336.1L449.3,326.7L450.4,326.8L454.0,322.8L452.6,321.7L452.9,319.4L451.0,317.9L449.5,314.1L444.9,308.8L442.7,303.5L446.4,300.2L445.4,299.2L445.6,297.6L451.1,296.8L456.2,299.5L458.4,302.2L461.6,300.3L465.1,300.6L465.4,302.8L470.0,302.2L470.8,303.2L469.3,305.0L474.8,309.5L476.2,310.9L476.9,315.4L481.4,316.9L483.8,315.8L486.5,319.0L489.5,318.6L490.4,320.8L501.2,324.8L500.8,326.5L503.0,326.9L503.4,329.7L501.5,332.3L503.1,334.2L503.3,336.6L500.1,344.6L488.8,352.0L487.4,350.1L484.9,351.7L484.0,354.2L499.4,376.4L491.8,376.9L489.2,379.7L486.9,386.0L479.6,388.2L475.9,394.7L476.6,396.4L478.6,397.1L478.3,398.2L474.6,402.3L472.3,403.3L465.9,402.0L465.4,400.2L463.3,400.5L453.5,407.5L444.7,403.2L445.2,400.6L440.2,398.8L439.0,399.6L435.3,398.8L432.5,400.8Z"/></a>
+<a class="muni" id="m-272116" data-code="272116" href="272116.html" aria-label="茨木市"><title>茨木市</title><path d="M469.4,305.1L471.7,301.7L472.9,296.9L471.1,294.1L472.9,292.4L467.0,290.6L466.4,286.4L464.9,286.5L466.1,284.2L468.5,285.3L471.6,284.0L471.6,281.0L472.7,280.5L471.0,279.1L472.0,275.3L469.4,275.4L469.4,269.7L466.8,269.5L466.5,264.1L460.5,259.2L461.9,257.9L462.0,254.2L459.0,252.8L457.7,249.3L459.3,245.1L457.6,241.0L455.5,239.4L454.3,239.9L448.7,246.5L444.9,238.9L444.5,234.4L441.1,232.4L440.8,231.1L445.9,223.6L447.0,216.1L445.9,213.3L448.6,213.2L454.5,209.6L457.7,210.3L457.2,207.6L458.4,205.6L464.6,202.0L462.4,198.8L463.0,193.7L466.5,192.1L466.3,188.7L471.5,182.3L472.1,171.1L485.5,175.5L483.3,181.8L488.9,188.6L491.9,185.7L496.5,186.6L497.5,184.3L501.6,188.2L509.2,185.1L516.2,187.2L522.4,186.5L526.1,191.9L525.5,195.4L524.1,196.0L523.2,199.0L525.0,199.3L524.7,200.8L514.7,208.1L520.2,210.9L518.2,213.3L519.4,219.9L518.5,221.8L515.0,224.1L515.4,226.7L517.7,229.2L523.1,232.6L519.2,232.8L516.2,236.1L519.0,237.0L518.4,237.7L515.7,236.6L514.4,237.5L516.0,240.3L511.4,244.2L517.7,248.2L518.8,252.4L518.4,260.0L515.7,263.6L516.5,265.7L521.3,273.9L531.7,275.9L532.8,279.6L535.6,283.2L535.7,285.5L533.4,285.6L532.8,290.3L534.1,295.7L536.1,295.6L537.0,298.6L536.6,306.0L540.5,307.1L540.4,308.6L544.2,308.8L544.2,309.9L549.6,309.8L549.6,312.3L557.5,312.7L556.9,315.6L549.3,319.5L549.4,334.3L548.3,338.1L540.9,344.8L539.9,344.1L537.6,345.8L537.6,347.3L532.1,353.6L526.2,357.5L520.2,366.1L515.9,367.9L514.8,366.7L516.8,364.9L517.3,354.8L511.4,357.8L512.7,353.5L511.6,353.3L510.7,348.5L511.6,345.6L507.1,345.6L507.0,347.4L505.0,347.2L503.3,346.6L503.2,345.0L500.1,344.6L503.3,336.6L503.1,334.2L501.5,332.3L503.4,329.7L503.0,326.9L500.8,326.5L501.2,324.8L490.4,320.8L489.5,318.6L486.5,319.0L483.8,315.8L481.4,316.9L476.9,315.4L475.9,310.5L469.4,305.1ZM494.2,329.6L493.1,329.9L493.5,328.5L491.2,328.0L491.6,326.6L493.7,326.4L494.2,329.6Z"/></a>
+<a class="muni" id="m-272329" data-code="272329" href="272329.html" aria-label="阪南市"><title>阪南市</title><path d="M118.4,935.1L119.8,932.7L122.3,931.5L121.7,928.8L124.0,928.3L122.9,927.9L123.7,927.3L125.2,927.8L126.4,925.8L127.1,926.7L126.7,925.6L127.8,926.1L131.3,922.6L132.5,925.2L134.7,922.9L135.9,923.7L135.5,921.7L138.0,920.5L135.3,922.1L136.0,923.6L136.7,923.1L135.7,922.4L137.9,921.2L138.3,922.2L146.6,921.3L153.4,916.9L158.2,911.1L157.1,909.9L158.1,911.0L158.5,909.3L159.5,909.5L158.6,908.3L160.1,905.7L158.9,908.0L159.8,908.7L160.0,907.0L161.5,906.8L160.6,906.2L161.5,906.3L164.4,900.7L170.5,893.5L170.0,892.6L172.0,888.7L170.1,892.6L170.7,893.2L172.0,890.8L174.2,892.3L172.0,890.1L173.9,890.1L180.2,879.1L182.2,879.1L182.0,881.1L185.3,882.2L184.6,883.9L181.8,882.5L181.8,884.0L183.5,884.2L181.1,887.6L181.4,896.5L185.1,901.1L189.4,902.6L191.7,904.8L192.5,910.2L197.6,917.9L199.3,924.5L202.6,928.6L202.4,930.9L212.6,943.9L212.0,944.5L215.8,954.9L215.1,956.0L210.2,957.9L209.4,959.6L205.0,962.5L196.6,960.9L193.8,961.8L189.8,957.7L180.4,959.4L179.6,961.1L177.9,960.8L174.9,964.9L167.0,970.8L166.2,973.2L154.9,976.7L149.5,971.5L140.6,969.5L136.7,966.0L132.5,966.7L130.6,962.0L127.3,962.0L123.3,963.9L119.9,961.9L118.9,954.3L116.6,952.8L121.9,950.7L122.6,949.1L121.1,940.7L120.6,939.8L117.5,940.6L116.2,937.2L118.4,935.1Z"/></a>
+<a class="muni" id="m-273210" data-code="273210" href="273210.html" aria-label="豊能町"><title>豊能町</title><path d="M373.1,186.7L376.2,186.6L381.2,181.8L394.0,182.6L399.6,185.1L407.0,184.5L409.6,181.2L409.4,176.8L412.1,175.3L410.4,170.7L415.1,170.7L418.9,169.1L418.7,166.4L420.9,162.7L420.9,158.2L422.2,156.6L423.2,151.3L425.7,149.8L427.2,150.2L429.3,148.7L429.1,147.3L433.4,149.0L435.2,154.5L439.3,155.7L444.9,155.1L449.7,148.6L456.7,151.9L460.7,151.5L461.3,161.3L463.5,165.1L467.6,165.1L469.1,169.2L472.1,171.1L472.3,177.5L470.9,183.5L469.7,183.8L469.2,185.7L466.2,189.1L466.5,192.1L463.0,193.7L462.4,198.8L464.6,202.0L458.4,205.6L457.2,207.6L457.7,210.3L454.5,209.6L451.8,211.2L445.9,213.3L447.0,216.1L445.9,223.6L443.5,228.3L440.9,230.6L441.0,232.3L444.5,234.4L444.8,236.9L442.2,237.0L439.0,234.4L433.5,237.5L431.8,241.6L429.2,242.2L426.1,240.0L425.3,234.9L426.0,232.6L424.8,228.5L422.9,227.6L423.3,225.9L421.7,221.0L424.3,217.3L431.8,213.5L431.5,210.1L426.6,210.0L419.7,203.8L419.1,197.4L417.2,196.8L417.3,194.7L409.1,195.9L408.4,197.7L409.1,199.6L407.0,204.0L403.9,206.9L401.2,205.8L400.7,211.9L397.4,212.3L395.5,214.7L389.6,213.1L388.5,214.5L387.4,213.9L387.8,210.8L385.7,209.5L381.4,213.2L377.5,214.3L374.2,218.7L371.9,217.4L374.0,213.2L371.7,209.7L368.5,200.3L360.8,199.8L359.4,196.9L360.1,195.4L364.7,193.7L366.6,189.8L373.1,186.7Z"/></a>
+<a class="muni" id="m-272221" data-code="272221" href="272221.html" aria-label="羽曳野市"><title>羽曳野市</title><path d="M579.4,688.6L575.7,688.4L574.1,687.1L563.9,687.8L561.8,686.6L561.9,683.7L553.2,682.9L548.9,684.5L545.3,682.5L541.5,682.1L539.9,679.8L535.5,679.9L533.6,678.0L531.3,677.8L530.9,676.1L532.4,676.7L530.5,672.8L531.8,672.9L527.2,667.3L524.1,665.9L523.6,664.8L524.9,664.5L525.2,663.0L523.2,661.0L521.3,661.8L521.9,659.1L516.4,658.8L516.3,653.5L517.2,652.8L517.9,647.8L515.5,642.4L517.8,638.1L518.9,637.9L516.2,622.9L526.0,622.0L526.7,617.7L528.5,617.5L528.8,616.0L531.0,616.0L531.0,617.6L531.9,617.6L532.2,616.1L533.2,616.1L533.3,617.3L534.8,616.7L535.2,621.8L537.7,622.7L537.0,630.0L539.4,634.5L540.4,634.7L539.5,632.6L541.6,634.8L542.5,638.0L541.2,640.3L542.0,639.0L546.2,639.9L547.0,639.5L546.6,642.4L543.7,640.6L542.8,641.8L546.2,643.1L547.1,645.6L545.9,648.8L548.3,651.4L549.5,650.4L552.0,652.6L554.3,648.6L553.9,646.8L556.1,646.3L556.0,644.4L557.5,643.1L555.2,636.7L562.9,636.8L563.8,638.8L565.0,638.7L566.8,640.6L573.6,638.8L574.5,655.1L577.6,652.7L581.5,653.3L582.2,654.9L582.6,652.7L586.4,648.7L589.4,647.6L589.0,656.1L591.5,656.1L591.3,657.7L593.0,658.8L595.4,658.4L599.3,660.3L605.0,658.9L606.9,661.0L603.9,664.8L607.1,668.1L610.4,667.8L613.6,665.0L614.3,668.6L610.7,670.8L609.4,674.1L605.7,677.8L603.4,678.8L600.5,676.8L596.2,682.5L592.6,681.4L587.5,686.4L584.7,685.8L582.2,687.1L582.8,688.3L579.4,688.6ZM527.4,677.3L529.7,674.3L529.0,671.9L529.9,672.2L530.3,676.3L527.4,677.3Z"/></a>
+<a class="muni" id="m-272302" data-code="272302" href="272302.html" aria-label="交野市"><title>交野市</title><path d="M614.0,400.6L613.0,397.8L614.5,397.6L612.7,395.3L612.0,390.6L613.3,390.4L612.8,388.1L616.3,379.1L616.0,374.0L614.1,372.1L613.6,368.5L622.1,366.7L623.8,364.2L626.6,363.7L625.1,355.5L626.7,354.7L623.8,347.4L618.6,342.3L621.3,341.2L620.4,339.7L628.3,336.9L628.6,334.2L630.0,334.2L631.3,332.0L631.6,333.7L635.0,333.3L638.2,336.4L641.1,335.9L643.1,337.3L651.8,335.6L664.8,338.6L665.9,342.0L669.9,342.8L670.0,343.9L671.7,344.4L671.7,349.1L673.9,350.6L674.0,354.0L672.5,358.0L666.6,361.6L666.6,365.3L663.3,371.6L664.0,372.9L666.9,372.9L665.2,379.5L665.7,385.2L667.1,386.8L665.7,389.0L667.2,395.0L664.7,397.8L663.5,402.3L661.8,402.5L657.2,399.5L654.0,401.2L655.5,406.0L654.6,407.5L649.1,409.7L645.2,407.3L644.7,408.6L639.8,410.7L638.7,409.9L637.9,406.3L634.4,409.1L630.5,406.7L629.9,407.7L628.0,407.4L626.8,404.8L625.0,407.1L623.1,407.6L622.6,406.1L618.9,404.1L617.3,401.3L615.8,402.4L614.0,400.6Z"/></a>
+<a class="muni" id="m-272213" data-code="272213" href="272213.html" aria-label="柏原市"><title>柏原市</title><path d="M574.2,652.9L574.0,632.1L579.9,621.6L577.5,619.1L570.7,616.5L568.6,613.6L567.4,613.6L567.5,612.3L565.9,612.4L566.1,608.4L558.9,607.5L558.9,604.3L559.8,603.4L562.3,603.1L562.2,602.0L570.8,602.1L570.7,600.2L574.5,598.9L572.6,594.7L575.2,595.5L576.7,593.3L584.4,593.1L584.4,591.8L587.0,591.7L594.2,593.6L599.1,592.5L601.1,594.0L604.0,590.5L604.4,585.2L605.5,584.2L606.0,587.9L607.8,589.0L615.3,590.5L625.8,588.2L630.7,590.7L629.8,593.2L631.1,594.7L633.1,601.4L632.7,604.2L634.3,604.4L632.1,606.8L635.9,610.0L635.7,612.0L637.1,612.4L636.5,614.5L630.1,619.3L626.3,618.7L625.9,621.3L626.9,622.3L625.4,623.3L625.4,624.8L628.1,629.1L627.8,630.7L618.9,634.5L610.9,641.4L611.8,642.6L611.2,648.9L608.2,652.1L610.4,652.4L610.6,654.6L608.2,660.3L606.9,661.0L605.0,658.9L599.3,660.3L591.5,657.8L591.5,656.1L588.9,656.0L589.4,647.6L586.4,648.7L582.6,652.7L582.1,654.9L581.5,653.3L577.6,652.7L574.5,655.1L574.2,652.9Z"/></a>
+<a class="muni" id="m-273821" data-code="273821" href="273821.html" aria-label="河南町"><title>河南町</title><path d="M574.3,721.3L571.5,714.6L569.4,712.2L569.8,704.9L572.3,702.3L583.0,703.1L589.2,710.0L588.6,712.3L591.1,711.1L592.5,713.3L593.2,718.8L594.5,718.4L593.9,717.4L594.9,716.3L596.9,717.7L595.8,716.2L598.0,719.3L599.1,718.6L599.9,720.4L600.6,719.5L602.8,720.8L603.8,722.8L601.6,723.2L601.8,724.3L606.4,723.3L609.3,724.8L613.4,723.4L616.3,718.3L618.6,716.4L625.4,713.8L630.3,713.9L627.9,717.9L633.4,721.9L633.2,723.7L635.3,727.3L634.1,730.2L635.7,735.4L640.2,740.0L639.7,743.5L636.5,746.6L638.8,751.9L637.9,757.5L638.6,759.8L637.5,765.9L633.1,761.6L630.3,760.5L624.7,761.9L621.1,761.0L620.4,762.5L621.5,764.9L617.2,762.8L611.9,764.0L611.9,767.8L610.5,767.6L613.2,770.4L609.7,771.0L607.7,772.8L611.0,776.2L613.0,776.8L614.0,775.7L614.1,781.2L616.0,782.0L616.8,784.2L621.3,788.8L623.3,789.1L620.2,790.1L608.1,777.7L604.8,777.5L600.5,779.3L600.2,777.5L599.2,777.3L600.2,775.2L596.0,773.3L593.7,768.5L589.9,767.2L589.6,764.5L586.8,761.9L585.6,762.9L580.4,763.0L579.4,751.7L573.0,751.8L571.2,754.1L568.6,754.2L569.1,749.8L567.1,745.8L564.1,743.7L564.1,741.0L565.4,740.5L565.6,739.1L564.2,736.7L564.6,733.6L569.7,734.0L570.6,729.5L573.3,729.1L573.5,732.1L575.5,734.3L575.0,736.0L577.7,736.4L578.0,739.2L579.4,738.9L580.0,723.9L577.9,723.9L576.2,721.7L574.3,721.3Z"/></a>
+<a class="muni" id="m-272159" data-code="272159" href="272159.html" aria-label="寝屋川市"><title>寝屋川市</title><path d="M579.0,411.2L578.7,416.3L576.7,417.9L576.8,420.6L583.1,420.9L584.5,425.1L586.4,426.4L586.4,428.4L572.7,427.3L573.6,420.3L575.5,418.1L572.3,409.7L570.5,407.9L563.6,407.9L561.9,403.9L559.7,404.9L558.8,400.8L555.9,399.7L554.9,397.8L555.1,395.2L556.1,394.4L555.6,393.1L554.3,392.5L552.3,393.9L550.1,391.6L547.6,391.5L547.8,383.8L539.0,381.0L539.8,380.0L537.1,378.1L549.4,365.9L553.3,360.4L561.6,354.9L565.8,347.3L574.9,349.3L581.9,348.7L584.7,350.4L584.4,355.1L594.7,354.5L596.7,355.0L597.2,357.0L602.1,357.6L605.4,370.3L607.1,370.9L609.2,368.4L612.6,367.0L614.0,369.3L614.1,372.1L616.0,374.0L616.3,379.1L612.8,388.1L613.3,390.4L612.0,390.6L612.7,395.3L614.5,397.6L613.0,397.8L614.0,400.6L613.4,401.8L610.4,402.9L611.4,405.1L606.6,403.9L604.4,400.8L603.5,401.7L583.0,401.0L582.9,404.5L578.9,406.7L579.0,411.2Z"/></a>
+<a class="muni" id="m-272043" data-code="272043" href="272043.html" aria-label="池田市"><title>池田市</title><path d="M363.9,283.6L361.6,276.3L357.6,269.4L361.2,270.3L365.0,269.5L371.9,265.2L373.2,262.4L371.5,257.8L375.8,248.8L376.5,246.5L375.5,244.4L376.9,240.9L379.3,237.4L381.1,241.8L383.3,240.1L385.7,241.0L385.8,243.1L388.0,243.9L391.7,250.4L393.7,252.0L399.1,253.3L402.6,259.2L401.4,265.4L402.7,267.6L402.9,270.9L403.9,270.5L401.8,277.0L403.0,279.4L397.3,279.9L396.5,281.5L397.3,286.1L395.8,287.5L395.4,290.8L396.6,293.4L395.3,297.2L393.7,298.5L392.9,304.7L394.4,310.1L393.8,314.2L391.9,314.0L390.2,316.0L392.0,321.3L389.4,323.7L391.0,323.8L390.5,328.6L395.1,328.6L388.9,330.9L390.4,337.0L385.0,336.5L385.8,341.1L385.0,343.8L383.0,345.4L383.2,346.8L380.4,346.7L375.7,340.8L376.1,338.6L372.7,338.3L370.0,332.3L368.9,333.4L364.8,333.7L359.7,323.2L356.6,313.7L356.8,310.1L364.6,298.9L365.4,288.1L363.9,283.6Z"/></a>
+<a class="muni" id="m-272299" data-code="272299" href="272299.html" aria-label="四條畷市"><title>四條畷市</title><path d="M576.7,419.8L576.7,417.9L578.8,415.7L578.9,406.7L582.9,404.5L583.0,401.0L603.5,401.7L604.4,400.8L606.6,403.9L611.3,405.2L610.4,402.9L614.0,400.6L615.8,402.4L617.3,401.3L618.9,404.1L622.6,406.1L623.1,407.6L625.0,407.1L626.8,404.8L628.0,407.4L629.9,407.7L630.5,406.7L634.4,409.1L637.9,406.3L638.7,409.9L639.8,410.7L644.7,408.6L645.2,407.3L648.9,409.7L653.0,408.4L653.8,413.8L656.4,419.1L656.0,422.9L657.4,427.4L660.6,434.4L658.1,436.9L654.4,437.8L643.2,450.1L636.8,451.3L632.1,458.5L627.9,462.4L627.5,459.6L630.4,450.3L628.5,447.5L628.5,445.5L626.8,443.8L623.0,443.8L623.1,442.3L621.2,440.9L615.0,439.1L611.1,436.2L610.7,428.9L607.2,430.1L606.0,427.3L601.3,424.4L583.6,423.4L583.1,420.9L576.8,420.7L576.7,419.8Z"/></a>
+<a class="muni" id="m-272183" data-code="272183" href="272183.html" aria-label="大東市"><title>大東市</title><path d="M550.1,445.8L558.0,441.1L558.2,439.8L559.8,439.3L560.2,436.3L565.0,438.6L568.7,438.4L571.5,440.4L573.0,437.7L576.0,436.9L572.7,427.3L586.3,428.5L586.4,426.4L584.5,425.1L584.5,423.4L600.2,424.1L606.0,427.3L607.2,430.1L610.8,429.0L610.7,435.7L614.8,439.0L621.2,440.9L623.1,442.3L623.0,443.8L626.8,443.8L630.3,450.2L629.4,452.8L629.4,455.4L627.5,459.6L628.0,464.6L627.4,463.2L617.7,466.1L614.0,462.9L605.7,461.3L603.3,462.3L592.0,462.1L591.7,465.4L586.5,466.3L586.1,462.7L581.4,462.6L579.3,459.0L579.7,462.5L578.8,463.2L569.6,463.4L570.6,469.9L565.5,468.0L565.4,466.5L564.5,466.4L564.4,467.9L559.1,467.0L556.7,462.7L554.2,464.3L554.2,463.0L547.4,463.9L547.2,462.3L540.6,454.8L547.7,455.8L550.1,445.8Z"/></a>
+<a class="muni" id="m-273619" data-code="273619" href="273619.html" aria-label="熊取町"><title>熊取町</title><path d="M293.6,828.2L295.2,825.3L297.2,824.8L298.6,825.0L298.6,826.9L300.4,826.3L299.5,827.6L305.5,827.6L306.7,829.6L306.1,830.2L304.3,828.3L300.0,829.6L301.5,831.0L303.1,829.6L304.6,829.9L302.7,831.6L304.9,833.3L306.9,831.2L306.7,833.1L304.6,834.6L309.2,838.6L309.6,840.8L315.3,845.4L314.6,847.7L317.4,850.4L318.7,859.7L318.0,861.0L322.7,863.6L322.1,866.7L322.8,868.5L327.1,868.1L324.9,874.4L325.4,877.9L324.0,881.5L326.0,888.6L325.0,889.8L322.3,889.7L320.8,891.7L323.5,893.7L326.7,898.8L326.4,904.2L327.4,906.7L324.1,907.5L320.1,905.9L318.5,903.2L319.2,901.4L320.3,898.2L319.9,896.6L313.2,895.5L310.4,893.6L310.0,895.2L308.5,895.2L304.4,890.7L300.8,890.5L292.9,884.6L292.0,876.5L285.2,874.1L284.3,871.2L279.3,866.1L279.9,862.7L275.9,860.1L275.4,855.8L273.0,855.2L272.6,851.6L271.6,850.8L272.2,847.8L275.3,842.6L274.2,841.0L276.4,840.9L276.9,839.5L278.9,840.7L280.3,838.4L282.0,839.7L284.3,836.1L290.9,841.9L292.0,829.6L293.6,828.2Z"/></a>
+<a class="muni" id="m-272086" data-code="272086" href="272086.html" aria-label="貝塚市"><title>貝塚市</title><path d="M313.4,843.3L309.6,840.8L309.2,838.6L304.6,834.6L306.7,833.1L306.9,831.2L304.9,833.3L302.7,831.6L304.6,829.9L303.1,829.6L301.5,831.0L300.0,829.6L304.3,828.3L306.1,830.2L306.7,829.6L305.5,827.6L299.5,827.6L300.4,826.3L298.4,826.8L298.3,824.9L294.6,826.1L293.4,824.1L291.8,825.5L286.4,821.5L284.6,817.4L276.0,812.2L274.1,808.4L270.1,808.4L264.9,805.5L266.4,804.3L265.7,804.9L266.9,806.2L268.2,805.1L271.0,800.0L272.3,796.2L270.2,795.3L273.6,796.6L274.4,795.8L274.4,794.1L272.7,792.7L273.4,790.8L280.2,785.3L283.3,787.9L287.2,783.0L289.1,775.3L288.4,769.0L289.2,775.3L290.4,776.1L288.9,782.9L290.6,784.3L296.9,772.8L299.8,774.8L298.4,775.7L298.9,777.0L300.4,776.3L307.3,783.6L310.4,784.8L311.0,783.3L319.9,791.3L320.1,794.9L318.4,796.9L318.2,799.1L316.3,800.6L319.3,805.0L318.1,808.6L324.0,822.4L327.5,827.3L331.6,824.0L334.2,828.6L336.3,825.2L337.1,825.4L338.7,827.7L337.6,831.3L340.2,835.2L341.4,833.9L345.1,834.4L349.5,832.2L351.5,838.1L345.4,843.2L345.3,846.2L346.0,848.3L348.5,849.8L349.7,853.2L348.8,857.6L350.5,859.7L351.3,865.0L356.7,871.2L357.1,876.0L360.1,876.5L363.7,880.1L367.0,879.7L368.3,882.4L368.7,886.9L370.1,888.7L370.8,895.4L372.4,899.6L371.6,902.5L372.8,904.8L372.2,908.4L375.9,916.0L370.2,919.2L368.1,925.2L366.0,926.6L356.8,926.7L352.9,924.0L349.5,924.0L347.7,917.4L344.5,915.7L341.7,915.7L340.6,917.8L335.5,916.4L331.0,916.7L330.7,912.3L329.1,911.3L326.5,905.3L326.7,898.8L323.5,893.7L320.8,891.7L322.3,889.7L325.0,889.8L326.0,888.6L324.0,881.5L325.4,877.9L324.9,874.4L327.1,868.1L322.8,868.5L322.1,866.7L322.7,863.6L318.0,861.0L318.7,859.7L317.2,849.3L314.6,847.7L315.3,845.4L313.4,843.3ZM264.1,785.5L262.9,787.4L264.5,788.7L262.8,787.4L277.3,763.7L275.4,760.7L275.4,752.6L275.5,760.7L284.0,774.3L282.7,779.4L278.9,784.2L269.2,792.1L268.1,791.9L268.9,791.3L268.4,790.0L266.6,788.4L265.0,789.0L266.3,787.5L264.1,785.5ZM313.4,850.2L312.7,846.5L309.8,842.6L310.1,841.6L313.3,846.3L314.5,850.3L316.1,850.0L316.4,851.1L315.3,852.3L313.4,850.2Z"/></a>
+<a class="muni" id="m-273015" data-code="273015" href="273015.html" aria-label="島本町"><title>島本町</title><path d="M582.2,182.6L585.1,180.1L585.5,177.6L583.7,177.4L580.7,174.4L581.8,171.5L580.5,164.8L581.4,163.2L585.6,163.7L587.1,165.0L587.0,166.6L589.4,168.3L591.4,166.9L595.9,168.8L598.2,172.7L603.0,175.9L604.3,178.6L604.4,182.6L607.2,185.3L607.0,187.3L606.2,186.2L601.7,186.5L602.5,188.9L602.0,195.8L607.5,195.8L616.0,203.3L617.1,202.8L616.9,201.5L618.0,201.5L618.2,205.3L620.0,202.4L626.1,205.0L630.8,209.0L630.1,210.0L631.4,210.8L630.1,214.5L632.0,214.3L634.4,220.5L636.4,222.6L638.1,223.7L634.4,234.6L627.6,246.5L620.1,243.4L617.3,243.7L615.2,239.9L611.1,243.7L608.9,243.4L608.4,242.7L609.5,240.6L606.1,238.1L603.8,232.6L600.3,232.3L598.1,230.3L597.9,226.7L599.7,224.6L593.6,222.6L594.6,221.0L593.4,219.5L589.2,219.7L587.4,218.0L586.2,205.7L589.0,202.9L588.4,200.0L589.5,198.9L589.3,194.9L585.6,198.4L582.6,199.2L583.1,191.4L581.7,188.8L581.5,185.3L582.2,182.6Z"/></a>
+<a class="muni" id="m-272175" data-code="272175" href="272175.html" aria-label="松原市"><title>松原市</title><path d="M468.8,614.4L469.3,609.5L467.6,609.0L467.4,606.5L469.2,606.0L468.5,600.2L473.1,597.6L474.5,599.8L476.6,600.3L477.5,604.6L477.0,600.6L478.8,597.5L479.0,594.7L491.1,593.7L491.3,599.1L496.4,599.3L497.6,598.3L497.7,599.7L513.0,600.0L513.2,597.9L516.1,598.7L516.9,603.3L518.5,605.4L518.5,609.7L520.3,609.7L520.1,603.1L521.2,602.5L520.1,602.1L521.2,601.9L521.0,600.6L535.8,605.8L534.6,608.3L532.1,609.8L533.3,613.4L531.0,614.7L531.0,616.0L526.7,617.7L526.0,622.0L524.2,621.9L516.2,622.9L518.9,637.9L515.7,641.5L516.2,644.3L509.7,644.3L510.2,651.4L507.2,650.9L507.0,652.2L505.6,652.2L502.6,650.9L501.4,652.1L499.7,650.3L499.7,648.7L496.1,647.4L497.6,643.5L495.9,641.2L496.8,637.5L484.6,637.1L482.5,632.0L482.8,629.4L479.1,628.2L478.1,625.9L478.8,622.9L468.9,622.9L468.8,614.4Z"/></a>
+<a class="muni" id="m-272248" data-code="272248" href="272248.html" aria-label="摂津市"><title>摂津市</title><path d="M498.0,381.8L497.1,380.9L499.1,382.3L499.3,379.2L496.7,376.9L499.4,376.2L485.8,355.7L484.2,354.8L484.9,351.7L487.4,350.1L488.8,352.0L500.1,344.6L503.2,345.0L503.3,346.6L505.0,347.2L507.0,347.4L507.1,345.6L511.6,345.6L510.7,348.5L511.6,353.3L512.7,353.5L511.4,357.8L517.3,354.8L516.8,364.9L514.8,366.7L515.9,367.9L520.5,365.7L526.4,357.3L532.1,353.6L538.8,344.8L540.9,344.8L548.3,338.1L549.4,339.4L548.8,354.6L553.2,361.4L525.9,389.1L509.1,395.4L506.7,391.7L498.8,391.4L498.1,386.0L499.1,383.2L498.0,381.8Z"/></a>
+<a class="muni" id="m-273813" data-code="273813" href="273813.html" aria-label="大阪府太子町"><title>太子町</title><path d="M572.3,702.3L574.0,699.4L573.5,692.2L576.5,692.1L576.5,691.1L578.4,690.5L579.5,693.0L579.4,688.6L582.8,688.3L582.2,687.1L584.7,685.8L587.5,686.4L592.6,681.4L596.2,682.5L600.5,676.8L603.4,678.8L605.1,678.1L609.4,674.1L610.7,670.8L614.3,668.6L613.7,671.4L615.8,674.1L615.5,678.5L616.5,682.7L620.7,683.5L622.3,681.5L624.7,681.9L632.1,688.7L630.8,692.6L632.4,697.9L632.2,709.2L630.9,710.2L632.0,712.4L631.2,713.3L625.4,713.8L618.6,716.4L616.3,718.3L613.7,723.3L609.4,724.8L606.4,723.3L602.9,724.4L601.5,723.6L603.8,722.9L602.8,720.8L600.6,719.5L599.9,720.4L599.1,718.6L598.0,719.3L595.9,716.2L596.9,717.7L594.9,716.3L593.9,717.4L594.5,718.4L593.2,718.8L592.5,713.3L591.1,711.1L588.6,712.3L589.2,710.0L583.0,703.1L572.3,702.3Z"/></a>
+<a class="muni" id="m-272060" data-code="272060" href="272060.html" aria-label="泉大津市"><title>泉大津市</title><path d="M327.0,721.3L316.4,711.2L317.2,710.3L316.0,709.3L317.2,707.3L315.1,705.4L313.9,707.3L305.1,699.4L317.6,679.0L316.9,680.3L319.5,682.6L323.4,697.1L325.0,698.9L320.5,706.3L323.1,708.6L326.6,702.8L328.2,704.3L325.2,710.5L329.3,714.2L331.7,711.5L329.6,709.6L332.0,705.6L335.4,704.2L332.5,705.8L333.9,707.2L336.0,704.9L337.0,706.1L335.6,708.8L336.6,709.7L340.3,707.4L336.9,703.4L341.9,697.4L343.2,699.0L341.2,703.1L342.5,704.6L344.4,700.5L345.7,701.9L343.8,706.1L345.3,708.0L350.2,703.8L346.6,699.5L350.7,691.9L364.0,699.1L365.3,700.4L364.4,701.5L368.1,704.9L373.2,699.9L374.9,701.4L374.2,702.7L375.0,703.3L373.5,705.0L375.5,706.7L373.5,706.9L376.8,709.8L375.5,710.1L373.3,714.4L370.3,715.8L369.5,715.1L370.0,716.0L368.6,716.0L369.3,716.9L368.4,716.2L365.0,720.4L366.7,721.0L368.0,724.1L369.4,724.1L368.6,726.8L370.6,728.5L369.5,730.2L370.8,732.1L369.7,733.7L367.9,732.1L365.7,734.9L364.6,733.5L363.8,734.8L362.1,734.3L359.2,737.8L357.0,736.6L358.1,740.9L356.9,742.6L357.7,743.4L355.9,744.9L351.8,744.2L346.4,737.5L345.5,735.5L345.6,731.5L343.5,727.8L336.5,726.4L327.0,721.3ZM331.0,690.0L328.6,692.0L326.1,689.4L327.5,690.5L333.3,680.9L338.1,687.8L340.9,686.1L342.6,688.5L339.9,696.7L334.5,699.0L332.6,696.8L336.1,693.9L334.8,692.4L331.4,695.3L329.9,693.5L333.3,690.6L332.1,689.1L331.0,690.0Z"/></a>
+<a class="muni" id="m-272094" data-code="272094" href="272094.html" aria-label="守口市"><title>守口市</title><path d="M504.8,405.6L505.3,399.5L507.8,396.4L512.2,393.5L525.3,389.5L537.1,378.1L539.8,380.0L539.0,381.0L547.8,383.8L547.6,391.5L550.1,391.6L552.3,393.9L554.5,392.4L556.1,394.4L555.1,395.2L554.9,397.8L558.1,401.6L555.8,406.4L549.4,407.3L541.5,403.3L535.8,404.3L535.3,403.3L531.2,403.3L528.6,409.0L524.9,413.1L521.0,412.9L521.2,414.6L520.3,415.8L525.0,417.1L526.3,419.3L525.9,420.8L531.5,427.8L534.2,436.0L532.9,435.0L532.5,436.1L532.0,434.7L532.1,437.6L533.4,438.2L532.1,439.1L532.9,439.1L532.6,441.0L533.5,440.7L532.1,442.8L524.5,442.3L527.2,448.3L524.2,448.1L523.7,453.2L519.0,453.3L517.7,445.1L513.3,433.8L508.5,431.1L503.4,432.8L503.2,424.8L501.6,422.2L508.9,417.4L509.7,414.7L508.6,410.9L504.8,405.6Z"/></a>
+<a class="muni" id="m-272230" data-code="272230" href="272230.html" aria-label="門真市"><title>門真市</title><path d="M520.8,413.2L522.6,412.2L524.9,413.1L528.6,409.0L530.9,403.4L535.3,403.3L535.8,404.3L541.5,403.3L549.4,407.3L555.5,406.6L558.0,402.0L557.6,400.0L558.8,400.8L559.7,404.9L561.9,403.9L563.6,407.9L570.5,407.9L572.3,409.7L575.5,418.1L573.6,420.3L572.7,426.8L573.8,431.7L576.0,436.9L573.0,437.7L571.5,440.4L568.7,438.4L565.0,438.6L560.2,436.3L559.8,439.3L557.6,441.5L550.7,445.7L540.1,447.1L537.4,450.9L535.7,449.4L537.3,441.3L534.2,436.0L532.1,429.3L528.9,424.9L529.4,424.0L525.9,420.8L526.3,419.3L525.0,417.1L520.3,415.8L521.2,414.6L520.8,413.2Z"/></a>
+<a class="muni" id="m-272311" data-code="272311" href="272311.html" aria-label="大阪狭山市"><title>大阪狭山市</title><path d="M489.2,764.0L486.0,760.7L483.7,754.1L483.9,749.9L482.5,747.1L483.3,739.9L480.7,737.0L481.7,731.1L487.0,725.1L487.2,719.9L483.4,715.2L481.3,710.6L479.7,702.5L481.6,704.3L481.2,702.0L488.2,707.0L489.0,705.7L490.5,708.4L491.7,706.6L491.3,700.8L494.2,698.2L503.3,698.2L501.5,695.1L503.4,685.4L507.9,683.9L506.9,686.9L510.1,686.8L510.8,687.4L509.8,689.6L510.9,689.5L510.7,688.6L511.6,688.9L512.2,690.4L511.8,692.8L513.2,695.6L511.6,695.6L512.2,698.7L514.7,700.7L515.5,703.9L510.0,704.7L508.9,706.3L508.9,714.4L507.8,718.2L509.9,721.1L509.5,724.4L508.2,724.7L509.6,729.0L512.8,730.1L512.3,732.6L508.9,732.1L506.8,734.5L506.2,739.9L508.4,741.3L509.6,744.8L507.9,746.4L508.5,747.5L502.4,751.0L501.3,757.3L497.4,758.5L493.3,763.1L489.2,764.0Z"/></a>
+<a class="muni" id="m-272264" data-code="272264" href="272264.html" aria-label="藤井寺市"><title>藤井寺市</title><path d="M531.0,616.0L531.0,614.7L533.3,613.4L532.1,609.8L533.3,609.8L533.3,608.3L534.6,608.3L536.1,606.4L537.1,607.1L536.4,608.8L537.5,609.4L537.4,610.9L540.5,611.3L541.4,609.7L542.4,612.2L543.6,610.8L546.8,612.4L547.5,610.8L549.5,610.3L551.9,612.2L552.0,614.2L556.3,614.3L556.6,610.7L559.8,608.9L559.7,607.4L566.1,608.4L565.9,612.4L567.5,612.3L567.4,613.6L568.6,613.6L570.7,616.5L578.4,619.7L579.9,621.6L579.7,623.0L574.2,631.1L573.6,638.8L567.3,640.7L563.8,638.8L562.9,636.8L555.4,636.6L555.4,637.8L557.5,643.1L556.0,644.4L556.1,646.3L553.9,646.8L554.3,648.6L553.2,649.2L552.5,652.6L549.5,650.4L547.7,651.0L545.8,648.6L547.1,645.6L546.2,643.1L542.8,641.8L543.7,640.6L546.6,642.4L547.0,639.4L545.6,639.1L545.3,640.1L542.0,639.0L541.2,640.4L542.5,638.0L541.6,634.8L539.5,632.6L540.4,634.7L539.4,634.5L536.9,629.8L537.7,622.7L535.2,621.8L535.1,616.9L533.3,617.3L533.2,616.1L532.2,616.1L531.9,617.6L531.0,617.6L531.0,616.0Z"/></a>
+<a class="muni" id="m-272256" data-code="272256" href="272256.html" aria-label="高石市"><title>高石市</title><path d="M366.1,703.1L364.4,701.5L365.3,700.4L359.7,696.3L371.2,681.4L371.9,683.2L373.1,681.8L371.8,681.2L373.3,681.7L373.2,680.0L379.5,668.6L381.1,669.4L380.5,670.5L384.4,670.7L388.4,674.0L387.3,675.9L388.5,674.9L388.7,676.1L389.1,675.0L389.0,677.5L390.4,677.7L388.6,681.6L393.9,682.9L390.6,683.4L388.4,685.6L387.9,687.8L399.0,689.9L399.0,692.4L401.3,693.2L400.3,694.4L403.0,697.1L401.5,697.6L399.8,700.9L397.1,700.1L396.6,705.1L394.9,705.7L393.2,703.6L390.1,706.8L387.8,705.9L386.9,706.8L387.4,705.8L386.2,706.4L385.0,705.2L378.1,703.9L377.9,702.7L375.0,703.3L374.2,702.7L374.9,701.4L373.2,699.9L368.1,704.9L366.1,703.1ZM339.8,675.7L338.9,674.5L345.3,660.7L352.6,665.4L351.7,667.4L361.1,672.5L367.5,660.9L378.1,666.6L375.1,672.2L372.1,677.6L362.6,689.3L358.4,690.2L344.6,682.6L347.5,676.3L344.4,674.8L340.9,677.3L339.8,675.7ZM339.8,686.6L338.1,687.8L333.3,680.9L334.1,679.6L336.8,680.6L340.9,686.1L339.8,686.6Z"/></a>
+<a class="muni" id="m-273414" data-code="273414" href="273414.html" aria-label="忠岡町"><title>忠岡町</title><path d="M327.0,721.3L334.7,725.7L344.6,728.9L346.4,737.5L351.8,744.2L354.9,744.1L359.4,749.4L356.9,751.8L355.7,755.2L351.5,751.9L334.2,735.6L309.0,720.8L309.0,717.7L312.0,711.9L314.3,713.6L316.4,711.2L327.0,721.3Z"/></a>
+<a class="muni" id="m-273627" data-code="273627" href="273627.html" aria-label="田尻町"><title>田尻町</title><path d="M149.5,801.7L147.8,800.2L159.7,790.5L170.8,800.2L162.6,806.8L163.6,809.0L172.6,801.7L178.5,806.8L183.6,811.3L182.3,811.2L171.3,820.2L149.5,801.7ZM214.7,862.8L217.5,861.5L215.8,858.0L212.9,855.5L215.6,852.5L215.7,851.0L221.4,854.9L218.2,849.9L221.3,853.8L221.9,853.1L220.0,851.4L222.0,851.9L219.2,849.2L220.0,848.6L219.2,847.5L219.8,848.2L222.4,844.9L224.1,846.3L228.5,850.6L230.7,850.7L229.1,852.4L232.6,857.1L232.7,858.6L231.2,859.5L234.6,862.4L231.3,863.4L231.8,864.2L230.9,864.8L232.9,868.2L230.8,869.5L229.1,866.9L227.4,868.6L225.5,868.3L223.0,869.8L223.3,870.8L221.1,868.5L218.7,870.3L214.7,862.8Z"/></a>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="450.0" y="501.0">大阪市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="443.0" y="682.0">堺市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="516.0" y="843.0">河内長野市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="559.0" y="233.0">高槻市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="353.0" y="104.0">能勢町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="415.0" y="809.0">和泉市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="357.0" y="814.0">岸和田市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="637.0" y="314.0">枚方市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="569.0" y="502.0">東大阪市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="275.2" y="881.0">泉佐野市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="78.0" y="974.0">岬町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="423.0" y="265.0">箕面市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="228.0" y="915.0">泉南市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="568.0" y="567.0">八尾市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="545.0" y="736.0">富田林市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="602.0" y="800.0">千早赤阪村</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="417.0" y="359.0">豊中市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="465.0" y="355.0">吹田市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="498.0" y="265.0">茨木市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="166.0" y="938.0">阪南市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="426.0" y="190.0">豊能町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="557.0" y="659.0">羽曳野市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="643.0" y="372.0">交野市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="600.0" y="620.0">柏原市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="603.0" y="741.0">河南町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="579.0" y="381.0">寝屋川市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="380.0" y="292.0">池田市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="622.0" y="423.0">四條畷市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="589.0" y="448.0">大東市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="330.7" y="851.0">貝塚市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="607.0" y="210.0">島本町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="499.0" y="619.0">松原市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="519.0" y="372.0">摂津市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="606.0" y="699.0">太子町</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="348.6" y="714.0">泉大津市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="526.0" y="399.0">守口市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="550.0" y="423.0">門真市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="555.0" y="626.0">藤井寺市</text>
+<text class="mlabel" aria-hidden="true" style="font-size:10.5px" x="381.0" y="693.0">高石市</text>
+</svg>
+<div class="legend"><span><i class="k-on"></i>選べる市町村（押すと財政レポートをひらきます）</span>
+</div></div>
+<p class="credit-map">地図は『<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土数値情報（行政区域データ）</a>』（国土交通省）をもとに加工して作成しました。国土数値情報の原典表示によると、原典は国土地理院「数値地図（国土基本情報）」です。</p>
+<p class="credit-map">出典：総務省『<a href="https://www.soumu.go.jp/denshijiti/code.html">都道府県コード及び市区町村コード</a>』（令和6年1月1日現在）。読みは、この一覧のカナを車座プロジェクトがひらがなに直したものです。</p>
+<p class="credit-map credit-release">v1.0.0（2026年12月26日版）</p>
+<details class="map-notes" open>
+  <summary>地図について（大阪府）</summary>
+  <ul>
+    <li>地図データの基準日は2026年1月1日です。利用条件は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</li>
+    <li>加工の中身：形を簡略化し、小さな島を省きました。</li>
+    <li>原典表示にある表記は「測量法に基づく国土地理院長承認（複製）R 7JHf 351」です（取得元：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html">国土数値情報のデータページ</a>）。この表記はデータページの原典表示を写したもので、このサイトが承認を受けたことを示すものではありません。</li>
+  </ul>
+</details>
+</div>
+<aside class="side"><h2>大阪府の市町村（43）</h2>
+<div class="order" role="radiogroup" aria-label="一覧の並び順" hidden>
+<label><input type="radio" name="ord" value="code" checked>市区町村の順</label>
+<label><input type="radio" name="ord" value="kana">五十音順<em class="prop">（読み付き）</em></label></div>
+<ul class="names">
+<li data-code="271004" data-kana-rank="7"><a href="271004.html">大阪市<small>おおさかし</small></a></li>
+<li data-code="271403" data-kana-rank="16"><a href="271403.html">堺市<small>さかいし</small></a></li>
+<li data-code="272027" data-kana-rank="14"><a href="272027.html">岸和田市<small>きしわだし</small></a></li>
+<li data-code="272035" data-kana-rank="29"><a href="272035.html">豊中市<small>とよなかし</small></a></li>
+<li data-code="272043" data-kana-rank="1"><a href="272043.html">池田市<small>いけだし</small></a></li>
+<li data-code="272051" data-kana-rank="19"><a href="272051.html">吹田市<small>すいたし</small></a></li>
+<li data-code="272060" data-kana-rank="2"><a href="272060.html">泉大津市<small>いずみおおつし</small></a></li>
+<li data-code="272078" data-kana-rank="24"><a href="272078.html">高槻市<small>たかつきし</small></a></li>
+<li data-code="272086" data-kana-rank="8"><a href="272086.html">貝塚市<small>かいづかし</small></a></li>
+<li data-code="272094" data-kana-rank="42"><a href="272094.html">守口市<small>もりぐちし</small></a></li>
+<li data-code="272108" data-kana-rank="37"><a href="272108.html">枚方市<small>ひらかたし</small></a></li>
+<li data-code="272116" data-kana-rank="5"><a href="272116.html">茨木市<small>いばらきし</small></a></li>
+<li data-code="272124" data-kana-rank="43"><a href="272124.html">八尾市<small>やおし</small></a></li>
+<li data-code="272132" data-kana-rank="3"><a href="272132.html">泉佐野市<small>いずみさのし</small></a></li>
+<li data-code="272141" data-kana-rank="31"><a href="272141.html">富田林市<small>とんだばやしし</small></a></li>
+<li data-code="272159" data-kana-rank="32"><a href="272159.html">寝屋川市<small>ねやがわし</small></a></li>
+<li data-code="272167" data-kana-rank="13"><a href="272167.html">河内長野市<small>かわちながのし</small></a></li>
+<li data-code="272175" data-kana-rank="39"><a href="272175.html">松原市<small>まつばらし</small></a></li>
+<li data-code="272183" data-kana-rank="27"><a href="272183.html">大東市<small>だいとうし</small></a></li>
+<li data-code="272191" data-kana-rank="4"><a href="272191.html">和泉市<small>いずみし</small></a></li>
+<li data-code="272205" data-kana-rank="41"><a href="272205.html">箕面市<small>みのおし</small></a></li>
+<li data-code="272213" data-kana-rank="9"><a href="272213.html">柏原市<small>かしわらし</small></a></li>
+<li data-code="272221" data-kana-rank="34"><a href="272221.html">羽曳野市<small>はびきのし</small></a></li>
+<li data-code="272230" data-kana-rank="11"><a href="272230.html">門真市<small>かどまし</small></a></li>
+<li data-code="272248" data-kana-rank="20"><a href="272248.html">摂津市<small>せっつし</small></a></li>
+<li data-code="272256" data-kana-rank="23"><a href="272256.html">高石市<small>たかいしし</small></a></li>
+<li data-code="272264" data-kana-rank="38"><a href="272264.html">藤井寺市<small>ふじいでらし</small></a></li>
+<li data-code="272272" data-kana-rank="36"><a href="272272.html">東大阪市<small>ひがしおおさかし</small></a></li>
+<li data-code="272281" data-kana-rank="21"><a href="272281.html">泉南市<small>せんなんし</small></a></li>
+<li data-code="272299" data-kana-rank="17"><a href="272299.html">四條畷市<small>しじょうなわてし</small></a></li>
+<li data-code="272302" data-kana-rank="10"><a href="272302.html">交野市<small>かたのし</small></a></li>
+<li data-code="272311" data-kana-rank="6"><a href="272311.html">大阪狭山市<small>おおさかさやまし</small></a></li>
+<li data-code="272329" data-kana-rank="35"><a href="272329.html">阪南市<small>はんなんし</small></a></li>
+<li data-code="273015" data-kana-rank="18"><a href="273015.html">島本町<small>しまもとちょう</small></a></li>
+<li data-code="273210" data-kana-rank="30"><a href="273210.html">豊能町<small>とよのちょう</small></a></li>
+<li data-code="273228" data-kana-rank="33"><a href="273228.html">能勢町<small>のせちょう</small></a></li>
+<li data-code="273414" data-kana-rank="26"><a href="273414.html">忠岡町<small>ただおかちょう</small></a></li>
+<li data-code="273619" data-kana-rank="15"><a href="273619.html">熊取町<small>くまとりちょう</small></a></li>
+<li data-code="273627" data-kana-rank="25"><a href="273627.html">田尻町<small>たじりちょう</small></a></li>
+<li data-code="273660" data-kana-rank="40"><a href="273660.html">岬町<small>みさきちょう</small></a></li>
+<li data-code="273813" data-kana-rank="22"><a href="273813.html" aria-label="大阪府太子町">太子町<small>たいしちょう</small></a></li>
+<li data-code="273821" data-kana-rank="12"><a href="273821.html">河南町<small>かなんちょう</small></a></li>
+<li data-code="273830" data-kana-rank="28"><a href="273830.html">千早赤阪村<small>ちはやあかさかむら</small></a></li>
+</ul>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p class="credit">車座プロジェクト</p><p>各ページは、総務省が公表している市町村の決算の数字をもとに、割合を計算して作成しています。良し悪しの判断は含まれていません。</p>
+<div class="contact">
+<p>数字の誤りやご意見は、LINE公式アカウントかメールでお送りください。内容は、このレポートの確認と改善にだけ使い、個人が分からない形にして記録します。内容の確認にはAIを使います。返信できないことがあります。</p>
+<p><a data-contact href="https://lin.ee/rolH97J" target="_blank" rel="noopener">LINEで送る</a>
+<a data-contact href="mailto:yakumo.factory@outlook.jp">メールで送る</a>
+<br>メールアドレス: yakumo.factory@outlook.jp</p>
+</div>
+</div></footer>
+<script>
+(function () {
+  'use strict';
+  var KEYS = ['data-slug', 'data-code'];
+  var line = document.getElementById('mapname');
+  var idle = line ? line.textContent : '';
+
+  function showName(slug, on) {
+    var link = on ? document.querySelector('li[data-slug="' + slug + '"] a') : null;
+    line.textContent = link ? link.textContent : idle;
+  }
+
+  function mark(element, on) {
+    for (var i = 0; i < KEYS.length; i++) {
+      var value = element.getAttribute(KEYS[i]);
+      if (!value) { continue; }
+      var group = document.querySelectorAll('[' + KEYS[i] + '="' + value + '"]');
+      for (var j = 0; j < group.length; j++) {
+        if (on) { group[j].classList.add('hot'); } else { group[j].classList.remove('hot'); }
+      }
+      if (line && KEYS[i] === 'data-slug') { showName(value, on); }
+    }
+  }
+
+  function listen(element) {
+    element.addEventListener('mouseenter', function () { mark(element, true); });
+    element.addEventListener('mouseleave', function () { mark(element, false); });
+    element.addEventListener('focusin', function () { mark(element, true); });
+    element.addEventListener('focusout', function () { mark(element, false); });
+  }
+
+  var elements = document.querySelectorAll('[data-slug], [data-code]');
+  for (var k = 0; k < elements.length; k++) { listen(elements[k]); }
+})();
+(function () {
+  'use strict';
+
+  var list = document.querySelector('aside.side ul.names');
+  var order = document.querySelector('aside.side .order');
+
+  if (list && order) {
+    var items = Array.prototype.slice.call(list.children);
+    var sorted = function (key) {
+      return items.slice().sort(function (a, b) {
+        return Number(a.getAttribute(key)) - Number(b.getAttribute(key));
+      });
+    };
+    var show = function (kana) {
+      var line = sorted(kana ? 'data-kana-rank' : 'data-code');
+      for (var i = 0; i < line.length; i++) { list.appendChild(line[i]); }
+      if (kana) { list.classList.add('by-kana'); } else { list.classList.remove('by-kana'); }
+    };
+    var radios = order.querySelectorAll('input[name="ord"]');
+    for (var r = 0; r < radios.length; r++) {
+      radios[r].addEventListener('change', function () {
+        show(order.querySelector('input[name="ord"]:checked').value === 'kana');
+      });
+    }
+    order.hidden = false;
+    order.removeAttribute('hidden');
+  }
+
+  var back = /^#m-(\d{6})$/.exec(location.hash);
+  if (back) {
+    var target = document.querySelector('aside.side li[data-code="' + back[1] + '"]');
+    if (target) {
+      target.classList.add('hot');
+      var side = document.querySelector('aside.side');
+      if (side && window.matchMedia('(min-width:960px)').matches && side.scrollHeight > side.clientHeight) {
+        var above = target.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+        side.scrollTop = above - (side.clientHeight - target.offsetHeight) / 2;
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>

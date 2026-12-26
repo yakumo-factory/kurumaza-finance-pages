@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="publish-not-found" content="1"><title>このページはありません</title>
+<style>:root{color-scheme:light dark;--bg:rgb(244,243,239);--surface:rgb(255,255,255);--ink:rgb(28,30,38);--ink-soft:rgb(85,89,107);--line:rgb(227,225,217);--accent:rgb(58,74,140);--on-accent:rgb(255,255,255);--footer-bg:rgb(51,65,85);--footer-ink:rgb(203,213,225);--footer-strong:rgb(255,255,255);}
+@media (prefers-color-scheme:dark){:root{--bg:rgb(20,22,28);--surface:rgb(29,32,41);--ink:rgb(236,238,244);--ink-soft:rgb(194,197,209);--line:rgb(58,62,75);--accent:rgb(169,182,238);--on-accent:rgb(20,22,28);--footer-bg:rgb(15,17,23);--footer-ink:rgb(203,213,225);--footer-strong:rgb(255,255,255);}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:16px/1.7 "Hiragino Kaku Gothic ProN","Noto Sans JP","Meiryo",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+.site-header{background:var(--surface);border-bottom:1px solid var(--line)}.header-inner{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:12px}
+.brand-mark{width:26px;height:26px;color:var(--accent);flex:none}.site-title{font-size:1.15rem;font-weight:700}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:28px 24px 56px}h1{font-size:1.5rem;line-height:1.4}main p{margin-top:12px;color:var(--ink-soft)}
+.go a{display:inline-block;min-height:44px;padding:8px 20px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
+.site-footer{background:var(--footer-bg);color:var(--footer-ink);font-size:.85rem}.footer-inner{max-width:1080px;margin:0 auto;padding:22px 24px}
+.contact a{color:var(--footer-strong);margin-right:16px}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-kurumaza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3.8M12 17.2V21M3 12h3.8M17.2 12H21"/></symbol></svg>
+<header class="site-header"><div class="header-inner"><svg class="brand-mark"><use href="#ic-kurumaza"/></svg><div class="site-title">車座プロジェクト</div></div></header>
+<main>
+<h1 id="heading">このページはありません</h1>
+<p id="message">古い版のページは公開を終えています。入口から探してください。</p>
+<p class="go"><a id="home" href="https://yakumo-factory.github.io/kurumaza-finance-pages/">入口へ移る</a></p>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<div class="contact">
+<p>数字の誤りやご意見は、LINE公式アカウントかメールでお送りください。内容は、このレポートの確認と改善にだけ使い、個人が分からない形にして記録します。内容の確認にはAIを使います。返信できないことがあります。</p>
+<p><a data-contact href="https://lin.ee/rolH97J" target="_blank" rel="noopener">LINEで送る</a>
+<a data-contact href="mailto:yakumo.factory@outlook.jp">メールで送る</a>
+<br>メールアドレス: yakumo.factory@outlook.jp</p>
+</div>
+</div></footer>
+<script>
+(function () {
+  var home = document.getElementById('home');
+  var site = new URL(home.href);
+  var rest = location.pathname.indexOf(site.pathname) === 0 ? location.pathname.slice(site.pathname.length) : '';
+  var found = /^v\d+\.\d+\.\d+(?:\/([^\/]*))?$/.exec(rest);
+  if (!found) { return; }
+  var name = found[1] || 'index.html';
+  var same = site.href + 'latest/' + name + location.hash;
+  var entrance = site.href + location.hash;
+  function go(target, text) {
+    document.title = '古い版のページです';
+    document.getElementById('heading').textContent = '古い版のページです';
+    var message = document.getElementById('message');
+    message.textContent = 'この版はもう公開していません。';
+    var count = document.createElement('b');
+    var left = 5;
+    count.textContent = left;
+    message.appendChild(count);
+    message.appendChild(document.createTextNode(' 秒後に、' + text + '移ります。'));
+    home.textContent = '待たずに移る';
+    home.href = target;
+    var timer = setInterval(function () {
+      left -= 1;
+      count.textContent = left;
+      if (left <= 0) { clearInterval(timer); location.replace(target); }
+    }, 1000);
+  }
+  fetch(site.href + 'latest/' + name, { method: 'HEAD' }).then(function (answer) {
+    if (answer.ok) { go(same, 'いまの版の同じページへ'); } else { go(entrance, 'いまの版の入口へ'); }
+  }, function () { go(entrance, 'いまの版の入口へ'); });
+})();
+</script>
+</body>
+</html>
